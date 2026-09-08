@@ -6,6 +6,11 @@
 # Source: tidycensus::get_pums(), ACS 2020-2024 5-year PUMS, state = "VA".
 # Note:   tidycensus has no PUMA-level filter argument for get_pums() — the whole state
 #         comes down and PUMA is filtered after.
+# Note:   RNTP and VACS were added on 2026-08-31 and required a full re-pull. They carry
+#         the vacant-for-rent supply side of the rental gap: VACS identifies which
+#         TEN == "b" records are vacant units offered for rent, and RNTP is that unit's
+#         asking rent. A vacant unit has no occupant, so it enters pums_gap.R on the
+#         rent-band count only, never the income cross-tab.
 # Output: data/pums_raw.rds  (analysis variables, Richmond-area PUMAs)
 #         data/pums_wgt.rds  (WGTP1-80 + PWGTP1-80 replicate weights, same rows)
 #         data/pums_vars.rds (the requested variable vector, consumed by pums_labels.R)
@@ -53,7 +58,9 @@ vars_hr_hu <- c(
   "BDSP", # Number of bedrooms
   "BLD", # Units in structure
   "FS", # SNAP status
+  "RNTP", # Monthly rent asked (vacant-for-rent units only; contract rent, own-year dollars)
   "TEN", # Tenure
+  "VACS", # Vacancy status (identifies the for-rent subset of TEN == "b" records)
   "YRBLT" # When structure first built
 )
 
