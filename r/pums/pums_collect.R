@@ -1,16 +1,16 @@
 # pums_collect.R ----
-# What:   Downloads ACS PUMS person + housing records for Virginia, then filters to the
-#         Richmond-area PUMAs (`puma_region`). Two pulls: one for analysis variables,
-#         one for replicate weights. Both are cached; re-running skips a completed
-#         download unless PUMS_REFETCH=1 is set.
+# What:   Downloads ACS PUMS housing and person records for Virginia, then filters to the
+#         Richmond-area PUMAs (`puma_region`). Two analysis pulls (main + vacant supplement)
+#         are joined before the filter; a third pull retrieves replicate weights. All three
+#         are cached; re-running skips a completed download unless PUMS_REFETCH=1 is set.
 # Source: tidycensus::get_pums(), ACS 2020-2024 5-year PUMS, state = "VA".
 # Note:   tidycensus has no PUMA-level filter argument for get_pums() — the whole state
 #         comes down and PUMA is filtered after.
-# Note:   RNTP and VACS were added on 2026-08-31 and required a full re-pull. They carry
-#         the vacant-for-rent supply side of the rental gap: VACS identifies which
-#         TEN == "b" records are vacant units offered for rent, and RNTP is that unit's
-#         asking rent. A vacant unit has no occupant, so it enters pums_gap.R on the
-#         rent-band count only, never the income cross-tab.
+# Note:   RNTP (asking rent) and VACS (vacancy status) support the vacant-for-rent supply
+#         side of the rental gap: VACS identifies which TEN == "b" records are vacant units
+#         offered for rent, and RNTP is that unit's asking rent. They are housing-record
+#         variables and belong in vars_housing, but they must be pulled in a separate small
+#         call (4 variables, return_vacant = TRUE) — see Section 4 for the full reason.
 # Output: data/pums_raw.rds  (analysis variables, Richmond-area PUMAs)
 #         data/pums_wgt.rds  (WGTP1-80 + PWGTP1-80 replicate weights, same rows)
 #         data/pums_vars.rds (the requested variable vector, consumed by pums_labels.R)
@@ -37,11 +37,12 @@ dir.create("data", showWarnings = FALSE, recursive = TRUE)
 pums_year <- 2024 # 2020-2024 ACS 5-year PUMS
 refetch <- Sys.getenv("PUMS_REFETCH") == "1"
 
-## 2. Variable set ----
+## 2. Variable sets ----
 # Note: adding a variable later means re-running the whole state download.
+# Two groups mirror PUMS's own record-type split: housing (H) and person (P).
 
-# Housing record — geography, household size, and the dollar-adjustment factors
-vars_hr_basic <- c(
+# Housing record variables
+vars_housing <- c(
   "PUMA", # PUMA (2020 definition; the 2020-2024 sample has no PUMA10/PUMA20 split)
   "NP", # Number of persons in household
   # A 5-year PUMS file mixes five survey years of dollars: HINCP, GRNTP, and SMOCP are
@@ -50,22 +51,12 @@ vars_hr_basic <- c(
   # year a record came from. Without them, AMI banding against the FY2026 income limits
   # pushes early-year households into lower bands.
   "ADJINC", # Income adjustment factor (income variables -> 2024 dollars)
-  "ADJHSG" # Housing cost adjustment factor (GRNTP, SMOCP -> 2024 dollars)
-)
-
-# Housing record — housing unit characteristics
-vars_hr_hu <- c(
+  "ADJHSG", # Housing cost adjustment factor (GRNTP, SMOCP -> 2024 dollars)
   "BDSP", # Number of bedrooms
   "BLD", # Units in structure
   "FS", # SNAP status
-  "RNTP", # Monthly rent asked (vacant-for-rent units only; contract rent, own-year dollars)
   "TEN", # Tenure
-  "VACS", # Vacancy status (identifies the for-rent subset of TEN == "b" records)
-  "YRBLT" # When structure first built
-)
-
-# Housing record — household characteristics, income, and housing cost
-vars_hr_hh <- c(
+  "YRBLT", # When structure first built
   "FINCP", # Family income
   "GRNTP", # Gross rent
   "GRPIP", # Gross rent as a percentage of household income
@@ -78,11 +69,13 @@ vars_hr_hh <- c(
   "NOC", # Number of own children
   "OCPIP", # Selected monthly owner costs as a percentage of household income
   "SMOCP", # Selected monthly owner costs
-  "WIF" # Workers in family
+  "WIF", # Workers in family
+  "RNTP", # Monthly rent asked (vacant-for-rent units only; contract rent, own-year dollars)
+  "VACS" # Vacancy status (identifies the for-rent subset of TEN == "b" records)
 )
 
-# Person record — person characteristics and income sources
-vars_pr_p <- c(
+# Person record variables
+vars_person <- c(
   "AGEP", # Age
   "COW", # Class of worker
   "HINS3", # Medicare
@@ -101,11 +94,7 @@ vars_pr_p <- c(
   "SSIP", # Supplemental Security Income amount
   "SSP", # Social Security amount
   "WAGP", # Wages or salary income
-  "WKL" # When last worked
-)
-
-# Person record — recoded/derived person variables
-vars_pr_rcp <- c(
+  "WKL", # When last worked
   "DIS", # Disability
   "ESR", # Employment status recode
   "NAICSP", # NAICS industry recode
@@ -114,7 +103,7 @@ vars_pr_rcp <- c(
   "SOCP" # SOC occupation code
 )
 
-pums_vars_all <- c(vars_hr_basic, vars_hr_hu, vars_hr_hh, vars_pr_p, vars_pr_rcp)
+pums_vars_all <- c(vars_housing, vars_person)
 
 message("Variables requested: ", length(pums_vars_all))
 
@@ -144,20 +133,66 @@ if (nrow(pums_dict) == 0) {
 write_rds(pums_vars_all, "data/pums_vars.rds")
 
 ## 4. Pull analysis variables ----
-# Whole-state pull, then filter to the Richmond-area PUMAs. `puma_region` is the wider
-# 9-PUMA set. Filtering to `puma_core3` happens downstream in pums_prep.R.
+# Two calls: a main call for all housing and person variables (no RNTP/VACS), and a
+# small supplement call to retrieve RNTP and VACS.
+#
+# The real bug (found by reading tidycensus 1.8.1 source, R/pums.R and R/load_data.R):
+# get_pums()'s `if (return_vacant) variables <- c(variables, "VACS")` unconditionally
+# appends "VACS", with no check for whether it's already in `variables`. Passing
+# `return_vacant = TRUE` alongside an explicit "VACS" in `variables` duplicates "VACS"
+# in the query. The Census API then returns two identically named VACS columns;
+# `as_tibble(dat, .name_repair = "minimal")` lets that through, and the very next step,
+# `mutate(across(contains("WGTP"), as.numeric))`, fails with "Can't transform a data
+# frame with duplicate names" — dplyr's duplicate-name guard fires on the whole data
+# frame, not just the targeted WGTP columns, which is why the error names WGTP instead
+# of the actual duplicate.
+#
+# The fix: don't pass return_vacant = TRUE at all. get_pums() has a second, independent
+# check — `if ("VACS" %in% variables) return_vacant <- TRUE` — that runs after the
+# duplicating append and fires whenever "VACS" is already in `variables`, regardless of
+# the return_vacant argument. So listing "VACS" explicitly is enough; tidycensus infers
+# return_vacant on its own, without ever duplicating it. Confirmed live: identical row
+# counts (432,596 rows, 34,475 vacant, VACS populated for every vacant row) whether
+# return_vacant is passed explicitly (with "VACS" omitted from `variables`, so no
+# duplicate) or omitted entirely (with "VACS" left in `variables`, inferred instead).
+#
+# The main call stays separate because RNTP/VACS are housing-only fields with no
+# meaning for person records, and mixing them into the person-heavy 47-variable main
+# call would needlessly re-trigger the same inference for a batch that has nothing to
+# do with vacancy. anti_join keeps only the genuinely-vacant SERIALNOs (absent from the
+# occupied/GQ main pull); bind_rows appends them with NA for all person columns
+# automatically.
+
+vars_main <- c(
+  vars_housing[!vars_housing %in% c("RNTP", "VACS")],
+  vars_person
+)
 
 if (file.exists("data/pums_raw.rds") && !refetch) {
   message("data/pums_raw.rds exists — skipping the pull (set PUMS_REFETCH=1 to force).")
   pums_raw <- read_rds("data/pums_raw.rds")
 } else {
-  message("Pulling PUMS analysis variables for VA (this takes several minutes)...")
-  pums_raw <- get_pums(
-    variables = pums_vars_all,
+  message("Pulling PUMS main variables for VA (this takes several minutes)...")
+  pums_main <- get_pums(
+    variables = vars_main,
     year = pums_year,
     state = "VA",
     survey = "acs5"
-  ) |>
+  )
+
+  message("Pulling PUMS vacant-unit variables for VA (RNTP/VACS)...")
+  pums_vacant_supp <- get_pums(
+    variables = c("PUMA", "TEN", "RNTP", "VACS"),
+    year = pums_year,
+    state = "VA",
+    survey = "acs5"
+  )
+
+  vacant_only <- pums_vacant_supp |>
+    filter(TEN == "b") |>
+    anti_join(pums_main, by = "SERIALNO")
+
+  pums_raw <- bind_rows(pums_main, vacant_only) |>
     filter(PUMA %in% puma_region)
 
   write_rds(pums_raw, "data/pums_raw.rds")
@@ -169,7 +204,9 @@ message("pums_raw rows: ", nrow(pums_raw), " | columns: ", ncol(pums_raw))
 ## 5. Pull replicate weights ----
 # Separate call with rep_weights = "both" — returns WGTP1-80 (housing) and PWGTP1-80
 # (person). Kept apart from the variable pull so the wide weight columns do not have to
-# be re-downloaded if the variable list changes.
+# be re-downloaded if the variable list changes. return_vacant = TRUE matches the Section
+# 4 universe (occupied + GQ + vacant) so the nrow(pums_raw) == nrow(pums_wgt) structural
+# check in Section 6 holds.
 
 if (file.exists("data/pums_wgt.rds") && !refetch) {
   message("data/pums_wgt.rds exists — skipping the pull (set PUMS_REFETCH=1 to force).")
@@ -181,7 +218,8 @@ if (file.exists("data/pums_wgt.rds") && !refetch) {
     year = pums_year,
     state = "VA",
     survey = "acs5",
-    rep_weights = "both"
+    rep_weights = "both",
+    return_vacant = TRUE
   ) |>
     filter(PUMA %in% puma_region)
 
@@ -199,7 +237,7 @@ stopifnot(
   nrow(pums_wgt) > 0,
   # Both pulls cover the same record universe
   nrow(pums_raw) == nrow(pums_wgt),
-  # Every requested variable survived the pull
+  # Every requested variable survived the pull and bind
   all(pums_vars_all %in% names(pums_raw)),
   # get_pums() identifiers and default weights are present
   all(c("SERIALNO", "SPORDER", "WGTP", "PWGTP") %in% names(pums_raw)),
@@ -224,18 +262,24 @@ pums_raw |>
   as.data.frame() |>
   print(row.names = FALSE)
 
-message("\nHousehold records (SPORDER == 1): ", sum(pums_raw$SPORDER == 1))
+# SPORDER and PWGTP are person-record fields; the vacant supplement is a housing-only
+# pull, so vacant rows carry NA for both after bind_rows(). na.rm = TRUE below excludes
+# them from person/household counts, which is correct — a vacant unit has no household.
+message("\nHousehold records (SPORDER == 1): ", sum(pums_raw$SPORDER == 1, na.rm = TRUE))
 message("Vacant / group-quarters records (TEN == 'b'): ", sum(pums_raw$TEN == "b"))
 
 # Weighted totals as an order-of-magnitude sanity read.
 message(
   "\nWeighted persons (core-3): ",
-  format(sum(pums_raw$PWGTP[pums_raw$PUMA %in% puma_core3]), big.mark = ",")
+  format(sum(pums_raw$PWGTP[pums_raw$PUMA %in% puma_core3], na.rm = TRUE), big.mark = ",")
 )
 message(
   "Weighted households (core-3): ",
   format(
-    sum(pums_raw$WGTP[pums_raw$SPORDER == 1 & pums_raw$PUMA %in% puma_core3]),
+    sum(
+      pums_raw$WGTP[pums_raw$SPORDER == 1 & pums_raw$PUMA %in% puma_core3],
+      na.rm = TRUE
+    ),
     big.mark = ","
   )
 )
