@@ -51,6 +51,71 @@ Internal reference for sessions. Not for public consumption — the PHA-facing m
   in 2024 dollars without a re-pull. Section 10 gates the lookup at all
   five years.
 
+## Rental gap (`r/pums/pums_gap.R`)
+
+The method is NLIHC-style affordable-and-available, on the Joice (2014) Exhibits
+6-7 definition the CHAS section below already records. A unit is **affordable**
+at a threshold when its rent is at or below 30% of that threshold's monthly
+income limit. It is **available** when it is affordable and is either
+vacant-for-rent or occupied by a renter household at or below that same
+threshold. Shortage is renter households minus available units, so a positive
+figure is a deficit — the same sign convention as `chas_gap`. No FMR and no
+CoStar enters; `GRNTP`, `RNTP`, and `hh_income` carry the whole calculation.
+
+Six decisions Jonathan settled on 2026-09-09:
+
+- **The rent threshold uses a fixed 3-person income limit.** 30% of the annual
+  3-person HUD FY2026 limit, divided by 12. Neither alternative can be applied
+  to both sides of the ratio. `BDSP` is NA on all 231 vacant rows, because
+  `pums_collect.R`'s supplemental call does not request it, so HUD's
+  bedroom-based generic size (the RHUD approach) cannot reach the supply side
+  without a re-pull. A vacant unit has no occupant, so an occupant-actual-size
+  rule cannot reach it either. A fixed size is the only rule that prices an
+  identical rent identically wherever it appears.
+- **Contract rent and gross rent are used as they arrive, and caveated.** The
+  vacant side's `asking_rent` is `RNTP` and excludes the utilities that an
+  occupied renter's `GRNTP` includes, so vacant-unit affordability is
+  overstated. `RNTP` is NA on all 21,066 occupied rows, so no utility
+  differential can be computed from the cached file, and no allowance is
+  imputed. Vacant units are 6.0% of the in-scope rental stock, which bounds the
+  bias. A re-pull with `BDSP` and occupied `RNTP` would fix this and the
+  threshold-basis limitation together; it is not done.
+- **Both band readings publish in one frame.** `basis == "Cumulative"` carries
+  the five at-or-below thresholds (30/50/80/100/120% AMI), which is the NLIHC
+  headline and what the 2022 baseline's figures measure. `basis == "Discrete"`
+  carries the six `pums_ami.R` bands for the renter-competition table.
+- **No-cash-rent renters are out of both sides.** Their `GRNTP` is NA, so the
+  unit cannot be priced into any band, and counting the household as demand
+  with no priceable unit would inflate the gap. The excluded weighted total
+  (3,390 households) is reported on its own, the way `chas.R` reports
+  `renters_income_not_computed`.
+- **Geography is pooled core-3 plus the three localities,** matching
+  `pums_ami.R`. Hanover and the secondary counties never get a PUMS estimate.
+- **The demand-side band comes straight from `pums_ami.rds`,** which bands each
+  household on its own actual-size income limit. The asymmetry against the
+  fixed 3-person rent threshold is deliberate and mirrors CHAS, where Table 8's
+  income bands use actual household size while the RHUD rent tiers use a
+  generic size.
+
+**The fixed 3-person threshold is generous above 50% AMI, and the 80/100/120%
+figures should not be read as a shortage measure.** 30% of the 3-person limit
+is $2,044 a month at 80% AMI, which 83% of the region's rental stock meets, so
+the cumulative shortage collapses to 858 units at 80% AMI and goes negative at
+100% and 120%. Those cells are arithmetically correct and carry CVs of 105.3,
+11.9, and 10.5. They measure whether the stock is priced under a high rent
+ceiling, not whether renters can find housing. The 30% and 50% AMI figures are
+the ones that carry the finding. The same caution applies to the discrete rows
+above 80% AMI, where a positive "shortage" reflects higher-income renters
+renting below their band rather than any deprivation.
+
+**No comparison to the 2022 baseline's 80% AMI gap.** Three things break it
+beyond the standing vintage difference: the 2022 "region" is the 4 primary
+localities while this is core-3, the 2022 figure came from a different method,
+and the 2022 source states both 2015 and 2019 as 38,778 despite a stated +1,220
+increase (`r/baseline.R`'s own transcription note). The 30% AMI comparison is
+close enough to log as narrative — 23,904 against "over 24,000" — and is still
+not a gate.
+
 ## CHAS (`r/chas.R`)
 
 - Vintage is 2018-2022 5-year estimates throughout. Table variable positions
