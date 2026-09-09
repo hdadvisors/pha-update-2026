@@ -1,221 +1,221 @@
 locality,basis,band,measure,estimate,se,cv
 Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,renters,31358,950.9008623405492,3.0324027754976375
-Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,affordable,10314,537.5444632772251,5.211794292003346
-Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,available,7454,518.7540843212706,6.959405477881281
-Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,shortage,23904,814.5749505110012,3.407693066060079
-Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,shortage_affordable_only,21044,916.0150653782939,4.352856231601853
+Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,affordable,16163,753.4781682305069,4.661747003839058
+Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,available,9270,623.7923532715033,6.729151599476843
+Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,shortage,22088,798.7536228399845,3.6162333522273835
+Richmond region (core-3 PUMAs),Cumulative,At or below 30% AMI,shortage_affordable_only,15195,940.7734583841107,6.191335691899379
 Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,renters,53809,1190.720139243475,2.212864277803852
-Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,affordable,46724,1139.9223877089178,2.4396934930847483
-Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,available,29818,982.863952945676,3.2962101849408945
-Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,shortage,23991,1053.3989272825372,4.390808750291931
-Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,shortage_affordable_only,7085,1385.5701353594484,19.556388643040908
+Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,affordable,62869,1261.083343796119,2.0058905721359
+Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,available,36659,1207.0740035308525,3.2927084850401056
+Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,shortage,17150,961.7081677931201,5.607627800542974
+Richmond region (core-3 PUMAs),Cumulative,At or below 50% AMI,shortage_affordable_only,-9060,1225.2375483962285,13.523593249406495
 Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,renters,86626,1690.9150333473294,1.9519717329062054
-Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,affordable,120871,1614.1922128420765,1.3354669133556243
-Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,available,85768,1691.7901761152298,1.9725190935025065
-Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,shortage,858,903.1856675124999,105.26639481497668
-Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,shortage_affordable_only,-34245,1447.6331199582303,4.2272831653036365
+Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,affordable,133823,1502.567003497681,1.1228017631480993
+Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,available,91227,1653.743949346452,1.812779055922536
+Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,shortage,-4601,595.3517447694262,12.939616274058382
+Richmond region (core-3 PUMAs),Cumulative,At or below 80% AMI,shortage_affordable_only,-47197,1387.313500979501,2.9394103459531347
 Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,renters,101237,1690.5581770527745,1.6699014955527862
-Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,affordable,136870,1609.9019690651976,1.1762270541865987
-Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,available,106632,1723.639376435802,1.6164372575172576
-Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,shortage,-5395,639.9369890856443,11.861668009001749
-Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,shortage_affordable_only,-35633,1279.940545494204,3.5920089397305976
+Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,affordable,141373,1647.0773661246153,1.1650579432597563
+Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,available,108070,1713.5592928171468,1.5856012703036426
+Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,shortage,-6833,566.7887613564686,8.294874306402292
+Richmond region (core-3 PUMAs),Cumulative,At or below 100% AMI,shortage_affordable_only,-40136,1318.024696278488,3.2838964926213077
 Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,renters,111836,1718.8279436872092,1.5369182943660442
-Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,affordable,140758,1650.0850129614535,1.1722850658303283
-Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,available,118376,1783.1041052053017,1.506305421035769
-Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,shortage,-6540,683.7529158987185,10.454937551968174
-Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,shortage_affordable_only,-28922,1161.2725132370954,4.01518744636296
+Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,affordable,142376,1652.8819982079788,1.1609274022363172
+Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,available,119048,1765.0770663061712,1.482659991185212
+Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,shortage,-7212,582.1511401689428,8.071979203673637
+Richmond region (core-3 PUMAs),Cumulative,At or below 120% AMI,shortage_affordable_only,-30540,1158.4660547465342,3.793274573498802
 Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,renters,31358,950.9008623405492,3.0324027754976375
-Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,affordable,10314,537.5444632772251,5.211794292003346
-Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,available,7454,518.7540843212706,6.959405477881281
-Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,shortage,23904,814.5749505110012,3.407693066060079
-Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,shortage_affordable_only,21044,916.0150653782939,4.352856231601853
+Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,affordable,16163,753.4781682305069,4.661747003839058
+Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,available,9270,623.7923532715033,6.729151599476843
+Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,shortage,22088,798.7536228399845,3.6162333522273835
+Richmond region (core-3 PUMAs),Discrete,Below 30% AMI,shortage_affordable_only,15195,940.7734583841107,6.191335691899379
 Richmond region (core-3 PUMAs),Discrete,30-50% AMI,renters,22451,939.3586641959503,4.184039304244578
-Richmond region (core-3 PUMAs),Discrete,30-50% AMI,affordable,36410,1114.1866540216681,3.060111656197935
-Richmond region (core-3 PUMAs),Discrete,30-50% AMI,available,20983,875.8619468843249,4.174150249651265
-Richmond region (core-3 PUMAs),Discrete,30-50% AMI,shortage,1468,1127.2496839653584,76.78812561071923
-Richmond region (core-3 PUMAs),Discrete,30-50% AMI,shortage_affordable_only,-13959,1347.9094183215725,9.656203297668691
+Richmond region (core-3 PUMAs),Discrete,30-50% AMI,affordable,46706,1281.2019161709056,2.7431206187018917
+Richmond region (core-3 PUMAs),Discrete,30-50% AMI,available,24174,1040.3920174626485,4.303764447185606
+Richmond region (core-3 PUMAs),Discrete,30-50% AMI,shortage,-1723,1191.1601697504832,69.13291757112496
+Richmond region (core-3 PUMAs),Discrete,30-50% AMI,shortage_affordable_only,-24255,1431.6222441691802,5.902379897625975
 Richmond region (core-3 PUMAs),Discrete,50-80% AMI,renters,32817,1331.4512758640476,4.05719985332007
-Richmond region (core-3 PUMAs),Discrete,50-80% AMI,affordable,74147,1534.4006810478156,2.069403591578642
-Richmond region (core-3 PUMAs),Discrete,50-80% AMI,available,46139,1409.546877546114,3.0550009266479856
-Richmond region (core-3 PUMAs),Discrete,50-80% AMI,shortage,-13322,1459.8891396267047,10.95848325796956
-Richmond region (core-3 PUMAs),Discrete,50-80% AMI,shortage_affordable_only,-41330,1882.0051673680389,4.553605534401255
+Richmond region (core-3 PUMAs),Discrete,50-80% AMI,affordable,70954,1407.7139979413432,1.9839811679980595
+Richmond region (core-3 PUMAs),Discrete,50-80% AMI,available,41600,1280.3391542868633,3.0777383516511136
+Richmond region (core-3 PUMAs),Discrete,50-80% AMI,shortage,-8783,1191.1169757836549,13.561618761057211
+Richmond region (core-3 PUMAs),Discrete,50-80% AMI,shortage_affordable_only,-38137,1643.4274246220914,4.30927294916247
 Richmond region (core-3 PUMAs),Discrete,80-100% AMI,renters,14611,811.1252677607819,5.551469904597782
-Richmond region (core-3 PUMAs),Discrete,80-100% AMI,affordable,15999,792.8069437132851,4.955353107777269
-Richmond region (core-3 PUMAs),Discrete,80-100% AMI,available,9112,667.8545874664634,7.3293962628013976
-Richmond region (core-3 PUMAs),Discrete,80-100% AMI,shortage,5499,1014.7299394420173,18.452990351736993
-Richmond region (core-3 PUMAs),Discrete,80-100% AMI,shortage_affordable_only,-1388,1124.0356533491276,80.98239577443283
+Richmond region (core-3 PUMAs),Discrete,80-100% AMI,affordable,7550,581.8737406001409,7.7069369615912695
+Richmond region (core-3 PUMAs),Discrete,80-100% AMI,available,3756,426.38738255253287,11.352166734625476
+Richmond region (core-3 PUMAs),Discrete,80-100% AMI,shortage,10855,856.2008526041071,7.887617251074225
+Richmond region (core-3 PUMAs),Discrete,80-100% AMI,shortage_affordable_only,7061,937.9006610510519,13.28283049215482
 Richmond region (core-3 PUMAs),Discrete,100-120% AMI,renters,10599,673.9022555237517,6.358168275533085
-Richmond region (core-3 PUMAs),Discrete,100-120% AMI,affordable,3888,422.2404528227962,10.860093951203606
-Richmond region (core-3 PUMAs),Discrete,100-120% AMI,available,1903,295.25133361256815,15.515046432609992
-Richmond region (core-3 PUMAs),Discrete,100-120% AMI,shortage,8696,705.048579886521,8.107734359320618
-Richmond region (core-3 PUMAs),Discrete,100-120% AMI,shortage_affordable_only,6711,821.1702320469246,12.236182864653921
+Richmond region (core-3 PUMAs),Discrete,100-120% AMI,affordable,1003,185.90172134759808,18.534568429471392
+Richmond region (core-3 PUMAs),Discrete,100-120% AMI,available,524,125.53923689428736,23.95786963631438
+Richmond region (core-3 PUMAs),Discrete,100-120% AMI,shortage,10075,696.1895216103155,6.910069693402636
+Richmond region (core-3 PUMAs),Discrete,100-120% AMI,shortage_affordable_only,9596,706.4497151248629,7.361918665327876
 Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,renters,24265,1063.6845867079207,4.383616677139587
-Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,affordable,4053,401.34941136122274,9.90252680387917
-Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,available,4053,401.34941136122274,9.90252680387917
-Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,shortage,20212,995.5738295073852,4.925657181413938
-Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,shortage_affordable_only,20212,995.5738295073852,4.925657181413938
+Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,affordable,2435,269.57225376510837,11.070729107396646
+Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,available,2435,269.57225376510837,11.070729107396646
+Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,shortage,21830,1017.038642333712,4.658903537946459
+Richmond region (core-3 PUMAs),Discrete,Above 120% AMI,shortage_affordable_only,21830,1017.038642333712,4.658903537946459
 Chesterfield County,Cumulative,At or below 30% AMI,renters,5696,505.19347778846077,8.869267517353595
-Chesterfield County,Cumulative,At or below 30% AMI,affordable,1213,215.39568240798144,17.757269778069368
-Chesterfield County,Cumulative,At or below 30% AMI,available,735,172.27594144279112,23.438903597658655
-Chesterfield County,Cumulative,At or below 30% AMI,shortage,4961,458.03520607045044,9.23271933220017
-Chesterfield County,Cumulative,At or below 30% AMI,shortage_affordable_only,4483,483.48345369826257,10.784819399916632
+Chesterfield County,Cumulative,At or below 30% AMI,affordable,2905,385.40731700371236,13.26703328756325
+Chesterfield County,Cumulative,At or below 30% AMI,available,1145,253.65468653269548,22.153247732113144
+Chesterfield County,Cumulative,At or below 30% AMI,shortage,4551,418.08390306253125,9.18663816880974
+Chesterfield County,Cumulative,At or below 30% AMI,shortage_affordable_only,2791,548.5251589489766,19.653355748798873
 Chesterfield County,Cumulative,At or below 50% AMI,renters,11003,583.168629128831,5.300087513667464
-Chesterfield County,Cumulative,At or below 50% AMI,affordable,7435,589.9388527635724,7.934618060034598
-Chesterfield County,Cumulative,At or below 50% AMI,available,4438,423.98378506730654,9.553487721210152
-Chesterfield County,Cumulative,At or below 50% AMI,shortage,6565,518.0573327345151,7.891200803267556
-Chesterfield County,Cumulative,At or below 50% AMI,shortage_affordable_only,3568,726.6757874045344,20.366473862234706
+Chesterfield County,Cumulative,At or below 50% AMI,affordable,13626,776.8141026011307,5.700969489220099
+Chesterfield County,Cumulative,At or below 50% AMI,available,7004,504.72220081942106,7.206199326376657
+Chesterfield County,Cumulative,At or below 50% AMI,shortage,3999,450.5317413901045,11.26611006226818
+Chesterfield County,Cumulative,At or below 50% AMI,shortage_affordable_only,-2623,780.4358397715984,29.75355851207009
 Chesterfield County,Cumulative,At or below 80% AMI,renters,18730,858.562461327072,4.583889275638398
-Chesterfield County,Cumulative,At or below 80% AMI,affordable,26118,977.1591733182471,3.7413246547141705
-Chesterfield County,Cumulative,At or below 80% AMI,available,17937,856.7280490330639,4.776317383247276
-Chesterfield County,Cumulative,At or below 80% AMI,shortage,793,392.0583502490414,49.43989284351089
-Chesterfield County,Cumulative,At or below 80% AMI,shortage_affordable_only,-7388,806.1827026177131,10.912056072248417
+Chesterfield County,Cumulative,At or below 80% AMI,affordable,30564,916.1104463982496,2.9973512838576415
+Chesterfield County,Cumulative,At or below 80% AMI,available,19413,858.5600444931036,4.422603639278337
+Chesterfield County,Cumulative,At or below 80% AMI,shortage,-683,318.23882541261366,46.59426433566818
+Chesterfield County,Cumulative,At or below 80% AMI,shortage_affordable_only,-11834,766.1485821953859,6.474130321069679
 Chesterfield County,Cumulative,At or below 100% AMI,renters,22598,895.7780696132274,3.963970570905511
-Chesterfield County,Cumulative,At or below 100% AMI,affordable,30596,939.0104099529461,3.0690626550952613
-Chesterfield County,Cumulative,At or below 100% AMI,available,23465,938.2455968455168,3.99848965201584
-Chesterfield County,Cumulative,At or below 100% AMI,shortage,-867,324.84973449273434,37.46825080654375
-Chesterfield County,Cumulative,At or below 100% AMI,shortage_affordable_only,-7998,554.4907573621043,6.932867683947292
+Chesterfield County,Cumulative,At or below 100% AMI,affordable,32070,900.0575259393146,2.8065404613012617
+Chesterfield County,Cumulative,At or below 100% AMI,available,23850,927.313700966399,3.888107760865404
+Chesterfield County,Cumulative,At or below 100% AMI,shortage,-1252,265.84234049526424,21.233413777577013
+Chesterfield County,Cumulative,At or below 100% AMI,shortage_affordable_only,-9472,549.2621414224724,5.798797945760899
 Chesterfield County,Cumulative,At or below 120% AMI,renters,25510,937.4635192902175,3.6748863947088104
-Chesterfield County,Cumulative,At or below 120% AMI,affordable,31679,917.6964639792398,2.896860582654881
-Chesterfield County,Cumulative,At or below 120% AMI,available,26591,1003.1159454420012,3.7723889490504354
-Chesterfield County,Cumulative,At or below 120% AMI,shortage,-1081,339.561261041362,31.41177252926568
-Chesterfield County,Cumulative,At or below 120% AMI,shortage_affordable_only,-6169,492.0846979941563,7.976733635826816
+Chesterfield County,Cumulative,At or below 120% AMI,affordable,32320,906.2405033985184,2.803961953584525
+Chesterfield County,Cumulative,At or below 120% AMI,available,26936,982.8651993025289,3.64889070130134
+Chesterfield County,Cumulative,At or below 120% AMI,shortage,-1426,274.4595598626508,19.246813454603842
+Chesterfield County,Cumulative,At or below 120% AMI,shortage_affordable_only,-6810,467.71679465249053,6.8680880272025044
 Chesterfield County,Discrete,Below 30% AMI,renters,5696,505.19347778846077,8.869267517353595
-Chesterfield County,Discrete,Below 30% AMI,affordable,1213,215.39568240798144,17.757269778069368
-Chesterfield County,Discrete,Below 30% AMI,available,735,172.27594144279112,23.438903597658655
-Chesterfield County,Discrete,Below 30% AMI,shortage,4961,458.03520607045044,9.23271933220017
-Chesterfield County,Discrete,Below 30% AMI,shortage_affordable_only,4483,483.48345369826257,10.784819399916632
+Chesterfield County,Discrete,Below 30% AMI,affordable,2905,385.40731700371236,13.26703328756325
+Chesterfield County,Discrete,Below 30% AMI,available,1145,253.65468653269548,22.153247732113144
+Chesterfield County,Discrete,Below 30% AMI,shortage,4551,418.08390306253125,9.18663816880974
+Chesterfield County,Discrete,Below 30% AMI,shortage_affordable_only,2791,548.5251589489766,19.653355748798873
 Chesterfield County,Discrete,30-50% AMI,renters,5307,534.5202521888202,10.071985155244398
-Chesterfield County,Discrete,30-50% AMI,affordable,6222,533.6129215077161,8.576228246668533
-Chesterfield County,Discrete,30-50% AMI,available,3584,392.9499968189337,10.964006607671141
-Chesterfield County,Discrete,30-50% AMI,shortage,1723,584.9935042374402,33.9520315866187
-Chesterfield County,Discrete,30-50% AMI,shortage_affordable_only,-915,696.7571671680171,76.1483242806576
+Chesterfield County,Discrete,30-50% AMI,affordable,10721,653.6783995207429,6.09717749762842
+Chesterfield County,Discrete,30-50% AMI,available,4931,415.40089070679664,8.424272778478942
+Chesterfield County,Discrete,30-50% AMI,shortage,376,600.6757860942956,159.75419842933394
+Chesterfield County,Discrete,30-50% AMI,shortage_affordable_only,-5414,821.1470331189172,15.167104416677452
 Chesterfield County,Discrete,50-80% AMI,renters,7727,652.5209958307855,8.444687405600952
-Chesterfield County,Discrete,50-80% AMI,affordable,18683,800.8566663267529,4.286552835876213
-Chesterfield County,Discrete,50-80% AMI,available,11917,718.7535043392833,6.031329230001538
-Chesterfield County,Discrete,50-80% AMI,shortage,-4190,697.895586746327,16.65621925408895
-Chesterfield County,Discrete,50-80% AMI,shortage_affordable_only,-10956,907.7969211227806,8.285842653548563
+Chesterfield County,Discrete,50-80% AMI,affordable,16938,788.6960758112087,4.656370739232547
+Chesterfield County,Discrete,50-80% AMI,available,9382,704.6954661412261,7.511143318495268
+Chesterfield County,Discrete,50-80% AMI,shortage,-1655,632.5754105243105,38.22207918575894
+Chesterfield County,Discrete,50-80% AMI,shortage_affordable_only,-9211,811.8958984993088,8.81441644228975
 Chesterfield County,Discrete,80-100% AMI,renters,3868,466.0483344032033,12.04881940028964
-Chesterfield County,Discrete,80-100% AMI,affordable,4478,423.6188145019057,9.460000323847828
-Chesterfield County,Discrete,80-100% AMI,available,2463,287.2604219171169,11.663029716488708
-Chesterfield County,Discrete,80-100% AMI,shortage,1405,539.99870370214785,38.434071437875296
-Chesterfield County,Discrete,80-100% AMI,shortage_affordable_only,-610,624.6061559094659,102.39445178843702
+Chesterfield County,Discrete,80-100% AMI,affordable,1506,262.2205178852334,17.4117209751151
+Chesterfield County,Discrete,80-100% AMI,available,819,222.86857113554618,27.212279747929934
+Chesterfield County,Discrete,80-100% AMI,shortage,3049,505.04678001151535,16.564341751771575
+Chesterfield County,Discrete,80-100% AMI,shortage_affordable_only,2362,548.2542749491334,23.21144263120802
 Chesterfield County,Discrete,100-120% AMI,renters,2912,338.6250138427461,11.628606244599798
-Chesterfield County,Discrete,100-120% AMI,affordable,1083,223.44630227417056,20.632160874807994
-Chesterfield County,Discrete,100-120% AMI,available,687,200.54263885767537,29.19106824711432
-Chesterfield County,Discrete,100-120% AMI,shortage,2225,335.56497135428185,15.081571746259858
-Chesterfield County,Discrete,100-120% AMI,shortage_affordable_only,1829,341.365859452875,18.66407104717742
+Chesterfield County,Discrete,100-120% AMI,affordable,250,116.01724009818541,46.406896039274166
+Chesterfield County,Discrete,100-120% AMI,available,220,112.31429116546121,51.051950529755096
+Chesterfield County,Discrete,100-120% AMI,shortage,2692,357.04187429487877,13.263071110508125
+Chesterfield County,Discrete,100-120% AMI,shortage_affordable_only,2662,359.4234271719082,13.502007031251248
 Chesterfield County,Discrete,Above 120% AMI,renters,5679,438.48409321205713,7.7211497307986825
-Chesterfield County,Discrete,Above 120% AMI,affordable,1344,193.56187641165295,14.401925328247986
-Chesterfield County,Discrete,Above 120% AMI,available,1344,193.56187641165295,14.401925328247986
-Chesterfield County,Discrete,Above 120% AMI,shortage,4335,451.37290569993235,10.412293095730849
-Chesterfield County,Discrete,Above 120% AMI,shortage_affordable_only,4335,451.37290569993235,10.412293095730849
+Chesterfield County,Discrete,Above 120% AMI,affordable,703,111.16991499502012,15.8136436692774
+Chesterfield County,Discrete,Above 120% AMI,available,703,111.16991499502012,15.8136436692774
+Chesterfield County,Discrete,Above 120% AMI,shortage,4976,433.0762634917781,8.703301115188466
+Chesterfield County,Discrete,Above 120% AMI,shortage_affordable_only,4976,433.0762634917781,8.703301115188466
 Henrico County,Cumulative,At or below 30% AMI,renters,9372,537.6849914215571,5.737142460750716
-Henrico County,Cumulative,At or below 30% AMI,affordable,2299,311.1692465524188,13.534982451170894
-Henrico County,Cumulative,At or below 30% AMI,available,1335,266.32226718770625,19.94923349720646
-Henrico County,Cumulative,At or below 30% AMI,shortage,8037,469.6206980106392,5.843233768951589
-Henrico County,Cumulative,At or below 30% AMI,shortage_affordable_only,7073,527.9213483086282,7.463895777020052
+Henrico County,Cumulative,At or below 30% AMI,affordable,4087,369.94655019340297,9.051787379334549
+Henrico County,Cumulative,At or below 30% AMI,available,1781,261.2249031007572,14.667316288644425
+Henrico County,Cumulative,At or below 30% AMI,shortage,7591,465.60015034361834,6.133581219122887
+Henrico County,Cumulative,At or below 30% AMI,shortage_affordable_only,5285,538.5823056878122,10.190772103837507
 Henrico County,Cumulative,At or below 50% AMI,renters,17715,686.0376811808518,3.8726372067787285
-Henrico County,Cumulative,At or below 50% AMI,affordable,13745,694.6453051737988,5.0538036025740185
-Henrico County,Cumulative,At or below 50% AMI,available,8607,514.9792228818558,5.98326040294941
-Henrico County,Cumulative,At or below 50% AMI,shortage,9108,635.3320391732185,6.975538418678289
-Henrico County,Cumulative,At or below 50% AMI,shortage_affordable_only,3970,819.7985118308035,20.649836570045426
+Henrico County,Cumulative,At or below 50% AMI,affordable,19894,794.4592185883427,3.9934614385661136
+Henrico County,Cumulative,At or below 50% AMI,available,11089,635.0461794231976,5.726811970630333
+Henrico County,Cumulative,At or below 50% AMI,shortage,6626,551.6406892171751,8.325395249278223
+Henrico County,Cumulative,At or below 50% AMI,shortage_affordable_only,-2179,817.7573906728084,37.52902205933035
 Henrico County,Cumulative,At or below 80% AMI,renters,29466,923.4943963013528,3.1341016639562644
-Henrico County,Cumulative,At or below 80% AMI,affordable,40851,999.8413624170587,2.447532159352424
-Henrico County,Cumulative,At or below 80% AMI,available,28386,1017.9738208814606,3.586182698800326
-Henrico County,Cumulative,At or below 80% AMI,shortage,1080,586.4196449642525,54.29811527446782
-Henrico County,Cumulative,At or below 80% AMI,shortage_affordable_only,-11385,867.9246223031122,7.62340467547749
+Henrico County,Cumulative,At or below 80% AMI,affordable,46355,988.1236511692249,2.1316441617284543
+Henrico County,Cumulative,At or below 80% AMI,available,30850,989.9938383646638,3.209056202154502
+Henrico County,Cumulative,At or below 80% AMI,shortage,-1384,404.0788289430665,29.196447177967233
+Henrico County,Cumulative,At or below 80% AMI,shortage_affordable_only,-16889,782.6058714321022,4.6338200688738365
 Henrico County,Cumulative,At or below 100% AMI,renters,34655,917.3375605522757,2.6470568765034646
-Henrico County,Cumulative,At or below 100% AMI,affordable,47073,1015.8366994748714,2.1580028880140874
-Henrico County,Cumulative,At or below 100% AMI,available,36192,989.3508225093867,2.733617436199676
-Henrico County,Cumulative,At or below 100% AMI,shortage,-1537,375.1617651093992,24.40870299996091
-Henrico County,Cumulative,At or below 100% AMI,shortage_affordable_only,-12418,697.978223155995,5.6206975612497585
+Henrico County,Cumulative,At or below 100% AMI,affordable,48692,1007.1211198262104,2.068350283057197
+Henrico County,Cumulative,At or below 100% AMI,available,36762,976.9407863325188,2.657474528949782
+Henrico County,Cumulative,At or below 100% AMI,shortage,-2107,339.7063437735598,16.122750060444226
+Henrico County,Cumulative,At or below 100% AMI,shortage_affordable_only,-14037,707.083481634241,5.0372834767702575
 Henrico County,Cumulative,At or below 120% AMI,renters,37847,937.0938320147028,2.4760055804018886
-Henrico County,Cumulative,At or below 120% AMI,affordable,48536,1041.700868771837,2.146243754680725
-Henrico County,Cumulative,At or below 120% AMI,available,39898,1039.3816190408604,2.605097045067072
-Henrico County,Cumulative,At or below 120% AMI,shortage,-2051,407.61906236092545,19.87416198736838
-Henrico County,Cumulative,At or below 120% AMI,shortage_affordable_only,-10689,664.7320888899527,6.218842631583429
+Henrico County,Cumulative,At or below 120% AMI,affordable,49074,1007.8900237625135,2.053816733428116
+Henrico County,Cumulative,At or below 120% AMI,available,39979,1004.5561457678709,2.5127095369265637
+Henrico County,Cumulative,At or below 120% AMI,shortage,-2132,349.55543194177375,16.39565815861978
+Henrico County,Cumulative,At or below 120% AMI,shortage_affordable_only,-11227,645.1377759827741,5.746306012138364
 Henrico County,Discrete,Below 30% AMI,renters,9372,537.6849914215571,5.737142460750716
-Henrico County,Discrete,Below 30% AMI,affordable,2299,311.1692465524188,13.534982451170894
-Henrico County,Discrete,Below 30% AMI,available,1335,266.32226718770625,19.94923349720646
-Henrico County,Discrete,Below 30% AMI,shortage,8037,469.6206980106392,5.843233768951589
-Henrico County,Discrete,Below 30% AMI,shortage_affordable_only,7073,527.9213483086282,7.463895777020052
+Henrico County,Discrete,Below 30% AMI,affordable,4087,369.94655019340297,9.051787379334549
+Henrico County,Discrete,Below 30% AMI,available,1781,261.2249031007572,14.667316288644425
+Henrico County,Discrete,Below 30% AMI,shortage,7591,465.60015034361834,6.133581219122887
+Henrico County,Discrete,Below 30% AMI,shortage_affordable_only,5285,538.5823056878122,10.190772103837507
 Henrico County,Discrete,30-50% AMI,renters,8343,607.0185746746141,7.275782987829488
-Henrico County,Discrete,30-50% AMI,affordable,11446,675.4744998887819,5.901402235617525
-Henrico County,Discrete,30-50% AMI,available,6734,508.84781614938663,7.556397626216017
-Henrico County,Discrete,30-50% AMI,shortage,1609,675.2443631752878,41.966709954958844
-Henrico County,Discrete,30-50% AMI,shortage_affordable_only,-3103,783.7244732685078,25.256992370883268
+Henrico County,Discrete,30-50% AMI,affordable,15807,734.0927053172508,4.644098850618401
+Henrico County,Discrete,30-50% AMI,available,8332,557.9835123012149,6.696873647398162
+Henrico County,Discrete,30-50% AMI,shortage,11,632.6503378644478,5751.366707858617
+Henrico County,Discrete,30-50% AMI,shortage_affordable_only,-7464,761.6584864622727,10.204427739312335
 Henrico County,Discrete,50-80% AMI,renters,11751,646.4672458833471,5.5013806985222296
-Henrico County,Discrete,50-80% AMI,affordable,27106,863.2915208665031,3.1848724299657016
-Henrico County,Discrete,50-80% AMI,available,16918,790.8137264868384,4.6743925197235985
-Henrico County,Discrete,50-80% AMI,shortage,-5167,880.6684676993948,17.044096529889583
-Henrico County,Discrete,50-80% AMI,shortage_affordable_only,-15355,1040.3872596297977,6.77556014086485
+Henrico County,Discrete,50-80% AMI,affordable,26461,807.5873946515015,3.0519912121669686
+Henrico County,Discrete,50-80% AMI,available,15772,753.0248335878439,4.7744409940898045
+Henrico County,Discrete,50-80% AMI,shortage,-4021,751.9060446624965,18.699478852586335
+Henrico County,Discrete,50-80% AMI,shortage_affordable_only,-14710,855.7494960559428,5.8174676822293865
 Henrico County,Discrete,80-100% AMI,renters,5189,476.9736890018149,9.192015590707552
-Henrico County,Discrete,80-100% AMI,affordable,6222,542.4170443487188,8.71772813160911
-Henrico County,Discrete,80-100% AMI,available,3658,467.6184876584757,12.783446901543897
-Henrico County,Discrete,80-100% AMI,shortage,1531,674.9078826032484,44.082814017194536
-Henrico County,Discrete,80-100% AMI,shortage_affordable_only,-1033,736.4422923759879,71.29160623194461
+Henrico County,Discrete,80-100% AMI,affordable,2337,273.3591044761451,11.697009177413142
+Henrico County,Discrete,80-100% AMI,available,1237,232.71409497492843,18.812780515353957
+Henrico County,Discrete,80-100% AMI,shortage,3952,469.0555937199769,11.868815630566218
+Henrico County,Discrete,80-100% AMI,shortage_affordable_only,2852,488.6109904617374,17.13222266696134
 Henrico County,Discrete,100-120% AMI,renters,3192,354.8608882365032,11.117195746757618
-Henrico County,Discrete,100-120% AMI,affordable,1463,245.69228722123128,16.79373118395292
-Henrico County,Discrete,100-120% AMI,available,680,156.0291639405916,22.94546528538112
-Henrico County,Discrete,100-120% AMI,shortage,2512,381.6509530971985,15.193111190175099
-Henrico County,Discrete,100-120% AMI,shortage_affordable_only,1729,445.98122157777004,25.79417128847716
+Henrico County,Discrete,100-120% AMI,affordable,382,111.94172591129727,29.30411673070609
+Henrico County,Discrete,100-120% AMI,available,101,53.67401605991488,53.14259015833156
+Henrico County,Discrete,100-120% AMI,shortage,3091,364.79192699400573,11.801744645551787
+Henrico County,Discrete,100-120% AMI,shortage_affordable_only,2810,373.4736938527264,13.290878784794533
 Henrico County,Discrete,Above 120% AMI,renters,9639,561.0457646217463,5.820580606097586
-Henrico County,Discrete,Above 120% AMI,affordable,1991,264.3489171530687,13.277193227175726
-Henrico County,Discrete,Above 120% AMI,available,1991,264.3489171530687,13.277193227175726
-Henrico County,Discrete,Above 120% AMI,shortage,7648,545.3204562456831,7.130236091078493
-Henrico County,Discrete,Above 120% AMI,shortage_affordable_only,7648,545.3204562456831,7.130236091078493
+Henrico County,Discrete,Above 120% AMI,affordable,1453,197.1964756277353,13.571677606864096
+Henrico County,Discrete,Above 120% AMI,available,1453,197.1964756277353,13.571677606864096
+Henrico County,Discrete,Above 120% AMI,shortage,8186,544.4489875093901,6.650977125694968
+Henrico County,Discrete,Above 120% AMI,shortage_affordable_only,8186,544.4489875093901,6.650977125694968
 Richmond city,Cumulative,At or below 30% AMI,renters,16290,674.891361627929,4.14297950661712
-Richmond city,Cumulative,At or below 30% AMI,affordable,6802,474.2666444100829,6.972458753456085
-Richmond city,Cumulative,At or below 30% AMI,available,5384,418.05591731250496,7.764783011004921
-Richmond city,Cumulative,At or below 30% AMI,shortage,10906,603.0732128025585,5.529737876421772
-Richmond city,Cumulative,At or below 30% AMI,shortage_affordable_only,9488,676.4713593345989,7.129757159934642
+Richmond city,Cumulative,At or below 30% AMI,affordable,9171,530.551976718587,5.7851049691264524
+Richmond city,Cumulative,At or below 30% AMI,available,6344,512.882978855801,8.084536236692953
+Richmond city,Cumulative,At or below 30% AMI,shortage,9946,575.4169792420103,5.785411011884277
+Richmond city,Cumulative,At or below 30% AMI,shortage_affordable_only,7119,619.3230578623728,8.699579405286878
 Richmond city,Cumulative,At or below 50% AMI,renters,25091,719.062445132549,2.865818202273919
-Richmond city,Cumulative,At or below 50% AMI,affordable,25544,940.6979323885006,3.682657110822505
-Richmond city,Cumulative,At or below 50% AMI,available,16773,743.7676384463094,4.434314901605613
-Richmond city,Cumulative,At or below 50% AMI,shortage,8318,646.9814525935036,7.778089115093816
-Richmond city,Cumulative,At or below 50% AMI,shortage_affordable_only,-453,929.8500416733873,205.2649098616749
+Richmond city,Cumulative,At or below 50% AMI,affordable,29349,892.7890008283033,3.0419741757071908
+Richmond city,Cumulative,At or below 50% AMI,available,18566,808.9294777667582,4.357047709613046
+Richmond city,Cumulative,At or below 50% AMI,shortage,6525,559.8441747486527,8.579987352469773
+Richmond city,Cumulative,At or below 50% AMI,shortage_affordable_only,-4258,792.1244851663153,18.603205382017737
 Richmond city,Cumulative,At or below 80% AMI,renters,38430,920.8052725739575,2.396058476643137
-Richmond city,Cumulative,At or below 80% AMI,affordable,53902,1000.0887460620683,1.8553833736448895
-Richmond city,Cumulative,At or below 80% AMI,available,39445,909.9704665537229,2.3069348879546783
-Richmond city,Cumulative,At or below 80% AMI,shortage,-1015,535.5039682392652,52.75901164918869
-Richmond city,Cumulative,At or below 80% AMI,shortage_affordable_only,-15472,887.8056375130765,5.738143985994548
+Richmond city,Cumulative,At or below 80% AMI,affordable,56904,876.198379363943,1.539783458744452
+Richmond city,Cumulative,At or below 80% AMI,available,40964,904.723991060257,2.208583124353718
+Richmond city,Cumulative,At or below 80% AMI,shortage,-2534,365.29611276333065,14.415789769665771
+Richmond city,Cumulative,At or below 80% AMI,shortage_affordable_only,-18474,750.1062258107181,4.060334663909917
 Richmond city,Cumulative,At or below 100% AMI,renters,43984,978.79691458443,2.2253476595680928
-Richmond city,Cumulative,At or below 100% AMI,affordable,59201,998.1872068905712,1.686098557271957
-Richmond city,Cumulative,At or below 100% AMI,available,46975,986.9148139530585,2.100936272385436
-Richmond city,Cumulative,At or below 100% AMI,shortage,-2991,386.0026554312807,12.905471595830182
-Richmond city,Cumulative,At or below 100% AMI,shortage_affordable_only,-15217,745.1570975304469,4.896872560494493
+Richmond city,Cumulative,At or below 100% AMI,affordable,60611,965.1674725144854,1.5923965493301304
+Richmond city,Cumulative,At or below 100% AMI,available,47458,993.9379507796249,2.0943527977993694
+Richmond city,Cumulative,At or below 100% AMI,shortage,-3474,367.6218845498728,10.582092243807507
+Richmond city,Cumulative,At or below 100% AMI,shortage_affordable_only,-16627,726.3028638247271,4.368213531152505
 Richmond city,Cumulative,At or below 120% AMI,renters,48479,1022.5166013322229,2.109194911883956
-Richmond city,Cumulative,At or below 120% AMI,affordable,60543,961.5315127441222,1.5881794967942162
-Richmond city,Cumulative,At or below 120% AMI,available,51887,1017.5657718300081,1.9611189157785343
-Richmond city,Cumulative,At or below 120% AMI,shortage,-3408,354.2338210843228,10.394184890971914
-Richmond city,Cumulative,At or below 120% AMI,shortage_affordable_only,-12064,689.0297163403042,5.7114532190011955
+Richmond city,Cumulative,At or below 120% AMI,affordable,60982,976.0580669202012,1.600567490276149
+Richmond city,Cumulative,At or below 120% AMI,available,52133,1022.0338546251783,1.9604355295593543
+Richmond city,Cumulative,At or below 120% AMI,shortage,-3654,344.838657925703,9.43729222566237
+Richmond city,Cumulative,At or below 120% AMI,shortage_affordable_only,-12503,696.7420254297856,5.572598779731149
 Richmond city,Discrete,Below 30% AMI,renters,16290,674.891361627929,4.14297950661712
-Richmond city,Discrete,Below 30% AMI,affordable,6802,474.2666444100829,6.972458753456085
-Richmond city,Discrete,Below 30% AMI,available,5384,418.05591731250496,7.764783011004921
-Richmond city,Discrete,Below 30% AMI,shortage,10906,603.0732128025585,5.529737876421772
-Richmond city,Discrete,Below 30% AMI,shortage_affordable_only,9488,676.4713593345989,7.129757159934642
+Richmond city,Discrete,Below 30% AMI,affordable,9171,530.551976718587,5.7851049691264524
+Richmond city,Discrete,Below 30% AMI,available,6344,512.882978855801,8.084536236692953
+Richmond city,Discrete,Below 30% AMI,shortage,9946,575.4169792420103,5.785411011884277
+Richmond city,Discrete,Below 30% AMI,shortage_affordable_only,7119,619.3230578623728,8.699579405286878
 Richmond city,Discrete,30-50% AMI,renters,8801,527.1533458112544,5.989698282141284
-Richmond city,Discrete,30-50% AMI,affordable,18742,853.3510121866617,4.553148074840794
-Richmond city,Discrete,30-50% AMI,available,10665,609.2321806996082,5.712444263474994
-Richmond city,Discrete,30-50% AMI,shortage,-1864,785.8252986510424,42.15800958428339
-Richmond city,Discrete,30-50% AMI,shortage_affordable_only,-9941,985.2164229244253,9.910636987470328
+Richmond city,Discrete,30-50% AMI,affordable,20178,762.2488438823636,3.7776233714063023
+Richmond city,Discrete,30-50% AMI,available,10911,604.2216066974103,5.5377289588251335
+Richmond city,Discrete,30-50% AMI,shortage,-2110,761.2839811791655,36.079809534557604
+Richmond city,Discrete,30-50% AMI,shortage_affordable_only,-11377,925.2082198078441,8.132268786216438
 Richmond city,Discrete,50-80% AMI,renters,13339,843.8341957991511,6.326067889640536
-Richmond city,Discrete,50-80% AMI,affordable,28358,1060.6031774419687,3.7400492892374944
-Richmond city,Discrete,50-80% AMI,available,17304,885.5186333443244,5.117421598152591
-Richmond city,Discrete,50-80% AMI,shortage,-3965,876.8313977042565,22.114284935794615
-Richmond city,Discrete,50-80% AMI,shortage_affordable_only,-15019,1164.8108644754307,7.755582025936684
+Richmond city,Discrete,50-80% AMI,affordable,27555,973.7560269389865,3.5338632804898804
+Richmond city,Discrete,50-80% AMI,available,16446,805.2684335052505,4.896439459474951
+Richmond city,Discrete,50-80% AMI,shortage,-3107,747.7810508430927,24.06762313624373
+Richmond city,Discrete,50-80% AMI,shortage_affordable_only,-14216,1058.7347873759509,7.447487249408772
 Richmond city,Discrete,80-100% AMI,renters,5554,436.5304685815184,7.859749164233317
-Richmond city,Discrete,80-100% AMI,affordable,5299,423.97688616244164,8.0010735263718
-Richmond city,Discrete,80-100% AMI,available,2991,416.79617320700055,13.935010805984637
-Richmond city,Discrete,80-100% AMI,shortage,2563,558.122029667348,21.776122889869214
-Richmond city,Discrete,80-100% AMI,shortage_affordable_only,255,552.4041545824941,216.62908022842907
+Richmond city,Discrete,80-100% AMI,affordable,3707,381.9766354111204,10.30419841950689
+Richmond city,Discrete,80-100% AMI,available,1700,277.3466242808807,16.314507310640042
+Richmond city,Discrete,80-100% AMI,shortage,3854,420.39980970499977,10.908142441748826
+Richmond city,Discrete,80-100% AMI,shortage_affordable_only,1847,484.6849492195936,26.24174061827794
 Richmond city,Discrete,100-120% AMI,renters,4495,347.5783364940917,7.732554760713942
-Richmond city,Discrete,100-120% AMI,affordable,1342,214.4393853749819,15.979089819298203
-Richmond city,Discrete,100-120% AMI,available,536,149.8782839506778,27.962366408708544
-Richmond city,Discrete,100-120% AMI,shortage,3959,374.0132350599374,9.447164310682936
-Richmond city,Discrete,100-120% AMI,shortage_affordable_only,3153,462.69023114822727,14.674602954272986
+Richmond city,Discrete,100-120% AMI,affordable,371,137.92352953720408,37.17615351407118
+Richmond city,Discrete,100-120% AMI,available,203,94.55738998089996,46.57999506448274
+Richmond city,Discrete,100-120% AMI,shortage,4292,365.92745182617824,8.525802698652802
+Richmond city,Discrete,100-120% AMI,shortage_affordable_only,4124,378.08385313313767,9.167891686060564
 Richmond city,Discrete,Above 120% AMI,renters,8947,605.188606964804,6.7641511899497475
-Richmond city,Discrete,Above 120% AMI,affordable,718,133.0924490720642,18.536552795552115
-Richmond city,Discrete,Above 120% AMI,available,718,133.0924490720642,18.536552795552115
-Richmond city,Discrete,Above 120% AMI,shortage,8229,581.3734170049402,7.064933977457044
-Richmond city,Discrete,Above 120% AMI,shortage_affordable_only,8229,581.3734170049402,7.064933977457044
+Richmond city,Discrete,Above 120% AMI,affordable,279,91.71641074529683,32.87326550010639
+Richmond city,Discrete,Above 120% AMI,available,279,91.71641074529683,32.87326550010639
+Richmond city,Discrete,Above 120% AMI,shortage,8668,591.1266784708672,6.819643268007236
+Richmond city,Discrete,Above 120% AMI,shortage_affordable_only,8668,591.1266784708672,6.819643268007236

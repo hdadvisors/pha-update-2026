@@ -22,19 +22,32 @@
 #
 # Method decisions settled with Jonathan on 2026-09-09, recorded in METHODOLOGY.md:
 #
-#  1. RENT THRESHOLD BASIS — a fixed 3-person income limit. The threshold at a band is
-#     30% of that band's 3-person HUD FY2026 limit, divided by 12. Neither alternative is
-#     available on both sides of the ratio: BDSP is NA on all 231 vacant rows, so HUD's
-#     bedroom-based generic size cannot be applied to the supply side, and a vacant unit
-#     has no occupant whose actual size could set the limit. A fixed size is the only rule
-#     that prices a rent identically wherever it appears.
+#  1. RENT THRESHOLD BASIS — OVERRIDDEN 2026-09-09 (second session). Was a fixed 3-person
+#     income limit, on the grounds that BDSP was NA on all 231 vacant rows. pums_collect.R
+#     now requests BDSP in the vacant supplement, so it is populated on both record types
+#     and the fixed-size workaround is retired. The threshold is now bedroom-based, using
+#     HUD's generic occupancy standard of 1.5 persons per bedroom with a studio at 1
+#     person (Joice, "Measuring Housing Affordability," Cityscape 16:1, 2014; the same
+#     rule HUD applies to its own LIHTC and HOME rent limits). Section 2 builds it.
 #
-#  2. RENT MEASURE — contract rent on the vacant side, gross rent on the occupied side,
-#     used as they arrive and caveated. asking_rent comes from RNTP and excludes the
-#     utilities that GRNTP includes, so the vacant side's affordability is overstated.
-#     RNTP is NA on all 21,066 occupied rows, so no utility differential can be computed
-#     from this file. Vacant units are a small share of the rental stock (section 9 logs
-#     it), which bounds the bias.
+#     Why this matters: the fixed 3-person rule priced every unit in the file off one
+#     limit, so the 80% AMI ceiling sat at $2,044 and 83% of the rental stock cleared it.
+#     The cumulative shortage collapsed to 858 units at a CV of 105.3 and went negative
+#     above that. A bedroom-based ceiling prices a studio and a 4-bedroom against
+#     different limits, which is what the measure is supposed to do.
+#
+#  2. RENT MEASURE — OVERRIDDEN 2026-09-09 (second session). Was contract rent on the
+#     vacant side against gross rent on the occupied side, because RNTP was absent from
+#     the main pull. pums_collect.R now requests RNTP in the main call, so RNTP is
+#     populated on all 5,287 occupied cash-renter rows as well. Both sides are now
+#     contract rent: asking_rent (vacant) against contract_rent (occupied), each from
+#     RNTP, each ADJHSG-adjusted to 2024 dollars. No utility allowance is imputed and
+#     none is needed — the two sides are the same measure.
+#
+#     The old mismatch was worth $142 a month at the median: occupied cash renters carry
+#     a median contract rent of $1,200 against a median gross rent of $1,404.
+#     housing_cost (GRNTP) still carries every cost-burden figure in the report; only the
+#     gap's affordability test moved to contract rent.
 #
 #  3. BAND SET — both readings published in one frame. `basis == "Cumulative"` carries the
 #     five at-or-below thresholds (30/50/80/100/120% AMI), which is the NLIHC headline and
@@ -72,6 +85,9 @@ hud_ami <- read_rds("data/hud_ami.rds")
 stopifnot(
   all(pums_ami$record_type == "Occupied household"),
   "asking_rent" %in% names(pums_hh),
+  "bedrooms" %in% names(pums_hh),
+  "bedrooms" %in% names(pums_ami),
+  "contract_rent" %in% names(pums_ami),
   n_distinct(hud_ami$hud_area) == 1
 )
 
@@ -81,33 +97,74 @@ stopifnot(length(ami_levels) == 6, !anyNA(ami_levels))
 region_label <- "Richmond region (core-3 PUMAs)"
 locality_levels <- c(region_label, unique(unname(puma_locality)))
 
-## 2. Rent-affordability thresholds ----
-# Decision 1: a fixed 3-person limit sets every threshold. 30% of the annual limit,
-# divided by 12, is the monthly rent a household at that limit can afford.
+## 2. Rent-affordability ceilings by bedroom count ----
+# Decision 1 as revised: HUD's bedroom-based generic household size. A unit is priced
+# against the income limit for the household HUD assumes would occupy it, not against one
+# fixed size. The occupancy standard is 1.5 persons per bedroom with a studio at 1 person
+# — HUD's own rule for its LIHTC and HOME rent limits, and the RHUD convention behind
+# Joice (2014). A studio gets 1 person, a 1-bedroom 1.5, a 2-bedroom 3, a 3-bedroom 4.5,
+# a 4-bedroom 6, then the cap at 8, the largest size HUD publishes.
+#
+# Half-person sizes are not an artifact to round away. HUD prices a 1-bedroom at the
+# midpoint of its 1-person and 2-person limits, and approx() below reproduces that linear
+# interpolation exactly. Rounding would move a 1-bedroom ceiling by a full family-size
+# step in whichever direction the rounding rule happened to go.
+#
+# The grid runs to 12 bedrooms so no observed BDSP can fall off the end. Six bedrooms and
+# above all collapse onto the 8-person cap, which is intended.
 
 threshold_pct <- c(30, 50, 80, 100, 120)
 
-thresholds <- hud_ami |>
-  filter(household_size == 3, pct_ami %in% threshold_pct) |>
-  arrange(pct_ami) |>
-  mutate(max_rent = income_limit * 0.30 / 12)
+generic_hh_size <- function(bedrooms) pmin(pmax(1.5 * bedrooms, 1), 8)
+
+# Linear interpolation between the whole-person HUD limits, matching HUD's own treatment
+# of a half-person generic size. rule = 2 clamps outside 1-8, which generic_hh_size()
+# already guarantees against.
+size_limit <- function(pct, size) {
+  lim <- hud_ami |>
+    filter(pct_ami == pct) |>
+    arrange(household_size)
+  approx(lim$household_size, lim$income_limit, xout = size, rule = 2)$y
+}
+
+rent_limits <- expand_grid(bed_key = 0:12, pct_ami = threshold_pct) |>
+  mutate(
+    generic_size = generic_hh_size(bed_key),
+    income_limit = map2_dbl(pct_ami, generic_size, size_limit),
+    max_rent = income_limit * 0.30 / 12
+  )
 
 stopifnot(
-  nrow(thresholds) == length(threshold_pct),
-  identical(thresholds$pct_ami, threshold_pct),
-  all(diff(thresholds$max_rent) > 0)
+  !anyNA(rent_limits$max_rent),
+  all(rent_limits$max_rent > 0)
 )
 
-# Named by AMI percentage, so an indicator expression below can read thr[["30"]].
-thr <- set_names(thresholds$max_rent, as.character(thresholds$pct_ami))
+# Wide, one column per cumulative threshold: mr1 is the 30% ceiling, mr5 the 120% one.
+# The join key is named bed_key on both sides, so join_by() drops neither column
+# (CLAUDE.md known gotcha).
+rent_limits_wide <- rent_limits |>
+  mutate(col = paste0("mr", match(pct_ami, threshold_pct))) |>
+  select(bed_key, col, max_rent) |>
+  pivot_wider(names_from = col, values_from = max_rent)
 
-message("Rent-affordability thresholds (30% of the 3-person HUD FY2026 limit):")
-thresholds |>
-  transmute(
-    pct_ami,
-    annual_limit_3person = income_limit,
-    max_monthly_rent = round(max_rent)
-  ) |>
+mr_cols <- paste0("mr", seq_along(threshold_pct))
+
+stopifnot(
+  nrow(rent_limits_wide) == 13,
+  all(mr_cols %in% names(rent_limits_wide)),
+  # Ceilings rise across AMI steps within every bedroom count. This is what makes the
+  # discrete rent windows in section 4 tile the rent range exactly once per record.
+  all(apply(as.matrix(rent_limits_wide[mr_cols]), 1, \(x) all(diff(x) > 0))),
+  # And a larger unit never gets a lower ceiling at a given AMI step.
+  all(apply(as.matrix(rent_limits_wide[mr_cols]), 2, \(x) all(diff(x) >= 0)))
+)
+
+message("Rent ceilings by bedroom count (30% of the HUD FY2026 limit, monthly):")
+rent_limits |>
+  filter(bed_key <= 6) |>
+  select(bed_key, generic_size, pct_ami, max_rent) |>
+  mutate(max_rent = round(max_rent)) |>
+  pivot_wider(names_from = pct_ami, values_from = max_rent, names_prefix = "pct") |>
   as.data.frame() |>
   print(row.names = FALSE)
 
@@ -117,16 +174,20 @@ thresholds |>
 # pums_hh.rds, which pums_ami.R filters out. No-cash-rent renters are dropped from both
 # sides (decision 4). Owner-occupied units never enter — this is a rental gap.
 #
-# `rent` holds gross rent for an occupied unit and contract asking rent for a vacant one,
-# both in 2024 dollars (decision 2). `band_rank` is the occupant household's AMI band as
-# an integer 1-6, and is NA on a vacant row, which has no occupant to classify.
+# `rent` is contract rent on both sides, in 2024 dollars (decision 2 as revised):
+# contract_rent (RNTP paid) for an occupied renter, asking_rent (RNTP asked) for a vacant
+# unit. housing_cost / GRNTP is deliberately not used here — it carries utilities on the
+# occupied side only, and the vacant side has no comparable figure.
+#
+# `band_rank` is the occupant household's AMI band as an integer 1-6, and is NA on a
+# vacant row, which has no occupant to classify.
 
 renter_hh <- pums_ami |>
   filter(tenure == "Renter", tenure_detail != "Renter, no cash rent") |>
   mutate(
     is_renter_hh = TRUE,
     is_vacant = FALSE,
-    rent = housing_cost,
+    rent = contract_rent,
     band_rank = as.integer(ami_band)
   )
 
@@ -144,6 +205,22 @@ vacant_units <- pums_hh |>
 # in this select() are used downstream, and each is present on both sides.
 rental_units <- bind_rows(renter_hh, vacant_units)
 
+# Each unit's own rent ceilings, from its bedroom count (section 2). An NA bedroom count
+# falls back to bed_key 2, whose generic size is 3 persons — exactly the fixed-size rule
+# this session superseded, so the fallback degrades to the old behavior for that record
+# instead of dropping it. BDSP is populated on every record in the current file, so the
+# fallback fires on nothing; the count is logged rather than asserted, because a future
+# re-pull could legitimately introduce a missing value.
+n_bed_missing <- sum(is.na(rental_units$bedrooms))
+message(
+  "Rental units with a missing bedroom count (3-person fallback applied): ",
+  n_bed_missing
+)
+
+rental_units <- rental_units |>
+  mutate(bed_key = pmin(coalesce(bedrooms, 2), 12)) |>
+  left_join(rent_limits_wide, by = join_by(bed_key))
+
 stopifnot(
   nrow(rental_units) == nrow(renter_hh) + nrow(vacant_units),
   # A rent is required on every row: an occupied renter paying cash rent has a GRNTP, and
@@ -153,8 +230,21 @@ stopifnot(
   all(!is.na(rental_units$band_rank[rental_units$is_renter_hh])),
   all(is.na(rental_units$band_rank[rental_units$is_vacant])),
   # is_renter_hh and is_vacant partition the frame
-  all(xor(rental_units$is_renter_hh, rental_units$is_vacant))
+  all(xor(rental_units$is_renter_hh, rental_units$is_vacant)),
+  # Every unit got its bedroom-based ceilings, and they rise across the five thresholds
+  all(map_lgl(rental_units[mr_cols], \(x) !anyNA(x))),
+  all(apply(as.matrix(rental_units[mr_cols]), 1, \(x) all(diff(x) > 0)))
 )
+
+message("\nRental units by bedroom count (unweighted records):")
+rental_units |>
+  count(is_vacant, bed_key, name = "records") |>
+  mutate(side = if_else(is_vacant, "Vacant for rent", "Renter household")) |>
+  select(side, bedrooms = bed_key, records) |>
+  pivot_wider(names_from = side, values_from = records, values_fill = 0) |>
+  arrange(bedrooms) |>
+  as.data.frame() |>
+  print(row.names = FALSE)
 
 message(
   "\nRental-unit records: ", nrow(rental_units),
@@ -173,19 +263,22 @@ message(
 # d1-d6 for the discrete bands; section 5 maps codes back to labels.
 #
 # Cumulative at threshold k (rank_max = k): a renter household counts when its band rank
-# is at or below k; a unit is affordable when its rent is at or below that threshold's
-# max_rent; a unit is available when it is affordable and is either vacant or occupied by
-# a household at or below k.
+# is at or below k; a unit is affordable when its rent is at or below its OWN mrk ceiling
+# — the bedroom-based one attached in section 3, so the comparison is per record rather
+# than against a single scalar; a unit is available when it is affordable and is either
+# vacant or occupied by a household at or below k.
 #
 # Discrete band k: the renter household must be in band k exactly, and the unit's rent
-# must fall inside band k's own rent window — above band k-1's threshold and at or below
-# band k's. The availability income test stays cumulative (vacant, or occupant at or below
-# k), because that is the threshold in question at band k under the Joice definition.
+# must fall inside band k's own rent window — above its mr(k-1) ceiling and at or below
+# its mrk ceiling. Those edges are per record too, so a studio and a 4-bedroom renting at
+# the same dollar figure can land in different bands, which is the point. Band 1's window
+# is open at the bottom and band 6 sits above mr5 with no upper bound. The availability
+# income test stays cumulative (vacant, or occupant at or below k), because that is the
+# threshold in question at band k under the Joice definition.
 
-# Rent window edges by band rank. Band 1's window is open at the bottom, and band 6 sits
-# above the 120% threshold with no upper bound.
-band_lower <- c(-Inf, thr[["30"]], thr[["50"]], thr[["80"]], thr[["100"]], thr[["120"]])
-band_upper <- c(thr[["30"]], thr[["50"]], thr[["80"]], thr[["100"]], thr[["120"]], Inf)
+# Window edges as column references, resolved per record when the expression evaluates.
+band_lo_expr <- c(list(expr(-Inf)), map(mr_cols, sym))
+band_hi_expr <- c(map(mr_cols, sym), list(expr(Inf)))
 
 # One helper per basis returns the five or six indicator expressions for a measure, so the
 # 70 columns are declared once each rather than typed out. imap() over the code vector
@@ -195,7 +288,7 @@ disc_codes <- set_names(seq_along(ami_levels), paste0("d", seq_along(ami_levels)
 
 cum_exprs <- cum_codes |>
   imap(\(k, code) {
-    max_rent <- thr[[as.character(threshold_pct[k])]]
+    max_rent <- sym(mr_cols[k])
     renters <- expr(as.numeric(is_renter_hh & band_rank <= !!k))
     afford <- expr(as.numeric(rent <= !!max_rent))
     avail <- expr(as.numeric(
@@ -230,8 +323,8 @@ cum_exprs <- cum_codes |>
 
 disc_exprs <- disc_codes |>
   imap(\(k, code) {
-    lo <- band_lower[k]
-    hi <- band_upper[k]
+    lo <- band_lo_expr[[k]]
+    hi <- band_hi_expr[[k]]
     renters <- expr(as.numeric(is_renter_hh & band_rank == !!k))
     afford <- expr(as.numeric(rent > !!lo & rent <= !!hi))
     avail <- expr(as.numeric(
@@ -545,6 +638,11 @@ message(
   " | vacant for rent: ", format(round(vacant_supply$units), big.mark = ","),
   " (", scales::percent(vacant_supply$units / rental_supply$units, accuracy = 0.1),
   " of stock, CV ", round(vacant_supply$units_cv * 100, 1), ")"
+)
+
+message("\nMedian contract rent, unweighted records — renter households: $",
+  format(median(renter_hh$rent), big.mark = ","),
+  " | vacant for rent: $", format(median(vacant_units$rent), big.mark = ",")
 )
 
 message("\n-- Cumulative affordable-and-available gap, region --")

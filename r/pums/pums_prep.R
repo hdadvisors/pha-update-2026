@@ -2,8 +2,8 @@
 # What:   Builds the analysis-ready housing-unit frame from the raw PUMS pull. Joins the
 #         80 housing replicate weights, drops group-quarters person records, keeps
 #         vacant-for-rent units as a second record type, adds the locality/core-3
-#         geography columns, and derives tenure, income, housing cost, cost burden,
-#         householder race group, and household earner count.
+#         geography columns, and derives tenure, income, housing cost, contract rent,
+#         bedrooms, cost burden, householder race group, and household earner count.
 # Source: data/pums_raw.rds and data/pums_wgt.rds (r/pums/pums_collect.R).
 # Units:  One row per occupied household (SPORDER == 1) plus one row per vacant-for-rent
 #         unit. `record_type` separates the two, and every downstream script must filter
@@ -18,6 +18,13 @@
 #         (income, tenure, cost burden, size, race group, earners) is NA on a
 #         vacant-supply row, because a vacant unit has no household, and `asking_rent`
 #         carries its rent instead.
+# Rents:  Three rent columns, and they are not interchangeable. `housing_cost` is GRNTP
+#         for an occupied renter — gross rent, utilities included. `contract_rent` is
+#         RNTP on that same row — contract rent, utilities excluded. `asking_rent` is
+#         RNTP on a vacant-for-rent row. pums_gap.R compares `contract_rent` against
+#         `asking_rent`, so both sides of the rental gap are the same measure.
+# Beds:   `bedrooms` (BDSP) is populated on both record types, which lets pums_gap.R set
+#         a bedroom-based generic household size on the supply side.
 # Output: data/pums_hh.rds
 # No CSV: this is an intermediate microdata frame carrying 80 replicate weight columns.
 #         export_csv() pairs live on the aggregated outputs (pums_ami.R, pums_gap.R).
@@ -172,6 +179,12 @@ message(
 # GRNTP, and SMOCP are NA on a housing-only supplemental record. Nothing is coerced to
 # zero — a vacant unit has no income, and a zero would band it into the bottom AMI tier.
 # `asking_rent` carries RNTP in its place.
+#
+# RNTP is not NA outside the cash-renter universe — it arrives as a hard 0 on every
+# owner-occupied row and on all 221 no-cash-rent renter rows. A 0 there is an absence of
+# rent, not a rent of zero, so `contract_rent_nominal` is gated on tenure_detail ==
+# "Renter" and those rows resolve to NA. Left ungated, a zero contract rent would read as
+# the most affordable unit in the file.
 
 tenure_levels <- c("Owner", "Renter")
 
@@ -244,6 +257,10 @@ pums_hh <- pums_hh_base |>
     # Household size, top-coded at 8 to match the HUD family-size adjustment table. NP is
     # NA on a vacant row, so hh_size stays NA there.
     hh_size = pmin(NP, 8),
+    # Bedroom count, both record types. BDSP is a housing-record field and the vacant
+    # supplement now requests it, so it is populated on occupied and vacant rows alike.
+    # A studio codes as 0, which is a real value, not a missing one.
+    bedrooms = as.numeric(BDSP),
     survey_year = str_sub(SERIALNO, 1, 4),
     # Per-record factors to 2024 dollars (see adj_factor() above). ADJINC stays NA on a
     # vacant row, which has no income to adjust; ADJHSG falls back to the survey-year
@@ -257,11 +274,21 @@ pums_hh <- pums_hh_base |>
     hh_income = round(hh_income_nominal * adj_inc),
     housing_cost = round(housing_cost_nominal * adj_hsg),
     # Asking rent, vacant-for-rent rows only. RNTP is the monthly contract rent asked, so
-    # it excludes the utilities that GRNTP includes for an occupied renter. pums_gap.R has
-    # to account for that before comparing an asking rent against an occupied gross rent
-    # or against a rent-affordability threshold built on gross rent.
+    # it excludes the utilities that GRNTP includes for an occupied renter. contract_rent
+    # below is that same measure on the occupied side.
     asking_rent_nominal = if_else(record_type == "Vacant for rent", RNTP, NA_real_),
     asking_rent = round(asking_rent_nominal * adj_hsg),
+    # Contract rent, occupied cash-renter rows only. Same RNTP field, same ADJHSG
+    # treatment, and the same measure as asking_rent above — that is the point of it.
+    # housing_cost keeps GRNTP for cost burden and for every other renter-cost figure in
+    # the report; contract_rent exists so pums_gap.R can put demand and supply on one
+    # rent basis without imputing a utility allowance.
+    contract_rent_nominal = if_else(
+      record_type == "Occupied household" & tenure_detail == "Renter",
+      RNTP,
+      NA_real_
+    ),
+    contract_rent = round(contract_rent_nominal * adj_hsg),
     # Cost burden ratio, from nominal dollars so the factors cancel. Undefined for zero or
     # negative income, and for renters paying no cash rent, whose housing cost is not a
     # share of income.
@@ -388,7 +415,16 @@ stopifnot(
   !anyNA(occ$race_group),
   setequal(levels(d$race_group), group_levels),
   # No asking rent on an occupied unit — that column belongs to the supply side
-  all(is.na(occ$asking_rent))
+  all(is.na(occ$asking_rent)),
+  # Bedroom count present on every occupied unit, studios included
+  !anyNA(occ$bedrooms),
+  all(occ$bedrooms >= 0),
+  # Contract rent populated for cash renters and absent everywhere else
+  !anyNA(occ$contract_rent[occ$tenure_detail == "Renter"]),
+  all(occ$contract_rent[occ$tenure_detail == "Renter"] > 0),
+  all(is.na(occ$contract_rent[occ$tenure_detail != "Renter"])),
+  # Contract rent never exceeds gross rent on the same row — utilities only add
+  all(occ$contract_rent_nominal <= occ$housing_cost_nominal, na.rm = TRUE)
 )
 
 ## 10b. Vacant-for-rent units ----
@@ -420,7 +456,12 @@ stopifnot(
   all(is.na(vac$cb_label)),
   all(is.na(vac$race_group)),
   all(is.na(vac$hh_earners)),
-  all(is.na(vac$adj_inc))
+  all(is.na(vac$adj_inc)),
+  all(is.na(vac$contract_rent)),
+  all(is.na(vac$contract_rent_nominal)),
+  # Bedroom count present on every vacant unit — this is what the re-pull added
+  !anyNA(vac$bedrooms),
+  all(vac$bedrooms >= 0)
 )
 
 ## 10c. Cost-burden cross-check against the Census-computed ratios ----
@@ -593,6 +634,25 @@ message(
   " | 2024 dollars: $", format(median(vac$asking_rent), big.mark = ","),
   " | range: $", format(min(vac$asking_rent), big.mark = ","),
   " to $", format(max(vac$asking_rent), big.mark = ",")
+)
+
+message("\nBedrooms by record type (unweighted records):")
+d |>
+  count(record_type, bedrooms, name = "records") |>
+  pivot_wider(names_from = record_type, values_from = records, values_fill = 0) |>
+  arrange(bedrooms) |>
+  as.data.frame() |>
+  print(row.names = FALSE)
+
+# The utility differential the old gross-vs-contract comparison was absorbing. This is
+# why pums_gap.R switched to a contract-to-contract measure.
+cash_rent <- occ |> filter(tenure_detail == "Renter")
+message(
+  "\nOccupied cash renters (", nrow(cash_rent), " records) — median contract rent: $",
+  format(median(cash_rent$contract_rent), big.mark = ","),
+  " | median gross rent: $", format(median(cash_rent$housing_cost), big.mark = ","),
+  " | median gross-minus-contract: $",
+  format(median(cash_rent$housing_cost - cash_rent$contract_rent), big.mark = ",")
 )
 
 message("\nVacant-for-rent records by survey year:")

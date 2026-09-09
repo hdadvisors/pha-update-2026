@@ -4,6 +4,77 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
+## 2026-09-09 (PUMS re-pull — bedroom-based rent ceilings and a contract-to-contract rent measure; the 80% AMI figures are still not publishable)
+
+**The session's goal was to make the 80/100/120% AMI rental-gap figures publishable. It did not work, and the diagnostic below shows the diagnosis in the entry beneath this one was wrong about the cause.** Both amendments landed and every script runs clean, but the 80% AMI cumulative shortage went from 858 units to **-4,601**. The fixed 3-person rent threshold was never what broke those cells.
+
+**What changed in the pipeline.** `pums_collect.R` now requests `BDSP` in the vacant supplement (5 variables) and `RNTP` in the main call (48 variables). Jonathan re-pulled with `data/pums_raw.rds` deleted, so Section 4 re-ran and the replicate-weight pull was skipped. Identical 52,150 rows x 54 columns, 3,348 `TEN == "b"` records, weighted persons 942,633 and households 381,842 — the re-pull changed no row and no weight, only which columns are populated. `pums_prep.R` carries `bedrooms` on both record types and `contract_rent`/`contract_rent_nominal` on occupied cash renters, both `ADJHSG`-adjusted the same way as `asking_rent`; the `SERIALNO`-prefix survey-year recovery stays, because the supplement still omits `ADJHSG`. `pums_ami.R` needed no code change — its section 3 joins onto the whole `pums_hh` frame, so the two new columns flow into `pums_ami.rds` on their own — and was re-run for consistency. `pums_gap.R` revised method decisions 1 and 2, marked as overrides in its header.
+
+**Batch-threshold reasoning, stated before the edit and confirmed by the run.** The main call went 47 to 48 variables, so `get_pums()` splits it into batch 1 (23 housing + 22 person) and batch 2 (`POWPUMA`/`POWSP`/`SOCP`, person-only). A person-only batch is harmless without `VACS`: the blank-error API failure needs `VACS` in the list to set `return_vacant` for every batch, and `VACS` stays out of the main call. `RNTP` triggers no such inference — both of tidycensus's checks read `VACS` alone. The supplement went 4 to 5 variables, one batch, `VACS` still listed explicitly with `return_vacant` unpassed. Neither documented landmine was touched, and the run confirms it: `return_vacant` was inferred on the supplement ("You have requested information on vacant units") and nothing crashed.
+
+**Bedroom-to-household-size mapping: 1.5 persons per bedroom, studio at 1 person, capped at 8.** Source: HUD's own occupancy standard for its LIHTC and HOME rent limits, which is the RHUD convention behind Joice, "Measuring Housing Affordability," *Cityscape* 16:1 (2014). Half-person sizes are interpolated linearly between the whole-person HUD limits, which is exactly what HUD does for a 1-bedroom (the midpoint of the 1-person and 2-person limits). Rounding instead would move a 1-bedroom ceiling a full family-size step in whichever direction the rounding rule happened to go. The cap at 8 is the largest size HUD publishes, so 6 bedrooms and above share a ceiling.
+
+Resulting monthly ceilings, 30% of the HUD FY2026 limit:
+
+| Bedrooms | Generic size | 30% | 50% | 80% | 100% | 120% |
+|---|---|---|---|---|---|---|
+| 0 | 1.0 | $596 | $994 | $1,590 | $1,988 | $2,385 |
+| 1 | 1.5 | $639 | $1,064 | $1,703 | $2,129 | $2,554 |
+| 2 | 3.0 | $766 | $1,278 | $2,044 | $2,555 | $3,066 |
+| 3 | 4.5 | $909 | $1,476 | $2,361 | $2,951 | $3,542 |
+| 4 | 6.0 | $1,109 | $1,646 | $2,634 | $3,292 | $3,951 |
+| 5 | 7.5 | $1,322 | $1,817 | $2,906 | $3,634 | $4,360 |
+| 6 | 8.0 | $1,393 | $1,874 | $2,998 | $3,748 | $4,497 |
+
+The 2-bedroom row reproduces the superseded fixed 3-person ceilings exactly, which is the arithmetic check on the interpolation.
+
+**Missing and zero `BDSP`.** A studio codes as 0 and is a real value, not a missing one — it maps to 1 person, HUD's floor. `BDSP` is populated on all 21,066 occupied and all 231 vacant records, so nothing is missing in this file. The fallback for a missing value is `bed_key = 2`, whose generic size is 3 persons — the rule this session superseded, applied per record rather than to the whole file. It is logged and not asserted, because a future re-pull could legitimately introduce a missing value and a `stopifnot()` would then fail a run for a case the script already handles. The run reports 0 fallbacks.
+
+**The decomposition, which is the finding of this session.** Four variants at 80% AMI, same 86,626 renter households throughout:
+
+| Variant | Affordable | Available | Shortage | CV |
+|---|---|---|---|---|
+| A — old: fixed 3-person, gross rent | 120,871 | 85,768 | 858 | 105.3 |
+| B — bedroom ceiling, gross rent | 124,204 | 86,330 | 296 | 281.0 |
+| C — fixed 3-person, contract rent | 131,219 | 90,702 | -4,076 | 15.5 |
+| D — shipped: bedroom ceiling, contract rent | 133,823 | 91,227 | **-4,601** | 12.9 |
+
+**Read B.** Changing only the threshold basis moves the shortage 858 to 296 and the CV to 281. The bedroom-based ceiling is not what was wrong, and the entry below was wrong to name the fixed 3-person threshold as the dominant cause. The real cause is that the 80% AMI ceiling — $1,590 for a studio to $2,634 for a 4-bedroom — sits above almost the whole Richmond rental stock. That is a fact about the region's rent distribution, not an artifact of either rule. Above 50% AMI the measure reports whether the stock clears a high rent ceiling, which it does; it does not report whether renters can find housing.
+
+**Read C against A.** The contract-rent switch is what moves the numbers, and it moves them the wrong way. Occupied cash renters carry a median contract rent of $1,336 against a median gross rent of $1,530 in 2024 dollars, a $155 differential, and the occupied side is 94% of the in-scope stock. Dropping $155 off nearly every unit's rent pushes far more units under a fixed ceiling than a bedroom-based ceiling pushes back out.
+
+**The 80% AMI CV did come down, 105.3 to 12.9, and that is not an improvement.** A CV falls when the estimate moves away from zero. The estimate moved from just above zero to well below it. Nothing about the cell's precision improved; it is simply a larger negative number now. `flag_reliability()` would tier it High. Do not read it as a quality gain.
+
+**What would make the contract-rent comparison coherent, deliberately not done.** Comparing a contract rent against a ceiling set at 30% of income is an apples-to-oranges test — 30% of income is meant to cover rent plus utilities. HUD resolves exactly this in its LIHTC and HOME rent limits by subtracting a utility allowance from the ceiling, yielding a maximum *contract* rent. That allowance is now computable from the file for the first time. Median gross-minus-contract by bedroom count, 2024 dollars: **$70 / $93 / $154 / $237 / $300 / $330** for 0 through 5 bedrooms (the 6-bedroom cell is $170 on 10 records and is noise). Applying it as variant E gives an 80% AMI shortage of **-2,012** (CV 32.8) and a 30% AMI shortage of **23,972** — within 0.1% of the old method's 23,904 and of the 2022 baseline's 24,000. That is a seventh method decision and belongs to Jonathan, so `pums_gap.R` does not do it. Flagged on TODO.md and in METHODOLOGY.md.
+
+**Headline regional figures, cumulative, new against old.** In-scope rental stock is unchanged at 144,811 units (CV 1.2), vacant for rent 8,710 (6.0%, CV 6.8). Renter counts are unchanged at every threshold, since the demand side did not move.
+
+| Threshold | Renters | Affordable | Avail. | **Shortage (new)** | CV | Shortage (old) |
+|---|---|---|---|---|---|---|
+| At or below 30% AMI | 31,358 | 16,163 | 9,270 | **22,088** | 3.6 | 23,904 |
+| At or below 50% AMI | 53,809 | 62,869 | 36,659 | **17,150** | 5.6 | 23,991 |
+| At or below 80% AMI | 86,626 | 133,823 | 91,227 | **-4,601** | 12.9 | 858 |
+| At or below 100% AMI | 101,237 | 141,373 | 108,070 | **-6,833** | 8.3 | -5,395 |
+| At or below 120% AMI | 111,836 | 142,376 | 119,048 | **-7,212** | 8.1 | -6,540 |
+
+**The 50% AMI shortage fell hard, 23,991 to 17,150, and the reason is worth recording.** The contract-rent switch adds 16,145 affordable units at that threshold and 6,841 available ones. The old entry's finding that the 50% AMI gap was no smaller than the 30% AMI gap no longer holds; the two now separate by 4,938 units. Availability is still the binding constraint through 50% AMI — 41.7% of the stock affordable at 50% AMI houses a household above that threshold — but the story is less stark than the first run made it.
+
+**Locality shortages at or below 30% AMI:** Richmond city 9,946 (CV 5.8), Henrico 7,591 (CV 6.1), Chesterfield 4,551 (CV 9.2). At or below 50% AMI: Henrico 6,626, Richmond city 6,525, Chesterfield 3,999. The three sum to the regional figure, since core-3 is exactly the three localities. Every locality goes negative at 80% AMI.
+
+**2022 baseline comparison — logged, never gated.** Gap at or below 30% AMI: **22,088 against 24,000, -8.0%.** Gap at or below 80% AMI: **-4,601 against 38,778, -111.9%.** The 30% figure moved from -0.4% to -8.0% purely on the contract-rent switch, which adds 5,849 affordable and 1,816 available units at that threshold; the bedroom ceiling accounts for roughly 180 of the move. Both the -8.0% and the old -0.4% are within the range a method change of this size can produce, and neither is evidence for or against the method. Do not publish the 80% figure; the four reasons in the entry below still stand.
+
+**Every validation figure that had to hold, held.** ACS `B25003` core-3: PUMS 381,842 (SE 823) against 381,841 published, 0.00%. `pums_ami.R`: 139,491 renter households, 63.8% at or below 80% AMI (89,031 of 139,491), 0 of 48 band cells above CV-30. `pums_gap.R` renter reconciliation: 139,491 less 3,390 no-cash-rent equals 136,101 in scope, residual exactly 0. Row counts: 21,066 occupied plus 231 vacant-for-rent, both unchanged. Median household income $87,300 nominal and $97,464 in 2024 dollars, an 11.6% lift. Cost burden by tenure, the six race groups, and the ADJINC/ADJHSG factor tables are all identical to the prior run. Nothing moved that I could not account for.
+
+**Reliability.** 14 of 220 gap-frame cells and 3 of 60 occupancy cells clear CV-30, against 18 and 3 before. The remaining bad cells are the near-zero discrete 30-50% AMI shortage (CV 69.1) and the locality cells at 80% AMI, which run 14.4 to 46.6.
+
+**New validation added.** `pums_prep.R` section 10a asserts that contract rent is populated for every cash renter, absent for owners and no-cash-rent renters, and never exceeds gross rent on the same row. Section 10b asserts `bedrooms` is populated on every vacant unit — the thing the re-pull was for — and that contract rent is absent there. `pums_gap.R` section 2 asserts the ceilings rise across AMI steps within every bedroom count and never fall as bedrooms increase; section 3 asserts every unit received its five ceilings.
+
+**A gotcha worth carrying forward: `RNTP` is 0, not NA, outside the cash-renter universe.** It arrives as a hard 0 on all 15,558 owner-occupied rows and all 221 no-cash-rent renter rows. A 0 there means no rent is charged, not a rent of zero. Left ungated, those rows would read as the most affordable units in the file and clear every ceiling at every threshold. `contract_rent_nominal` is gated on `tenure_detail == "Renter"` and section 10a asserts the gate.
+
+**Nothing else was touched.** No `.qmd`, no `pums_labels.R`, no `rva_puma.R`, no chart or table. `gaps.qmd` is untouched, as scoped.
+
+**Left open.** The utility-allowance decision above is the blocker on plotting anything at or above 80% AMI, and it is Jonathan's call. `pums_labels.R` and `rva_puma.R` are still unbuilt. `gaps.qmd` sections 1-2 can be built on the 30% and 50% AMI figures now; the 80%+ bands cannot. `data-notes.qmd` still needs its PUMS caveats, now reworded around the bedroom-based ceiling and the missing utility allowance.
+
 ## 2026-09-09 (r/pums/pums_gap.R — affordable-and-available rental gap, first run)
 
 **Ran clean.** `Rscript r/pums/pums_gap.R` completed with every `stopifnot()` passing. Outputs: `data/pums_gap.rds` + `data-out/pums_gap.csv` (220 rows, geography x basis x band x measure) and `data/pums_gap_occupancy.rds` + `data-out/pums_gap_occupancy.csv` (60 rows). The script reads cached `.rds` only, so it runs in well under a minute and needs no user hand-off. This closes the PUMS blocker on `gaps.qmd` sections 1-2; the chapter build is a separate session.

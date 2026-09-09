@@ -6,11 +6,14 @@
 # Source: tidycensus::get_pums(), ACS 2020-2024 5-year PUMS, state = "VA".
 # Note:   tidycensus has no PUMA-level filter argument for get_pums() — the whole state
 #         comes down and PUMA is filtered after.
-# Note:   RNTP (asking rent) and VACS (vacancy status) support the vacant-for-rent supply
-#         side of the rental gap: VACS identifies which TEN == "b" records are vacant units
-#         offered for rent, and RNTP is that unit's asking rent. They are housing-record
-#         variables and belong in vars_housing, but they must be pulled in a separate small
-#         call (4 variables, return_vacant = TRUE) — see Section 4 for the full reason.
+# Note:   RNTP (contract rent) and VACS (vacancy status) support the rental gap. VACS
+#         identifies which TEN == "b" records are vacant units offered for rent. RNTP is
+#         contract rent on both sides — rent asked on a vacant unit, rent paid on an
+#         occupied rented unit — which is what makes a contract-to-contract comparison
+#         possible. VACS is housing-only and must stay out of the main call; see Section 4.
+# Note:   BDSP (bedrooms) is requested in BOTH calls. The main call covers occupied units;
+#         the supplement covers vacant ones, which otherwise carry NA. pums_gap.R needs it
+#         on both sides to set a bedroom-based generic household size.
 # Output: data/pums_raw.rds  (analysis variables, Richmond-area PUMAs)
 #         data/pums_wgt.rds  (WGTP1-80 + PWGTP1-80 replicate weights, same rows)
 #         data/pums_vars.rds (the requested variable vector, consumed by pums_labels.R)
@@ -70,7 +73,7 @@ vars_housing <- c(
   "OCPIP", # Selected monthly owner costs as a percentage of household income
   "SMOCP", # Selected monthly owner costs
   "WIF", # Workers in family
-  "RNTP", # Monthly rent asked (vacant-for-rent units only; contract rent, own-year dollars)
+  "RNTP", # Monthly contract rent (occupied: rent paid; vacant-for-rent: rent asked)
   "VACS" # Vacancy status (identifies the for-rent subset of TEN == "b" records)
 )
 
@@ -133,8 +136,8 @@ if (nrow(pums_dict) == 0) {
 write_rds(pums_vars_all, "data/pums_vars.rds")
 
 ## 4. Pull analysis variables ----
-# Two calls: a main call for all housing and person variables (no RNTP/VACS), and a
-# small supplement call to retrieve RNTP and VACS.
+# Two calls: a main call for all housing and person variables except VACS, and a small
+# supplement call that retrieves the vacant-unit rows with RNTP, VACS, and BDSP.
 #
 # The real bug (found by reading tidycensus 1.8.1 source, R/pums.R and R/load_data.R):
 # get_pums()'s `if (return_vacant) variables <- c(variables, "VACS")` unconditionally
@@ -156,17 +159,28 @@ write_rds(pums_vars_all, "data/pums_vars.rds")
 # return_vacant is passed explicitly (with "VACS" omitted from `variables`, so no
 # duplicate) or omitted entirely (with "VACS" left in `variables`, inferred instead).
 #
-# The main call stays separate because RNTP/VACS are housing-only fields with no
-# meaning for person records, and mixing them into the person-heavy 47-variable main
-# call would needlessly re-trigger the same inference for a batch that has nothing to
-# do with vacancy. anti_join keeps only the genuinely-vacant SERIALNOs (absent from the
-# occupied/GQ main pull); bind_rows appends them with NA for all person columns
-# automatically.
+# Only VACS is held out of the main call. RNTP stays in it, because an occupied rented
+# record carries a real contract rent and pums_gap.R compares it against the vacant
+# side's asking rent. RNTP triggers no return_vacant inference — that check reads VACS
+# alone — so it is safe in a batched list.
+#
+# Batching: vars_main is 48 variables, so get_pums() splits it into batch 1 (vars 1-45,
+# 23 housing + 22 person) and batch 2 (vars 46-48, POWPUMA/POWSP/SOCP). Batch 2 is
+# person-only, which is harmless here: the blank-error API failure documented in
+# CLAUDE.md needs VACS in the list to set return_vacant for every batch, and VACS is
+# absent. The prior 47-variable list already produced a person-only batch 2 and ran
+# clean on 2026-09-09.
+#
+# The supplement is 5 variables, one batch, well under the threshold. anti_join keeps
+# only the genuinely-vacant SERIALNOs (absent from the occupied/GQ main pull);
+# bind_rows appends them with NA for all person columns automatically.
 
 vars_main <- c(
-  vars_housing[!vars_housing %in% c("RNTP", "VACS")],
+  vars_housing[!vars_housing %in% "VACS"],
   vars_person
 )
+
+message("Main call variables: ", length(vars_main))
 
 if (file.exists("data/pums_raw.rds") && !refetch) {
   message("data/pums_raw.rds exists — skipping the pull (set PUMS_REFETCH=1 to force).")
@@ -180,9 +194,9 @@ if (file.exists("data/pums_raw.rds") && !refetch) {
     survey = "acs5"
   )
 
-  message("Pulling PUMS vacant-unit variables for VA (RNTP/VACS)...")
+  message("Pulling PUMS vacant-unit variables for VA (RNTP/VACS/BDSP)...")
   pums_vacant_supp <- get_pums(
-    variables = c("PUMA", "TEN", "RNTP", "VACS"),
+    variables = c("PUMA", "TEN", "RNTP", "VACS", "BDSP"),
     year = pums_year,
     state = "VA",
     survey = "acs5"
