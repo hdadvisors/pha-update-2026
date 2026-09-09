@@ -8,6 +8,49 @@ Internal reference for sessions. Not for public consumption — the PHA-facing m
 - PUMS locality estimates are core-3 only. Never build one for Hanover or the secondary counties (Charles City, Goochland, New Kent, Powhatan).
 - Ashland keeps place-level (sumlev 160) handling in the ACS scripts, not county-level. It's a town, not a county, so it has no county-level record to substitute.
 
+## PUMS record types (`r/pums/pums_prep.R`)
+
+- `data/pums_hh.rds` carries two record types, separated by `record_type`:
+  `"Occupied household"` (one row per householder) and `"Vacant for rent"`
+  (one row per vacant rental unit). Every downstream script must filter on
+  it. `pums_ami.R` bands occupied households only; `pums_gap.R` reads the
+  vacant rows as the supply side of the affordable-and-available gap.
+- **`TEN == "b"` covers two unrelated things** and the split test is
+  `!is.na(VACS)`. A vacant unit has a vacancy-status code and no person
+  record at all, because `pums_collect.R` pulls vacant units through a
+  housing-only supplemental call — `SPORDER`, `PWGTP`, `NP`, and every
+  person field are NA. A group-quarters person has the reverse: a real
+  person record and no `VACS` code, because a GQ resident has no housing
+  tenure. Group quarters are dropped. `pums_prep.R` section 10b asserts
+  that `!is.na(VACS)` and `is.na(SPORDER)` pick out the same rows.
+- **Vacant-for-rent means `VACS == "1"` only.** That is the code Census
+  labels "for rent," and it is the same convention this file already
+  records for `r/chas.R` Table 17B: HUD's published affordability
+  denominator is "renter-occupied or vacant-for-rent," not occupied-only
+  (Joice, "Measuring Housing Affordability," *Cityscape* 16:1, 2014).
+  `VACS == "2"` (rented, not occupied) is excluded even though it carries
+  an asking rent, because a unit already rented is not available to a
+  household still searching — the same reading Census uses for its own
+  rental vacancy rate. Codes 3, 4, 5, and 7 (for sale, sold, seasonal,
+  other vacant) are not rental supply. HUD tabulates Table 17B itself, so
+  the exact `VACS` mapping behind it cannot be verified from this repo;
+  what matches is the concept, not a verified code list.
+- **No household-level field is zero-filled on a vacant row.** Tenure,
+  household size, income, housing cost, cost burden, race group, and earner
+  count are all NA. A zero income would band a vacant unit into Below 30%
+  AMI, and a zero household size would break the HUD family-size join.
+- **`asking_rent` is contract rent, not gross rent.** PUMS `RNTP` is the
+  monthly rent asked and excludes the utilities that `GRNTP` includes for
+  an occupied renter. `pums_gap.R` has to account for that before comparing
+  an asking rent against an occupied gross rent or a gross-rent
+  affordability threshold.
+- **The vacant supplemental call requests no `ADJHSG`**, so `pums_prep.R`
+  recovers the survey year from the `SERIALNO` prefix (a 2020+ PUMS
+  `SERIALNO` begins with its four-digit survey year) and looks the factor
+  up from the occupied records in the same file. That puts `asking_rent`
+  in 2024 dollars without a re-pull. Section 10 gates the lookup at all
+  five years.
+
 ## CHAS (`r/chas.R`)
 
 - Vintage is 2018-2022 5-year estimates throughout. Table variable positions

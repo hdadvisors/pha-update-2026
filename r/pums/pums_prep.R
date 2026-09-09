@@ -1,13 +1,23 @@
 # pums_prep.R ----
-# What:   Builds the analysis-ready household frame from the raw PUMS pull. Joins the 80
-#         housing replicate weights, drops group-quarters and vacant records, adds the
-#         locality/core-3 geography columns, and derives tenure, income, housing cost,
-#         cost burden, householder race group, and household earner count.
+# What:   Builds the analysis-ready housing-unit frame from the raw PUMS pull. Joins the
+#         80 housing replicate weights, drops group-quarters person records, keeps
+#         vacant-for-rent units as a second record type, adds the locality/core-3
+#         geography columns, and derives tenure, income, housing cost, cost burden,
+#         householder race group, and household earner count.
 # Source: data/pums_raw.rds and data/pums_wgt.rds (r/pums/pums_collect.R).
-# Units:  One row per household (SPORDER == 1). Household estimates use WGTP with
-#         WGTP1-80 for replicate standard errors. No person-level frame is produced —
-#         the only person-level input needed downstream is the earner count, which is
-#         collapsed to the household row in section 5.
+# Units:  One row per occupied household (SPORDER == 1) plus one row per vacant-for-rent
+#         unit. `record_type` separates the two, and every downstream script must filter
+#         on it. Both types use WGTP with WGTP1-80 for replicate standard errors. No
+#         person-level frame is produced — the only person-level input needed downstream
+#         is the earner count, which is collapsed to the household row in section 5.
+# Types:  TEN == "b" covers two unrelated things, split in section 4. A vacant unit has a
+#         VACS vacancy code and no person record at all; a group-quarters person has a
+#         person record and no VACS code. Group quarters are dropped, as before. Of the
+#         vacant units, only VACS == "1" (for rent) is kept — the available rental supply
+#         side of pums_gap.R's affordable-and-available gap. Every household-level field
+#         (income, tenure, cost burden, size, race group, earners) is NA on a
+#         vacant-supply row, because a vacant unit has no household, and `asking_rent`
+#         carries its rent instead.
 # Output: data/pums_hh.rds
 # No CSV: this is an intermediate microdata frame carrying 80 replicate weight columns.
 #         export_csv() pairs live on the aggregated outputs (pums_ami.R, pums_gap.R).
@@ -50,16 +60,68 @@ pums_geo <- pums_joined |>
     .after = PUMA
   )
 
-## 4. Occupied-household universe ----
-# TEN == "b" marks group-quarters persons and vacant units. Both are outside the
-# household universe for every downstream estimate.
+## 4. Record types: occupied households and vacant-for-rent supply ----
+# TEN == "b" marks two different kinds of record, and they need opposite treatment. A
+# vacant housing unit carries a VACS vacancy-status code and no person record (SPORDER,
+# PWGTP, and every person field are NA, because pums_collect.R pulls vacant units through
+# a housing-only supplemental call). A group-quarters person carries a person record and
+# no VACS code, because a GQ resident has no housing tenure. `!is.na(VACS)` is therefore
+# the test that separates them; section 10 asserts it agrees with `is.na(SPORDER)`.
+#
+# Group quarters are dropped, as they were before this amendment — a GQ resident is not a
+# household and belongs in no household estimate.
+#
+# Of the vacant units, only VACS == "1" (for rent) is kept. That is the supply side of
+# pums_gap.R's affordable-and-available rental gap, and it follows the convention
+# METHODOLOGY.md already records for r/chas.R Table 17B: HUD's own published
+# affordability denominator is "renter-occupied or vacant-for-rent," not occupied-only
+# (Joice, "Measuring Housing Affordability," Cityscape 16:1, 2014). VACS == "2" (rented,
+# not occupied) is excluded even though it also carries an asking rent, because a unit
+# already rented is not available to a household still searching — the same reading
+# Census uses for its own rental vacancy rate. The for-sale, sold, seasonal, and other
+# vacant codes (3, 4, 5, 7) are not rental supply and are dropped with the rest.
 
-pums_occ <- pums_geo |>
-  filter(TEN != "b")
+vacancy_levels <- c("For rent")
+
+pums_typed <- pums_geo |>
+  mutate(
+    is_vacant_unit = TEN == "b" & !is.na(VACS),
+    is_gq_person = TEN == "b" & is.na(VACS)
+  )
+
+n_gq <- sum(pums_typed$is_gq_person)
+n_vac_all <- sum(pums_typed$is_vacant_unit)
+
+message("\nTEN == 'b' records by kind:")
+message("  group-quarters persons (dropped): ", n_gq)
+message("  vacant housing units: ", n_vac_all)
+pums_typed |>
+  filter(is_vacant_unit) |>
+  count(VACS, name = "records") |>
+  arrange(VACS) |>
+  as.data.frame() |>
+  print(row.names = FALSE)
+
+pums_occ <- pums_typed |>
+  filter(!is_gq_person) |>
+  filter(!is_vacant_unit | VACS == "1") |>
+  mutate(
+    record_type = factor(
+      if_else(is_vacant_unit, "Vacant for rent", "Occupied household"),
+      levels = c("Occupied household", "Vacant for rent")
+    ),
+    vacancy_status = factor(
+      recode_values(VACS, "1" ~ "For rent", default = NA_character_),
+      levels = vacancy_levels
+    ),
+    .after = core3
+  )
 
 message(
-  "Dropped TEN == 'b' records: ", nrow(pums_geo) - nrow(pums_occ),
-  " (group quarters and vacant units)"
+  "\nKept vacant-for-rent units (VACS == '1'): ",
+  sum(pums_occ$record_type == "Vacant for rent"),
+  " | dropped other vacancy statuses: ",
+  n_vac_all - sum(pums_occ$record_type == "Vacant for rent")
 )
 
 ## 5. Household earner count ----
@@ -69,16 +131,26 @@ message(
 
 pums_earners <- pums_occ |>
   mutate(
-    hh_earners = sum(coalesce(WAGP, 0) + coalesce(SEMP, 0) >= 5000),
+    hh_earners = if_else(
+      record_type == "Occupied household",
+      sum(coalesce(WAGP, 0) + coalesce(SEMP, 0) >= 5000),
+      NA_integer_
+    ),
     .by = SERIALNO
   )
 
-## 6. Collapse to households ----
+## 6. Collapse to one row per housing unit ----
+# Occupied units collapse to the householder row. A vacant unit is already one row and
+# has no SPORDER at all, so it passes through untouched.
 
 pums_hh_base <- pums_earners |>
-  filter(SPORDER == 1)
+  filter(record_type == "Vacant for rent" | SPORDER == 1)
 
-message("Household records: ", nrow(pums_hh_base))
+message(
+  "\nHousing-unit records: ", nrow(pums_hh_base),
+  " (occupied households ", sum(pums_hh_base$record_type == "Occupied household"),
+  ", vacant for rent ", sum(pums_hh_base$record_type == "Vacant for rent"), ")"
+)
 
 ## 7. Derived household variables ----
 # Dollar handling. A 5-year PUMS file reports HINCP, GRNTP, and SMOCP in the dollars of
@@ -90,10 +162,16 @@ message("Household records: ", nrow(pums_hh_base))
 # Cost burden is the one exception. It is a ratio of two same-year quantities, so it is
 # computed from the nominal values, where ADJINC and ADJHSG cancel exactly. Adjusting
 # first would apply two slightly different factors to the numerator and denominator and
-# pull the ratio away from Census's own GRPIP/OCPIP, which section 10a checks against.
+# pull the ratio away from Census's own GRPIP/OCPIP, which section 10c checks against.
 #
 # Cost burden is computed rather than read from GRPIP/OCPIP so the arithmetic is visible
 # and identical across tenures.
+#
+# Vacant-for-rent rows carry no household field at all. Tenure, size, income, housing
+# cost, and cost burden all resolve to NA on their own, because TEN is "b" and NP, HINCP,
+# GRNTP, and SMOCP are NA on a housing-only supplemental record. Nothing is coerced to
+# zero — a vacant unit has no income, and a zero would band it into the bottom AMI tier.
+# `asking_rent` carries RNTP in its place.
 
 tenure_levels <- c("Owner", "Renter")
 
@@ -114,6 +192,31 @@ adj_factor <- function(x) {
   f <- as.numeric(x)
   if_else(f > 100, f / 1e6, f)
 }
+
+# The vacant-unit supplemental call in pums_collect.R requests neither ADJHSG nor ADJINC,
+# so both are NA on a vacant row and RNTP cannot be put in 2024 dollars from the record
+# itself. The survey year is recoverable without a re-pull: a 2020+ PUMS SERIALNO begins
+# with its four-digit survey year, and each year maps to exactly one ADJHSG factor. The
+# lookup is built from the occupied records in this same file, so it needs no external
+# constant, and section 10 asserts it covers all five years.
+
+hsg_by_year <- pums_hh_base |>
+  filter(!is.na(ADJHSG)) |>
+  distinct(survey_year = str_sub(SERIALNO, 1, 4), adj_hsg = adj_factor(ADJHSG)) |>
+  arrange(survey_year)
+
+stopifnot(
+  nrow(hsg_by_year) == 5,
+  !anyNA(hsg_by_year$adj_hsg)
+)
+
+hsg_lookup <- set_names(hsg_by_year$adj_hsg, hsg_by_year$survey_year)
+
+message("
+ADJHSG factor by survey year (recovered from SERIALNO for vacant rows):")
+hsg_by_year |>
+  as.data.frame() |>
+  print(row.names = FALSE)
 
 pums_hh <- pums_hh_base |>
   mutate(
@@ -138,17 +241,27 @@ pums_hh <- pums_hh_base |>
       ),
       levels = tenure_detail_levels
     ),
-    # Household size, top-coded at 8 to match the HUD family-size adjustment table
+    # Household size, top-coded at 8 to match the HUD family-size adjustment table. NP is
+    # NA on a vacant row, so hh_size stays NA there.
     hh_size = pmin(NP, 8),
-    # Per-record factors to 2024 dollars (see adj_factor() above)
+    survey_year = str_sub(SERIALNO, 1, 4),
+    # Per-record factors to 2024 dollars (see adj_factor() above). ADJINC stays NA on a
+    # vacant row, which has no income to adjust; ADJHSG falls back to the survey-year
+    # lookup so the asking rent below can be stated in 2024 dollars.
     adj_inc = adj_factor(ADJINC),
-    adj_hsg = adj_factor(ADJHSG),
+    adj_hsg = coalesce(adj_factor(ADJHSG), unname(hsg_lookup[survey_year])),
     # Nominal (own survey year) dollars, kept for the cost-burden ratio
     hh_income_nominal = HINCP,
     housing_cost_nominal = if_else(tenure == "Renter", GRNTP, SMOCP),
     # 2024 dollars — what AMI banding and the affordability test read
     hh_income = round(hh_income_nominal * adj_inc),
     housing_cost = round(housing_cost_nominal * adj_hsg),
+    # Asking rent, vacant-for-rent rows only. RNTP is the monthly contract rent asked, so
+    # it excludes the utilities that GRNTP includes for an occupied renter. pums_gap.R has
+    # to account for that before comparing an asking rent against an occupied gross rent
+    # or against a rent-affordability threshold built on gross rent.
+    asking_rent_nominal = if_else(record_type == "Vacant for rent", RNTP, NA_real_),
+    asking_rent = round(asking_rent_nominal * adj_hsg),
     # Cost burden ratio, from nominal dollars so the factors cancel. Undefined for zero or
     # negative income, and for renters paying no cash rent, whose housing cost is not a
     # share of income.
@@ -181,6 +294,9 @@ pums_hh <- pums_hh_base |>
 # cannot hold an overlapping classification, so HHLDRHISP takes precedence here and the
 # five race groups are all non-Hispanic. PUMS group shares therefore sum to 100%, and
 # the ACS ones do not. HHLDRHISP "01" is the not-Hispanic code.
+#
+# HHLDRHISP and HHLDRRAC1P are both NA on a vacant-for-rent row, so race_group is NA
+# there. A vacant unit has no householder to classify.
 
 group_levels <- c(
   "White, non-Hispanic",
@@ -220,37 +336,94 @@ message("Wrote data/pums_hh.rds")
 
 d <- read_rds("data/pums_hh.rds")
 
+# The two record types get separate checks. Splitting the frame first keeps every
+# household-level assertion as strict as it was before vacant units entered the file — an
+# occupied household still must have a tenure, a size in range, and a race group.
+occ <- d |> filter(record_type == "Occupied household")
+vac <- d |> filter(record_type == "Vacant for rent")
+
 stopifnot(
+  # Structure shared by both record types
   nrow(d) > 0,
-  # One row per household record
+  nrow(occ) > 0,
+  nrow(vac) > 0,
+  # One row per housing unit
   !any(duplicated(d$SERIALNO)),
-  all(d$SPORDER == 1),
-  # No group-quarters or vacant records survived
-  !any(d$TEN == "b"),
-  # Replicate weights joined for every household
-  sum(str_detect(names(d), "^WGTP\\d+$")) == 80,
+  !anyNA(d$record_type),
+  nrow(occ) + nrow(vac) == nrow(d),
+  # Replicate weights joined for every housing unit, vacant rows included
+  sum(str_detect(names(d), "^WGTP[0-9]+$")) == 80,
   !anyNA(d$WGTP),
   !anyNA(d$WGTP1),
-  # Every household has a tenure and a household size in range
-  !anyNA(d$tenure),
-  !anyNA(d$tenure_detail),
-  all(between(d$hh_size, 1, 8)),
+  !anyNA(d$WGTP80),
   # Geography columns behave: core-3 rows are labeled, mixed outer PUMAs are not
   all(!is.na(d$locality[d$core3])),
   all(is.na(d$locality[!d$core3])),
   setequal(unique(d$locality[d$core3]), unname(puma_locality)),
-  # Dollar adjustment applied for every household, spanning more than one survey year
-  !anyNA(d$adj_inc),
+  # Housing-cost adjustment applied to every row, vacant included, spanning five years
   !anyNA(d$adj_hsg),
-  n_distinct(d$adj_inc) > 1,
-  all(between(d$adj_inc, 0.9, 1.5)),
   all(between(d$adj_hsg, 0.9, 1.5)),
-  # Every household lands in exactly one of the six report groups
-  !anyNA(d$race_group),
-  setequal(levels(d$race_group), group_levels)
+  n_distinct(d$adj_hsg) == 5,
+  setequal(unique(d$survey_year), c("2020", "2021", "2022", "2023", "2024"))
 )
 
-## 10a. Cost-burden cross-check against the Census-computed ratios ----
+## 10a. Occupied households ----
+
+stopifnot(
+  all(occ$SPORDER == 1),
+  # No group-quarters or vacant record leaked into the occupied universe
+  !any(occ$TEN == "b"),
+  all(is.na(occ$VACS)),
+  all(is.na(occ$vacancy_status)),
+  # Every household has a tenure and a household size in range
+  !anyNA(occ$tenure),
+  !anyNA(occ$tenure_detail),
+  all(between(occ$hh_size, 1, 8)),
+  !anyNA(occ$hh_earners),
+  # Dollar adjustment applied for every household, spanning more than one survey year
+  !anyNA(occ$adj_inc),
+  n_distinct(occ$adj_inc) > 1,
+  all(between(occ$adj_inc, 0.9, 1.5)),
+  # Every household lands in exactly one of the six report groups
+  !anyNA(occ$race_group),
+  setequal(levels(d$race_group), group_levels),
+  # No asking rent on an occupied unit — that column belongs to the supply side
+  all(is.na(occ$asking_rent))
+)
+
+## 10b. Vacant-for-rent units ----
+# The section 4 record-type test is asserted here: `!is.na(VACS)` and `is.na(SPORDER)`
+# must pick out the same rows, so the split cannot silently misclassify a record.
+
+stopifnot(
+  # Every kept vacant row is a for-rent unit with an asking rent
+  all(vac$TEN == "b"),
+  all(vac$VACS == "1"),
+  all(vac$vacancy_status == "For rent"),
+  !anyNA(vac$asking_rent_nominal),
+  !anyNA(vac$asking_rent),
+  all(vac$asking_rent > 0),
+  # No person record on a vacant unit, and the two identifying tests agree
+  all(is.na(vac$SPORDER)),
+  all(is.na(vac$PWGTP)),
+  all(is.na(vac$NP)),
+  all(is.na(vac$AGEP)),
+  identical(is.na(d$SPORDER), !is.na(d$VACS)),
+  # No household-level field is populated or zero-filled on a vacant unit
+  all(is.na(vac$tenure)),
+  all(is.na(vac$tenure_detail)),
+  all(is.na(vac$hh_size)),
+  all(is.na(vac$hh_income)),
+  all(is.na(vac$hh_income_nominal)),
+  all(is.na(vac$housing_cost)),
+  all(is.na(vac$cost_burden)),
+  all(is.na(vac$cb_label)),
+  all(is.na(vac$race_group)),
+  all(is.na(vac$hh_earners)),
+  all(is.na(vac$adj_inc))
+)
+
+## 10c. Cost-burden cross-check against the Census-computed ratios ----
 # GRPIP and OCPIP are integer percentages, top-coded at 101. Comparing only the
 # un-top-coded rows, the derived ratio should match to within a rounding point.
 
@@ -270,13 +443,23 @@ message(
 
 stopifnot(mean(cb_check$gap <= 1) > 0.99)
 
-## 10b. Weighted household total against the published ACS table ----
+## 10d. Weighted household total against the published ACS table ----
 # Same-vintage benchmark: B25003_001 for the three core-3 localities, 2020-2024 ACS.
 # PUMS is a subsample of the same survey, so the totals should agree closely. A 3%
 # tolerance covers the subsampling difference without letting a real error through.
+#
+# B25003's universe is occupied units, so the design is subset to occupied households
+# before the benchmark. Leaving the vacant-for-rent rows in would add several thousand
+# weighted units to a total the published table does not count.
 
-survey_hh <- d |>
+survey_units <- d |>
   to_survey(type = "housing", design = "rep_weights")
+
+survey_hh <- survey_units |>
+  filter(record_type == "Occupied household")
+
+survey_vac <- survey_units |>
+  filter(record_type == "Vacant for rent")
 
 acs_core3_hh <- read_rds("data/acs_tenure.rds") |>
   filter(
@@ -303,7 +486,7 @@ message(
 
 stopifnot(abs(pums_core3_hh$households / acs_core3_hh - 1) < 0.03)
 
-## 10c. Composition diagnostics for the session log ----
+## 10e. Composition diagnostics for the session log ----
 
 message("\nHouseholds by tenure detail (weighted, core-3):")
 survey_hh |>
@@ -348,16 +531,16 @@ survey_hh |>
   print(row.names = FALSE)
 
 message("\nHousehold earner count distribution (unweighted records):")
-d |>
+occ |>
   count(hh_earners, name = "records") |>
   as.data.frame() |>
   print(row.names = FALSE)
 
-message("\nMissing cost_burden (zero/negative income or no cash rent): ", sum(is.na(d$cost_burden)))
+message("\nMissing cost_burden (zero/negative income or no cash rent): ", sum(is.na(occ$cost_burden)))
 
 # The inflation adjustment, so the log records how much it moved incomes.
 message("\nADJINC factors present (one per survey year):")
-d |>
+occ |>
   count(adj_inc, name = "households") |>
   arrange(adj_inc) |>
   as.data.frame() |>
@@ -365,16 +548,57 @@ d |>
 
 message(
   "\nMedian household income — nominal: $",
-  format(median(d$hh_income_nominal[d$hh_income_nominal > 0]), big.mark = ","),
+  format(median(occ$hh_income_nominal[occ$hh_income_nominal > 0]), big.mark = ","),
   " | 2024 dollars: $",
-  format(median(d$hh_income[d$hh_income_nominal > 0]), big.mark = ","),
+  format(median(occ$hh_income[occ$hh_income_nominal > 0]), big.mark = ","),
   " | lift: ",
   round(
-    (median(d$hh_income[d$hh_income_nominal > 0]) /
-      median(d$hh_income_nominal[d$hh_income_nominal > 0]) - 1) * 100,
+    (median(occ$hh_income[occ$hh_income_nominal > 0]) /
+      median(occ$hh_income_nominal[occ$hh_income_nominal > 0]) - 1) * 100,
     1
   ),
   "%"
 )
+
+## 10f. Vacant-for-rent supply diagnostics ----
+# The supply side pums_gap.R reads. Asking rent is contract rent in 2024 dollars, so it
+# is not directly comparable to an occupied renter's gross rent, which includes utilities.
+
+message("\nVacant-for-rent units (weighted, core-3):")
+survey_vac |>
+  filter(core3) |>
+  summarise(units = survey_total(vartype = "cv")) |>
+  mutate(
+    units_cv = units_cv * 100,
+    across(where(is.numeric), \(x) round(x, 1))
+  ) |>
+  as.data.frame() |>
+  print(row.names = FALSE)
+
+message("\nVacant-for-rent units by locality (weighted, core-3):")
+survey_vac |>
+  filter(core3) |>
+  group_by(locality) |>
+  summarise(units = survey_total(vartype = "cv")) |>
+  mutate(
+    units_cv = units_cv * 100,
+    across(where(is.numeric), \(x) round(x, 1))
+  ) |>
+  as.data.frame() |>
+  print(row.names = FALSE)
+
+message(
+  "\nAsking rent, unweighted records — nominal median: $",
+  format(median(vac$asking_rent_nominal), big.mark = ","),
+  " | 2024 dollars: $", format(median(vac$asking_rent), big.mark = ","),
+  " | range: $", format(min(vac$asking_rent), big.mark = ","),
+  " to $", format(max(vac$asking_rent), big.mark = ",")
+)
+
+message("\nVacant-for-rent records by survey year:")
+vac |>
+  count(survey_year, name = "records") |>
+  as.data.frame() |>
+  print(row.names = FALSE)
 
 message("\npums_prep.R validation passed.")

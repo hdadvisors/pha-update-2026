@@ -4,6 +4,9 @@
 #         standard errors: by tenure and locality, and by tenure and householder race
 #         group at the regional grain.
 # Source: data/pums_hh.rds (r/pums/pums_prep.R), data/hud_ami.rds (r/hud_ami.R).
+# Scope:  Occupied households only. pums_hh.rds also carries vacant-for-rent units as a
+#         second record type, which have no household income to band; section 1 filters
+#         them out. pums_gap.R reads them instead.
 # Bands:  Below 30%, 30-50%, 50-80%, 80-100%, 100-120%, Above 120% AMI. Upper bounds are
 #         inclusive, matching HUD's own reading of a published income limit. Households
 #         with zero or negative income fold into Below 30% AMI.
@@ -29,10 +32,16 @@ library(tidycensus)
 library(srvyr)
 source("_common.R") # puma_locality; export_csv()
 
-pums_hh <- read_rds("data/pums_hh.rds")
+# Occupied households only. A vacant-for-rent row has NA hh_income and NA hh_size, and
+# the section 3 case_when() would send an NA income to its terminal TRUE branch and band
+# the unit Above 120% AMI. Filtering on record_type here is what keeps that from
+# happening; every check in section 8 then holds on a frame of real households.
+pums_hh <- read_rds("data/pums_hh.rds") |>
+  filter(record_type == "Occupied household")
+
 hud_ami <- read_rds("data/hud_ami.rds")
 
-message("Households: ", nrow(pums_hh))
+message("Occupied households: ", nrow(pums_hh))
 message("HUD AMI rows: ", nrow(hud_ami), " | area: ", unique(hud_ami$hud_area))
 message("HUD 4-person MFI: $", format(unique(hud_ami$mfi_4person), big.mark = ","))
 
@@ -96,7 +105,12 @@ pums_ami <- pums_hh |>
     )
   )
 
-stopifnot(nrow(pums_ami) == nrow(pums_hh), !anyNA(pums_ami$ami_band))
+stopifnot(
+  nrow(pums_ami) == nrow(pums_hh),
+  !anyNA(pums_ami$ami_band),
+  !anyNA(pums_ami$hh_income),
+  all(pums_ami$record_type == "Occupied household")
+)
 
 ## 4. Survey design ----
 # Core-3 subpopulation, filtered after to_survey() so the replicate variance is computed
