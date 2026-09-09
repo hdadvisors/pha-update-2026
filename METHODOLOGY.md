@@ -39,14 +39,36 @@ Internal reference for sessions. Not for public consumption — the PHA-facing m
   household size, income, housing cost, cost burden, race group, and earner
   count are all NA. A zero income would band a vacant unit into Below 30%
   AMI, and a zero household size would break the HUD family-size join.
-- **Three rent columns, and they are not interchangeable.** `housing_cost`
+- **Four rent columns, and they are not interchangeable.** `housing_cost`
   is `GRNTP` on an occupied renter row — gross rent, utilities included, and
   the basis for every cost-burden figure in the report. `contract_rent` is
   `RNTP` on that same row — contract rent, utilities excluded. `asking_rent`
-  is `RNTP` on a vacant-for-rent row. `pums_gap.R` compares `contract_rent`
-  against `asking_rent`, so both sides of the gap are one measure. Added
+  is `RNTP` on a vacant-for-rent row, so it is contract rent too.
+  `asking_rent_gross` is that asking rent plus a bedroom-level utility
+  differential, which puts a vacant unit on a gross-rent basis. `pums_gap.R`
+  compares `housing_cost` against `asking_rent_gross`, so both sides of the
+  gap are gross rent. `contract_rent` and `asking_rent` were added
   2026-09-09, when `pums_collect.R` started requesting `RNTP` in the main
   call; before that, `RNTP` was NA on all 21,066 occupied rows.
+  `asking_rent_gross` followed later the same day.
+- **The utility differential is measured from the file, in section 7a.** It
+  is the survey-weighted median of `housing_cost` minus `contract_rent`
+  among occupied cash renters, by bedroom count, in 2024 dollars: **$82 /
+  $96 / $156 / $237 / $324 / $330** for 0 through 5-or-more bedrooms.
+  Weighted, because the figure describes the rental stock and `WGTP` is what
+  turns a sample of records into the stock — the unweighted studio cell
+  reads $70 against $82 weighted. Median, because the mean sits above the
+  75th percentile in every bedroom cell and HUD's own allowances are typical
+  costs. Five or more bedrooms share one cell, because the 6-bedroom cell
+  reads $158 on 10 records and sits below the 5-bedroom $330; collapsed, the
+  cell holds 49 records, reads $330, and the series rises across every step
+  without smoothing. Region-wide rather than by locality, checked rather
+  than assumed: the three localities read $136, $163, and $170 across all
+  bedroom counts, a $34 spread narrower than the interquartile range inside
+  any single bedroom cell, and the cells that would carry a locality
+  differential are too thin — 6-15 records at 5 bedrooms, 1-5 at 6. The
+  column is populated on the 231 vacant rows and NA everywhere else; section
+  10b asserts both, and asserts it exceeds `asking_rent` on every row.
 - **`bedrooms` (`BDSP`) is populated on both record types.** The vacant
   supplement requests it as of 2026-09-09, so a bedroom-based rent ceiling
   can reach the supply side. A studio codes as 0, which is a real value.
@@ -68,9 +90,9 @@ threshold. Shortage is renter households minus available units, so a positive
 figure is a deficit — the same sign convention as `chas_gap`. No FMR and no
 CoStar enters; `GRNTP`, `RNTP`, and `hh_income` carry the whole calculation.
 
-Six decisions Jonathan settled on 2026-09-09. The first two were revised later
-the same day, after the re-pull described below; the original wording is in
-git history and in the LOG.md entry for the first run.
+Six decisions Jonathan settled on 2026-09-09. Decision 1 was revised once and
+decision 2 twice, all later the same day; the superseded wording is in git
+history and in the LOG.md entries for the earlier runs.
 
 - **The rent threshold uses HUD's bedroom-based generic household size.**
   Revised 2026-09-09. `pums_collect.R` now requests `BDSP` in the vacant
@@ -83,15 +105,26 @@ git history and in the LOG.md entry for the first run.
   so 6 bedrooms and above share a ceiling. A missing `BDSP` falls back to the
   2-bedroom row, whose generic size is 3 persons — the superseded rule, applied
   per record. Nothing in the current file uses the fallback.
-- **Both sides of the rent comparison are contract rent.** Revised 2026-09-09.
-  `pums_collect.R` now requests `RNTP` in the main call, so it is populated on
-  all 5,287 occupied cash-renter rows as well as the 231 vacant ones. The gap's
-  affordability test compares `contract_rent` (rent paid) against `asking_rent`
-  (rent asked), both `ADJHSG`-adjusted to 2024 dollars. No utility allowance is
-  imputed and the two sides no longer differ by measure. `housing_cost`
-  (`GRNTP`) still carries every cost-burden figure in the report. The old
-  mismatch was worth $155 a month at the median and rises with unit size, from
-  $70 on a studio to $330 on a 5-bedroom.
+- **Both sides of the rent comparison are gross rent.** Revised twice on
+  2026-09-09; this is the third and current version. The occupied side is
+  `housing_cost` (`GRNTP`), the real gross rent each renter reported. The vacant
+  side is `asking_rent_gross` — the `RNTP` asked plus the bedroom-level utility
+  differential recorded in the PUMS record types section above. Both are
+  `ADJHSG`-adjusted to 2024 dollars. The ceilings are unchanged.
+  The reason is that a ceiling set at 30% of an income limit is a gross-rent
+  ceiling: 30% of income is meant to cover rent plus utilities. HUD makes the
+  same correction in the opposite direction for its LIHTC and HOME rent limits,
+  subtracting a utility allowance from the ceiling to give a maximum contract
+  rent. Applying it to the asking rent instead leaves the ceilings untouched and
+  leaves every occupied record's real `GRNTP` in place; the alternative re-prices
+  all 144,811 units through an imputation and discards 21,066 real gross rents.
+  Gross rent is also the basis NLIHC, CHAS, and HUD publish on, so `chas_gap`
+  and this frame are comparable again.
+  The two superseded versions, in order: the first run compared contract rent on
+  the vacant side against gross rent on the occupied side, because `RNTP` was
+  absent from the main pull; the second put both sides on contract rent after
+  `pums_collect.R` added `RNTP` to the main call, which fixed the mismatch
+  between the two sides and left a new one against the ceiling.
 - **Both band readings publish in one frame.** `basis == "Cumulative"` carries
   the five at-or-below thresholds (30/50/80/100/120% AMI), which is the NLIHC
   headline and what the 2022 baseline's figures measure. `basis == "Discrete"`
@@ -110,14 +143,14 @@ git history and in the LOG.md entry for the first run.
   generic size.
 
 **The 80/100/120% AMI figures still should not be read as a shortage measure,
-and the two revisions above did not change that.** This was the reason for the
-re-pull, and it did not work. The 80% AMI cumulative shortage was 858 units
-under the old method; it is now **-4,601**. Holding the rent measure at gross
-rent and changing only the threshold basis moves it to 296, so the
-bedroom-based ceiling is not what was wrong. Switching to contract rent is what
-moves the figure, and it moves it further negative, because contract rent is
-about $155 a month below gross rent on the occupied side and the occupied side
-is 94% of the stock.
+and none of the three revisions above changed that.** The 80% AMI cumulative
+shortage was 858 units under the first method, -4,601 under the contract-rent
+version, and **648** now. Holding the rent measure at gross rent and changing
+only the threshold basis moves it to 296, so the bedroom-based ceiling was never
+what was wrong. The contract-rent version drove it negative, because contract
+rent is about $155 a month below gross rent on the occupied side and the
+occupied side is 94% of the stock; putting both sides on gross rent brings it
+back to roughly where the first run had it.
 
 The 80% AMI ceiling runs $1,590 for a studio to $2,634 for a 4-bedroom, and
 almost the whole Richmond rental stock is priced under it. That is a fact about
@@ -128,28 +161,21 @@ finding.** The same caution applies to the discrete rows above 80% AMI, where a
 positive "shortage" reflects higher-income renters renting below their band
 rather than any deprivation.
 
-**One method change would make the contract-rent comparison coherent, and it is
-not made.** Comparing a contract rent against a ceiling derived from 30% of
-income is an apples-to-oranges test: 30% of income is meant to cover rent plus
-utilities. HUD resolves this in its own LIHTC and HOME rent limits by
-subtracting a utility allowance from the ceiling, giving a maximum *contract*
-rent. That allowance is now computable from the file — the median
-gross-minus-contract differential by bedroom count is $70 / $93 / $154 / $237 /
-$300 / $330 for 0 through 5 bedrooms. Applying it moves the 80% AMI shortage to
--2,012 (CV 32.8) and the 30% AMI shortage to 23,972, which lands within 0.1% of
-both the old method's 23,904 and the 2022 baseline's 24,000. This is a seventh
-method decision and belongs to Jonathan, so `pums_gap.R` does not do it.
+**The utility-allowance question is settled, and the answer is the third
+version of decision 2 above.** Jonathan chose to impute a gross rent on the 231
+vacant rows and leave the ceilings alone, in place of subtracting an allowance
+from all five ceilings and re-pricing all 144,811 units. Both repairs put the
+comparison on one basis; only this one keeps every occupied record's real
+`GRNTP`.
 
-**No comparison to the 2022 baseline's 80% AMI gap.** Three things break it
-beyond the standing vintage difference: the 2022 "region" is the 4 primary
-localities while this is core-3, the 2022 figure came from a different method,
-and the 2022 source states both 2015 and 2019 as 38,778 despite a stated +1,220
-increase (`r/baseline.R`'s own transcription note). The 30% AMI comparison is
-close enough to log as narrative — 22,088 against "over 24,000", a change of
--8.0% — and is still not a gate. Most of that -8.0% is the contract-rent
-switch: at 30% AMI it moves 5,849 more units under the ceiling, of which 1,816
-become available. The bedroom-based ceiling accounts for about 180 units of
-it.
+**No comparison to the 2022 baseline is treated as usable.** The 30% AMI figure
+lands at 23,788 against the 2022 "over 24,000", but four things break the
+comparison beyond the standing vintage difference: the 2022 "region" is the 4
+primary localities while this is core-3, the 2022 figure came from a different
+method, the method on this side has now been revised three times, and the 2022
+source states both 2015 and 2019 as 38,778 despite a stated +1,220 increase
+(`r/baseline.R`'s own transcription note). `pums_gap.R` section 9a still prints
+the comparison, and it is neither a gate nor a finding.
 
 ## CHAS (`r/chas.R`)
 

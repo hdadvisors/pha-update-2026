@@ -36,18 +36,33 @@
 #     above that. A bedroom-based ceiling prices a studio and a 4-bedroom against
 #     different limits, which is what the measure is supposed to do.
 #
-#  2. RENT MEASURE — OVERRIDDEN 2026-09-09 (second session). Was contract rent on the
-#     vacant side against gross rent on the occupied side, because RNTP was absent from
-#     the main pull. pums_collect.R now requests RNTP in the main call, so RNTP is
-#     populated on all 5,287 occupied cash-renter rows as well. Both sides are now
-#     contract rent: asking_rent (vacant) against contract_rent (occupied), each from
-#     RNTP, each ADJHSG-adjusted to 2024 dollars. No utility allowance is imputed and
-#     none is needed — the two sides are the same measure.
+#  2. RENT MEASURE — CURRENT VERSION IS THE THIRD, dated 2026-09-09. Both sides are gross
+#     rent. The occupied side is housing_cost (GRNTP), the real gross rent each renter
+#     reported. The vacant side is asking_rent_gross, which pums_prep.R section 7a builds
+#     by adding a bedroom-level utility differential to the RNTP asked. The differential
+#     is the survey-weighted median of gross minus contract rent among occupied cash
+#     renters, by bedroom count, with 5 or more bedrooms sharing one cell: $82 / $96 /
+#     $156 / $237 / $324 / $330 for 0 through 5-plus bedrooms, all in 2024 dollars.
 #
-#     The old mismatch was worth $142 a month at the median: occupied cash renters carry
-#     a median contract rent of $1,200 against a median gross rent of $1,404.
-#     housing_cost (GRNTP) still carries every cost-burden figure in the report; only the
-#     gap's affordability test moved to contract rent.
+#     Why gross rent on both sides. The ceiling is 30% of an income limit, and 30% of
+#     income is meant to cover rent plus utilities, so the ceiling is a gross-rent
+#     ceiling. HUD makes the same correction in the opposite direction for its LIHTC and
+#     HOME rent limits, subtracting a utility allowance from the ceiling to give a maximum
+#     contract rent. Adding the allowance to the asking rent puts the correction on the
+#     supply side instead, which leaves the ceilings untouched and leaves every occupied
+#     record's real GRNTP in place. Gross rent is also the basis NLIHC, CHAS, and HUD
+#     publish on, so chas_gap and this frame are comparable again.
+#
+#     Superseded versions, in order. (i) The first run compared contract rent on the
+#     vacant side against gross rent on the occupied side, because RNTP was absent from
+#     the main pull — a measure mismatch worth about $155 a month at the median. (ii) The
+#     second version put both sides on contract rent after pums_collect.R added RNTP to
+#     the main call. That fixed the mismatch between the two sides and left a new one
+#     against the ceiling, which prices utilities the contract rents no longer carried.
+#
+#     Only the gap's affordability test is affected. housing_cost (GRNTP) already carried
+#     every cost-burden figure in the report, and contract_rent and asking_rent stay in
+#     pums_hh.rds untouched.
 #
 #  3. BAND SET — both readings published in one frame. `basis == "Cumulative"` carries the
 #     five at-or-below thresholds (30/50/80/100/120% AMI), which is the NLIHC headline and
@@ -84,10 +99,10 @@ hud_ami <- read_rds("data/hud_ami.rds")
 
 stopifnot(
   all(pums_ami$record_type == "Occupied household"),
-  "asking_rent" %in% names(pums_hh),
+  "asking_rent_gross" %in% names(pums_hh),
   "bedrooms" %in% names(pums_hh),
   "bedrooms" %in% names(pums_ami),
-  "contract_rent" %in% names(pums_ami),
+  "housing_cost" %in% names(pums_ami),
   n_distinct(hud_ami$hud_area) == 1
 )
 
@@ -174,10 +189,11 @@ rent_limits |>
 # pums_hh.rds, which pums_ami.R filters out. No-cash-rent renters are dropped from both
 # sides (decision 4). Owner-occupied units never enter — this is a rental gap.
 #
-# `rent` is contract rent on both sides, in 2024 dollars (decision 2 as revised):
-# contract_rent (RNTP paid) for an occupied renter, asking_rent (RNTP asked) for a vacant
-# unit. housing_cost / GRNTP is deliberately not used here — it carries utilities on the
-# occupied side only, and the vacant side has no comparable figure.
+# `rent` is gross rent on both sides, in 2024 dollars (decision 2, third version):
+# housing_cost (GRNTP, utilities included) for an occupied renter, asking_rent_gross for a
+# vacant unit — the RNTP asked plus pums_prep.R section 7a's bedroom-level utility
+# differential. contract_rent and asking_rent are deliberately not used here: the section
+# 2 ceilings are 30% of an income limit and so are gross-rent ceilings.
 #
 # `band_rank` is the occupant household's AMI band as an integer 1-6, and is NA on a
 # vacant row, which has no occupant to classify.
@@ -187,7 +203,7 @@ renter_hh <- pums_ami |>
   mutate(
     is_renter_hh = TRUE,
     is_vacant = FALSE,
-    rent = contract_rent,
+    rent = housing_cost,
     band_rank = as.integer(ami_band)
   )
 
@@ -196,7 +212,7 @@ vacant_units <- pums_hh |>
   mutate(
     is_renter_hh = FALSE,
     is_vacant = TRUE,
-    rent = asking_rent,
+    rent = asking_rent_gross,
     band_rank = NA_integer_
   )
 
@@ -224,8 +240,8 @@ rental_units <- rental_units |>
 stopifnot(
   nrow(rental_units) == nrow(renter_hh) + nrow(vacant_units),
   # A rent is required on every row: an occupied renter paying cash rent has a GRNTP, and
-  # a vacant-for-rent unit has an RNTP. An NA here would silently fail every affordability
-  # comparison below and undercount supply.
+  # a vacant-for-rent unit has an imputed gross rent. An NA here would silently fail every
+  # affordability comparison below and undercount supply.
   !anyNA(rental_units$rent),
   all(!is.na(rental_units$band_rank[rental_units$is_renter_hh])),
   all(is.na(rental_units$band_rank[rental_units$is_vacant])),
@@ -640,9 +656,9 @@ message(
   " of stock, CV ", round(vacant_supply$units_cv * 100, 1), ")"
 )
 
-message("\nMedian contract rent, unweighted records — renter households: $",
+message("\nMedian gross rent, unweighted records — renter households: $",
   format(median(renter_hh$rent), big.mark = ","),
-  " | vacant for rent: $", format(median(vacant_units$rent), big.mark = ",")
+  " | vacant for rent, imputed: $", format(median(vacant_units$rent), big.mark = ",")
 )
 
 message("\n-- Cumulative affordable-and-available gap, region --")

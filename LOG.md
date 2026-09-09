@@ -4,6 +4,58 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
+## 2026-09-09 (utility allowance — imputed gross rent on the vacant side; the 30% and 50% AMI gap figures are now defensible)
+
+**Ran clean.** `Rscript r/pums/pums_prep.R`, then `pums_ami.R`, then `pums_gap.R`, all from cached `.rds` with no API call. Every `stopifnot()` passed in all three. The defect this session fixed: `pums_gap.R` compared a contract rent against a ceiling set at 30% of an income limit, and 30% of income is meant to cover rent plus utilities, so the test priced units as if utilities were free. Both sides are now gross rent.
+
+**The repair, and why this one.** Jonathan chose to add a bedroom-level utility differential to the 231 vacant asking rents, giving an imputed gross rent on the supply side, and to leave the ceilings untouched. Occupied units now price on their own real `GRNTP`, which the file already carries as `housing_cost`. The rejected alternative subtracted an allowance from all five ceilings and kept the comparison contract-to-contract; it re-prices all 144,811 units through an imputation and replaces 21,066 real gross rents with contract-plus-a-median-allowance. Gross rent is also what NLIHC, CHAS, and HUD publish, so `chas_gap` and `pums_gap` are comparable again.
+
+**The differential, and the four decisions behind it.** `pums_prep.R` section 7a computes it from occupied cash renters as the survey-weighted median of `housing_cost` minus `contract_rent`, by bedroom count, in 2024 dollars. It is applied to `asking_rent` on the 231 vacant rows to give `asking_rent_gross`, NA everywhere else.
+
+| Bedrooms | Records | Differential |
+|---|---|---|
+| 0 | 239 | $82 |
+| 1 | 1,289 | $96 |
+| 2 | 2,137 | $156 |
+| 3 | 1,229 | $237 |
+| 4 | 344 | $324 |
+| 5 or more | 49 | $330 |
+
+- **Survey-weighted, not unweighted.** The differential describes the rental stock, and `WGTP` is what turns a sample of records into the stock. The prior entry's $70/$93/$154/$237/$300/$330 figures were unweighted. The two readings diverge most on studios, $82 weighted against $70, and least in the middle cells, where the 2-bedroom moves $154 to $156.
+- **Median, not mean.** The mean sits above the 75th percentile in every bedroom cell — $100 against a $70 median on studios, $497 against $330 on 5-bedrooms — so a thin tail of very high utility costs pulls it. HUD's own allowances are typical costs for a unit of that size, which is a median concept.
+- **Five or more bedrooms share one cell.** The 6-bedroom cell reads $158 weighted on 10 records and sits below the 5-bedroom $330, breaking a differential that rises with unit size in every other cell. Collapsed, 5-or-more holds 49 records, reads $330, and the series is monotonic without smoothing anything. Section 7a asserts the monotonicity, so a future re-pull cannot reintroduce the inversion silently. Only 3 vacant records in the file have 5 or more bedrooms, so this changes nothing numerically — it is decided so the published series carries no cell a reader can pick apart.
+- **Region-wide, not by locality.** Checked rather than assumed, and the check says no. Across all bedroom counts the three localities read $136 (Richmond city), $163 (Henrico), and $170 (Chesterfield) — a $34 spread, narrower than the interquartile range inside any single bedroom cell. The cells that would carry a locality differential are too thin to support one: 4 bedrooms falls to 84-111 records per locality, 5 bedrooms to 6-15, and 6 bedrooms to 1-5, where the weighted readings run $0, $158, and $521.
+
+**What changed in the two files.** `pums_prep.R` gained section 7a, a local `wtd_median()` helper, four assertions on the differential table, and two on the new column; section 10a asserts `asking_rent_gross` is NA on every occupied row, and 10b asserts it is populated and strictly above `asking_rent` on every vacant row. `contract_rent` and `asking_rent` are unchanged and still in the file. `pums_gap.R` moved its supply side to `asking_rent_gross` and its occupied side to `housing_cost`; the section 2 ceilings are identical to the prior run. **Method decision 2 is now on its third version, and the header comment names all three in order** — contract-against-gross (first run), contract-against-contract (second), gross-against-gross (current). Decision 1 is untouched. `pums_ami.R` needed no code change and was re-run for consistency; the two new columns flow through its section 3 join on their own.
+
+**New gap figures against both comparison sets.** Cumulative, region, core-3.
+
+| Threshold | **Shortage (this run)** | CV | Shipped (contract-to-contract) | Variant B (bedroom ceiling, gross rent, vacant side unimputed) |
+|---|---|---|---|---|
+| At or below 30% AMI | **23,788** | 3.4 | 22,088 | 23,665 |
+| At or below 50% AMI | **26,520** | 3.8 | 17,150 | not measured |
+| At or below 80% AMI | **648** | 126.9 | -4,601 | 296 |
+| At or below 100% AMI | **-5,481** | 11.0 | -6,833 | — |
+| At or below 120% AMI | **-6,574** | 9.5 | -7,212 | — |
+
+**The 30% and 80% cells land where the kickoff predicted, and the 50% cell does not.** At 30% AMI the figure moves 23,665 to 23,788, up 123; at 80% AMI 296 to 648, up 352. Both moves are the 231 imputed vacant rents crossing ceilings, and both are small because vacant units are 6% of the stock. At 30% AMI the vacant affordable count is now 126 units, 1.1% of the affordable stock at a CV of 61.4 — a $1,312 median studio asking rent plus $82 clears no 30% AMI ceiling.
+
+**The 50% AMI move from 17,150 to 26,520 is the occupied side, not the vacant side, and it is accounted for.** Variant B never reported a 50% AMI figure, so 17,150 is the only comparison available and it is the contract-rent run. Switching the occupied side back to gross rent adds roughly $155 a month to nearly every one of the 5,287 occupied renter records, and the 50% AMI ceilings run $994 to $1,874 — right through the middle of the rent distribution, where the median occupied gross rent is $1,530. Affordable units at 50% AMI fall 62,869 to 42,347 and available units 36,659 to 27,289. For reference, the first run's gross-rent measure with a fixed 3-person ceiling gave 46,724 affordable and a 23,991 shortage, so this figure sits on the same side of the ledger as the original gross-rent method and the contract-rent version was the outlier. Nothing here is unexplained.
+
+**The 80% AMI figures are still not publishable, and this session did not try to make them so.** 648 units at a CV of 126.9 is a near-zero cell, and the 80% AMI ceiling — $1,590 for a studio to $2,634 for a 4-bedroom — sits above nearly the whole Richmond rental stock. That is a fact about the region's rent distribution. Across the four variants the prior session decomposed and this one, the 80% AMI shortage has read 858, 296, -4,076, -4,601, and 648; no threshold-basis or rent-measure change moves it off zero. The 30% and 50% AMI figures carry the finding.
+
+**Every validation figure that had to hold, held.** ACS `B25003` core-3: PUMS 381,842 (SE 823) against 381,841 published, 0.00%. `pums_ami.R`: 139,491 renter households, 63.8% at or below 80% AMI (89,031 of 139,491), 0 of 48 band cells above CV-30. `pums_gap.R` renter reconciliation: 139,491 less 3,390 no-cash-rent equals 136,101 in scope, residual exactly 0. Row counts: 21,066 occupied plus 231 vacant-for-rent in `pums_hh.rds`. In-scope rental stock 144,811 units (CV 1.2), vacant for rent 8,710 (6.0%, CV 6.8). Cost burden by tenure (renter 51.7%, owner 20.5%), the six race groups, median household income ($87,300 nominal, $97,464 in 2024 dollars, an 11.6% lift), and the ADJINC/ADJHSG factor tables are all identical to the prior run. The imputed gross asking rent runs $362 to $6,382 with a $1,492 median, against $206 to $6,300 and $1,336 for the contract asking rent.
+
+**Locality shortages at or below 30% AMI:** Richmond city 10,933 (CV 5.5), Henrico 7,986 (CV 5.9), Chesterfield 4,869 (CV 8.8). At or below 50% AMI: Richmond city 10,163, Henrico 9,864, Chesterfield 6,493. The three sum to the regional figure, since core-3 is exactly the three localities. Every locality still collapses toward zero at 80% AMI, and Richmond city goes negative.
+
+**The renter-competition story moved, and it is starker than the contract-rent run's.** Of the 11,020 units affordable at 30% AMI, 126 (1.1%) are vacant and 3,450 (31.3%) house a household above 30% AMI, leaving 7,570 available. At 50% AMI the higher-income occupancy share is 15,058 of 42,347 units (35.6%). Availability is the binding constraint through 50% AMI, and the discrete 30-50% AMI shortage is 4,405 (CV 26.2), so the 30% and 50% cumulative figures separate by 2,732 units.
+
+**Reliability.** 16 of 220 gap-frame cells and 6 of 60 occupancy cells clear CV-30, against 14 and 3 before. The occupancy frame gained three bad cells for a reason worth recording: raising the vacant rents pushed vacant units above the low ceilings, so the small `units_vacant` cells at 30% and 50% AMI got noisier — 126 units at CV 61.4 at 30% AMI. The remaining bad gap cells are the near-zero 80% AMI shortages at region and locality level (CV 59.1 to 144.3) and the discrete 30-50% AMI cell.
+
+**Nothing else was touched.** No `.qmd`, no `pums_collect.R`, no `pums_labels.R`, no `rva_puma.R`, no chart or table. `pums_gap.R` section 9a still prints its 2022 baseline comparison; the baseline is no longer treated as a usable comparison, and this entry records no 2022 percentage change.
+
+**Left open.** `pums_labels.R` and `rva_puma.R` are still unbuilt. `gaps.qmd` sections 1-2 can be built on the 30% and 50% AMI figures; the 80%+ bands cannot, and no further method change will fix that. `data-notes.qmd` still needs its PUMS caveats, now worded around the bedroom-based ceiling and the imputed gross rent on the vacant side.
+
 ## 2026-09-09 (PUMS re-pull — bedroom-based rent ceilings and a contract-to-contract rent measure; the 80% AMI figures are still not publishable)
 
 **The session's goal was to make the 80/100/120% AMI rental-gap figures publishable. It did not work, and the diagnostic below shows the diagnosis in the entry beneath this one was wrong about the cause.** Both amendments landed and every script runs clean, but the 80% AMI cumulative shortage went from 858 units to **-4,601**. The fixed 3-person rent threshold was never what broke those cells.

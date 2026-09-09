@@ -18,11 +18,14 @@
 #         (income, tenure, cost burden, size, race group, earners) is NA on a
 #         vacant-supply row, because a vacant unit has no household, and `asking_rent`
 #         carries its rent instead.
-# Rents:  Three rent columns, and they are not interchangeable. `housing_cost` is GRNTP
+# Rents:  Four rent columns, and they are not interchangeable. `housing_cost` is GRNTP
 #         for an occupied renter — gross rent, utilities included. `contract_rent` is
 #         RNTP on that same row — contract rent, utilities excluded. `asking_rent` is
-#         RNTP on a vacant-for-rent row. pums_gap.R compares `contract_rent` against
-#         `asking_rent`, so both sides of the rental gap are the same measure.
+#         RNTP on a vacant-for-rent row, so it is contract rent too. `asking_rent_gross`
+#         is that asking rent plus the bedroom-level utility differential measured on the
+#         occupied side, which puts a vacant unit on a gross-rent basis (section 7a).
+#         pums_gap.R prices supply on `asking_rent_gross` against demand on
+#         `housing_cost`, so both sides of the rental gap are gross rent.
 # Beds:   `bedrooms` (BDSP) is populated on both record types, which lets pums_gap.R set
 #         a bedroom-based generic household size on the supply side.
 # Output: data/pums_hh.rds
@@ -308,6 +311,95 @@ pums_hh <- pums_hh_base |>
     )
   )
 
+## 7a. Imputed gross rent for vacant-for-rent units ----
+# A vacant unit is priced on RNTP, the contract rent asked, so it carries no utility cost
+# at all. An occupied renter is priced on GRNTP, which includes utilities. A rent ceiling
+# set at 30% of an income limit is meant to cover rent plus utilities, so the ceiling is a
+# gross-rent ceiling and the vacant side has to be put on the same basis before it can be
+# compared against it. HUD faces the same problem in reverse for its LIHTC and HOME rent
+# limits and resolves it by subtracting a utility allowance from the ceiling to give a
+# maximum contract rent; adding the allowance to the asking rent is the same correction
+# applied on the other side of the comparison.
+#
+# The differential is measured from this file rather than taken from a published utility
+# allowance schedule, so it reflects the 2020-2024 Richmond rental stock and needs no
+# external source. It touches only the 231 vacant rows; every occupied row keeps the real
+# GRNTP it reported.
+#
+# Four choices behind it, all recorded in METHODOLOGY.md:
+#
+#  - SURVEY-WEIGHTED, not unweighted. The differential describes the rental stock, and
+#    WGTP is what turns a sample of records into the stock. The two readings diverge most
+#    on studios, $82 weighted against $70 unweighted.
+#  - MEDIAN, not mean. The mean runs above the 75th percentile in every bedroom cell, so a
+#    thin tail of very high utility costs is pulling it. HUD's own allowances are typical
+#    costs for a unit of that size, which is a median concept.
+#  - FIVE-PLUS BEDROOMS SHARE ONE CELL. The 6-bedroom cell reads $158 on 10 records and
+#    sits below the 5-bedroom $330, breaking a differential that rises with unit size in
+#    every other cell. Collapsed, 5-or-more holds 49 records and reads $330, and the
+#    series is monotonic without smoothing anything. 12 records in the whole rental
+#    universe have 6 bedrooms, so this changes no published figure.
+#  - REGION-WIDE, not by locality. Checked rather than assumed. Across all bedroom counts
+#    the three localities read $136 (Richmond city), $163 (Henrico), and $170
+#    (Chesterfield) — a $34 spread, narrower than the interquartile range inside any
+#    single bedroom cell. The cells that would carry a locality-level differential are too
+#    thin to support one: 4 bedrooms falls to 84-111 records per locality, 5 bedrooms to
+#    6-15, and 6 bedrooms to 1-5, where the readings run $0, $158, and $521.
+
+# Weighted median: the smallest observed value whose cumulative weight reaches half the
+# total. No interpolation between adjacent values, which is the standard convention and
+# keeps the result an observed dollar figure.
+wtd_median <- function(x, w) {
+  keep <- !is.na(x) & !is.na(w) & w > 0
+  x <- x[keep]
+  w <- w[keep]
+  o <- order(x)
+  x[o][which(cumsum(w[o]) / sum(w) >= 0.5)[1]]
+}
+
+util_diff <- pums_hh |>
+  filter(record_type == "Occupied household", tenure_detail == "Renter") |>
+  mutate(util_key = pmin(bedrooms, 5)) |>
+  summarise(
+    records = n(),
+    util_diff = wtd_median(housing_cost - contract_rent, WGTP),
+    .by = util_key
+  ) |>
+  arrange(util_key)
+
+stopifnot(
+  # One cell per bedroom key, 0 through 5, every one populated and positive
+  nrow(util_diff) == 6,
+  setequal(util_diff$util_key, 0:5),
+  !anyNA(util_diff$util_diff),
+  all(util_diff$util_diff > 0),
+  # Rising with unit size, which is what the 5-plus collapse is there to guarantee
+  all(diff(util_diff$util_diff) > 0),
+  # Enough records behind every cell to support a median
+  all(util_diff$records >= 30)
+)
+
+message("\nUtility differential by bedroom count (survey-weighted median of gross minus
+contract rent, occupied cash renters, 2024 dollars; 5 means 5 or more):")
+util_diff |>
+  as.data.frame() |>
+  print(row.names = FALSE)
+
+pums_hh <- pums_hh |>
+  mutate(util_key = pmin(bedrooms, 5)) |>
+  left_join(util_diff |> select(util_key, util_diff), by = join_by(util_key)) |>
+  mutate(
+    # Vacant-for-rent rows only. asking_rent stays as it is — contract rent asked — and
+    # this column is the same unit on a gross-rent basis. NA on every occupied row, which
+    # has a real GRNTP in housing_cost and needs no imputation.
+    asking_rent_gross = if_else(
+      record_type == "Vacant for rent",
+      round(asking_rent + util_diff),
+      NA_real_
+    )
+  ) |>
+  select(-util_key, -util_diff)
+
 ## 8. Householder race and ethnicity ----
 # The six report groups and their display order come from r/acs_tenure_race.R, so a PUMS
 # figure and an ACS figure carry the same axis. The collapse rule matches too: White
@@ -414,8 +506,9 @@ stopifnot(
   # Every household lands in exactly one of the six report groups
   !anyNA(occ$race_group),
   setequal(levels(d$race_group), group_levels),
-  # No asking rent on an occupied unit — that column belongs to the supply side
+  # No asking rent on an occupied unit — those columns belong to the supply side
   all(is.na(occ$asking_rent)),
+  all(is.na(occ$asking_rent_gross)),
   # Bedroom count present on every occupied unit, studios included
   !anyNA(occ$bedrooms),
   all(occ$bedrooms >= 0),
@@ -439,6 +532,10 @@ stopifnot(
   !anyNA(vac$asking_rent_nominal),
   !anyNA(vac$asking_rent),
   all(vac$asking_rent > 0),
+  # Imputed gross rent present on every vacant row and strictly above the contract rent
+  # asked, because the differential is positive in every bedroom cell
+  !anyNA(vac$asking_rent_gross),
+  all(vac$asking_rent_gross > vac$asking_rent),
   # No person record on a vacant unit, and the two identifying tests agree
   all(is.na(vac$SPORDER)),
   all(is.na(vac$PWGTP)),
@@ -602,8 +699,9 @@ message(
 )
 
 ## 10f. Vacant-for-rent supply diagnostics ----
-# The supply side pums_gap.R reads. Asking rent is contract rent in 2024 dollars, so it
-# is not directly comparable to an occupied renter's gross rent, which includes utilities.
+# The supply side pums_gap.R reads. Asking rent is contract rent in 2024 dollars, so it is
+# not directly comparable to an occupied renter's gross rent; asking_rent_gross adds the
+# section 7a differential and is the column pums_gap.R prices supply on.
 
 message("\nVacant-for-rent units (weighted, core-3):")
 survey_vac |>
@@ -636,6 +734,15 @@ message(
   " to $", format(max(vac$asking_rent), big.mark = ",")
 )
 
+message(
+  "Imputed gross asking rent, unweighted records — median: $",
+  format(median(vac$asking_rent_gross), big.mark = ","),
+  " | median differential applied: $",
+  format(median(vac$asking_rent_gross - vac$asking_rent), big.mark = ","),
+  " | range: $", format(min(vac$asking_rent_gross), big.mark = ","),
+  " to $", format(max(vac$asking_rent_gross), big.mark = ",")
+)
+
 message("\nBedrooms by record type (unweighted records):")
 d |>
   count(record_type, bedrooms, name = "records") |>
@@ -644,8 +751,8 @@ d |>
   as.data.frame() |>
   print(row.names = FALSE)
 
-# The utility differential the old gross-vs-contract comparison was absorbing. This is
-# why pums_gap.R switched to a contract-to-contract measure.
+# The median gap between the two occupied-side rent measures, which is what section 7a's
+# bedroom-level differential decomposes and applies to the vacant side.
 cash_rent <- occ |> filter(tenure_detail == "Renter")
 message(
   "\nOccupied cash renters (", nrow(cash_rent), " records) — median contract rent: $",
