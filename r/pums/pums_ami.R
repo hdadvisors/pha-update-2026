@@ -16,9 +16,10 @@
 # Geos:   Core-3 only. Chesterfield, Henrico, and Richmond city tile cleanly into whole
 #         PUMAs; Hanover and the secondary counties never get a PUMS estimate
 #         (METHODOLOGY.md, Geography and PUMS). A pooled regional row covers the three.
-# Output: data/pums_ami.rds              household microdata + ami_band
+# Output: data/pums_ami.rds              household microdata + ami_band, cb_group
 #         data/pums_ami_bands.rds        (+ data-out/pums_ami_bands.csv)
-#           band x tenure x locality, with the pooled regional row
+#           band x tenure x locality, with the pooled regional row; each row also carries
+#           a within-band cost-burden count/share breakdown (section 5a)
 #         data/pums_ami_race.rds         (+ data-out/pums_ami_race.csv)
 #           band x tenure x race group, regional grain only
 # Note:   Both aggregates carry a 0-100 `cv` column and no suppression. Tiering with
@@ -102,6 +103,15 @@ pums_ami <- pums_hh |>
         TRUE ~ ami_levels[6]
       ),
       levels = ami_levels
+    ),
+    # cb_label (r/pums/pums_prep.R) is NA for zero/negative-income households and for
+    # no-cash-rent renters, whose housing cost is undefined or not a share of income.
+    # Folded into Not cost-burdened rather than kept as its own category — decided with
+    # Jonathan 2026-09-09 — so section 5a's burden share doesn't need a separate
+    # "unclassified" bucket netted out by hand.
+    cb_group = factor(
+      if_else(is.na(cb_label), "Not cost-burdened", as.character(cb_label)),
+      levels = levels(pums_hh$cb_label)
     )
   )
 
@@ -109,6 +119,7 @@ stopifnot(
   nrow(pums_ami) == nrow(pums_hh),
   !anyNA(pums_ami$ami_band),
   !anyNA(pums_ami$hh_income),
+  !anyNA(pums_ami$cb_group),
   all(pums_ami$record_type == "Occupied household")
 )
 
@@ -169,6 +180,56 @@ pums_ami_bands <- bind_rows(bands_region, bands_locality) |>
   ) |>
   select(locality, ami_band, tenure, estimate, se, cv, total, share) |>
   arrange(locality, tenure, ami_band)
+
+## 5a. Cost burden within band ----
+# Same cross-tab as section 5 with cb_group added, then pivoted so each row keeps the
+# section 5 grain (locality x ami_band x tenure) and gains one count/share column per
+# cost-burden category, rather than tripling the row count. Band composition (`share`
+# above) is untouched by this step.
+
+cb_key_map <- c(
+  "Not cost-burdened" = "not_burdened",
+  "Cost-burdened" = "burdened",
+  "Severely cost-burdened" = "severely_burdened"
+)
+
+burden_locality <- design_core3 |>
+  group_by(locality, ami_band, tenure, cb_group) |>
+  summarise(households = survey_total(vartype = c("se", "cv"))) |>
+  tidy_estimates()
+
+burden_region <- design_core3 |>
+  group_by(ami_band, tenure, cb_group) |>
+  summarise(households = survey_total(vartype = c("se", "cv"))) |>
+  tidy_estimates() |>
+  mutate(locality = region_label)
+
+# cb_key is derived after fill_grid(), not before: complete() fills in every
+# locality x ami_band x tenure x cb_group combination but leaves any column outside
+# that list NA on the rows it adds, so a cb_key column built before fill_grid() would
+# be blank on those rows.
+burden_wide <- bind_rows(burden_region, burden_locality) |>
+  mutate(locality = factor(locality, levels = locality_levels)) |>
+  fill_grid(locality, ami_band, tenure, cb_group) |>
+  mutate(cb_key = unname(cb_key_map[as.character(cb_group)])) |>
+  rename(cb_estimate = estimate, cb_se = se, cb_cv = cv) |>
+  pivot_wider(
+    id_cols = c(locality, ami_band, tenure),
+    names_from = cb_key,
+    values_from = c(cb_estimate, cb_se, cb_cv),
+    names_glue = "{.value}_{cb_key}"
+  )
+
+pums_ami_bands <- pums_ami_bands |>
+  left_join(burden_wide, by = join_by(locality, ami_band, tenure)) |>
+  mutate(
+    cb_burdened_share = if_else(
+      estimate > 0,
+      (cb_estimate_burdened + cb_estimate_severely_burdened) / estimate,
+      NA_real_
+    ),
+    cb_severely_share = if_else(estimate > 0, cb_estimate_severely_burdened / estimate, NA_real_)
+  )
 
 ## 6. Band by tenure and householder race group ----
 # Regional grain only. Locality-by-race-by-band would put nearly every cell past CV-30,
@@ -232,7 +293,27 @@ stopifnot(
   !anyNA(r$estimate),
   # Shares sum to 1 within every geography-tenure and race-tenure column
   all(abs(tapply(b$share, list(b$locality, b$tenure), sum) - 1) < 1e-9),
-  all(abs(tapply(r$share, list(r$race_group, r$tenure), sum) - 1) < 1e-9)
+  all(abs(tapply(r$share, list(r$race_group, r$tenure), sum) - 1) < 1e-9),
+  # cb_group covers every household, with NA cb_label folded into Not cost-burdened
+  !anyNA(hh$cb_group),
+  all(hh$cb_group[is.na(hh$cb_label)] == "Not cost-burdened"),
+  # The three within-band burden counts are never negative and reconcile to the band's
+  # own household total already validated above
+  !anyNA(b$cb_estimate_not_burdened),
+  !anyNA(b$cb_estimate_burdened),
+  !anyNA(b$cb_estimate_severely_burdened),
+  all(b$cb_estimate_not_burdened >= 0),
+  all(b$cb_estimate_burdened >= 0),
+  all(b$cb_estimate_severely_burdened >= 0),
+  all(
+    abs(
+      b$cb_estimate_not_burdened + b$cb_estimate_burdened + b$cb_estimate_severely_burdened -
+        b$estimate
+    ) < 1e-6
+  ),
+  all(b$cb_burdened_share >= 0 & b$cb_burdened_share <= 1, na.rm = TRUE),
+  all(b$cb_severely_share >= 0 & b$cb_severely_share <= 1, na.rm = TRUE),
+  all(b$cb_severely_share <= b$cb_burdened_share + 1e-9, na.rm = TRUE)
 )
 
 # Band totals must reconcile to the household total already benchmarked in pums_prep.R
@@ -262,6 +343,19 @@ message(
 stopifnot(abs(region_total / acs_core3_hh - 1) < 0.03)
 
 ## 8a. Band distribution for the session log ----
+
+message("\n-- Regional cost-burden share within band, renters --")
+b |>
+  filter(locality == region_label, tenure == "Renter") |>
+  mutate(
+    out = paste0(
+      ami_band, ": ", scales::percent(cb_burdened_share, accuracy = 0.1), " burdened (",
+      scales::percent(cb_severely_share, accuracy = 0.1), " severely), n = ",
+      scales::comma(round(estimate))
+    )
+  ) |>
+  pull(out) |>
+  walk(message)
 
 message("\n-- Regional AMI band distribution by tenure --")
 b |>

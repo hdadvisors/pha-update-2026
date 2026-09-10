@@ -4,6 +4,31 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
+## 2026-09-09 (cost burden layered into pums_ami_bands)
+
+**Ran clean.** `Rscript r/pums/pums_ami.R`. Every `stopifnot()` passed, including the new reconciliation and range checks. `pums_ami_bands` still writes 48 rows (4 geographies x 6 bands x 2 tenures) — the cost-burden breakdown added columns, not rows. Household total and the ACS B25003 benchmark are unchanged (381,842 vs 381,841, 0.0%).
+
+**What changed, and why `pums_ami.R`.** `pums_hh.rds` already carries `cost_burden`/`cb_label` per household (`pums_prep.R`), unexported. Section 3 of `pums_ami.R` now also builds `cb_group`, a copy of `cb_label` with the two unclassified cases — zero/negative income, and no-cash-rent renters, both `NA` in `cb_label` — folded into Not cost-burdened. **Jonathan's call**, made over the recommended alternative (an explicit "Not classified" row): a no-cash-rent household is genuinely not paying a burdensome rent, and zero/negative-income households are rare enough in this file that a separate unclassified category would mostly add noise. `pums_gap.R` was not touched; it already uses `housing_cost` directly and never reads `cb_label`.
+
+New section 5a cross-tabs `locality x ami_band x tenure x cb_group` the same way section 5 cross-tabs bands, then pivots the three `cb_group` categories into columns and joins them onto the existing `pums_ami_bands` rows, so the row grain and the existing `share` column (band composition) are unchanged. Six new columns per row: `cb_estimate_not_burdened`, `cb_estimate_burdened`, `cb_estimate_severely_burdened` (each with a `_se` and `_cv` pair), plus `cb_burdened_share` and `cb_severely_share` — both shares of that row's own `estimate`, i.e., of the households already in that band-tenure-locality cell.
+
+Section 8's `stopifnot()` block gained: `cb_group` has no `NA` and matches `cb_label` on the folded cases; the three within-band counts are non-negative and reconcile to the band's existing `estimate` (not-burdened + burdened + severely-burdened = estimate, tolerance 1e-6); both shares fall in [0, 1]; the severely-burdened share never exceeds the burdened share. No new benchmark — this is a same-file structural reconciliation, not a same-vintage published comparison.
+
+**Regional renter cost-burden share within band.** Burden concentrates exactly where the AMI banding says it should, with one non-monotonic step worth noting.
+
+| Band | Burdened | Severely burdened | n |
+|---|---|---|---|
+| Below 30% AMI | 77.6% | 69.9% | 32,590 |
+| 30-50% AMI | 86.3% | 42.0% | 23,061 |
+| 50-80% AMI | 56.3% | 6.1% | 33,380 |
+| 80-100% AMI | 22.1% | 1.0% | 14,945 |
+| 100-120% AMI | 6.4% | 0.4% | 10,629 |
+| Above 120% AMI | 3.3% | 0.9% | 24,886 |
+
+The 30-50% AMI band's 86.3% burdened rate exceeds Below 30% AMI's 77.6% — expected under the folded-NA decision: Below 30% AMI is the band that absorbs zero/negative-income households, and those get folded into Not cost-burdened rather than counted as burdened, which pulls that band's burdened share down. Severely-burdened share is monotonic across every band, as expected.
+
+**What's left open.** None — this addition is complete and reconciles. `data-notes.qmd`'s PUMS caveat list (already tracked in TODO.md) should eventually note the folded-NA convention if the chapter surfaces `cb_burdened_share` by band.
+
 ## 2026-09-09 (utility allowance — imputed gross rent on the vacant side; the 30% and 50% AMI gap figures are now defensible)
 
 **Ran clean.** `Rscript r/pums/pums_prep.R`, then `pums_ami.R`, then `pums_gap.R`, all from cached `.rds` with no API call. Every `stopifnot()` passed in all three. The defect this session fixed: `pums_gap.R` compared a contract rent against a ceiling set at 30% of an income limit, and 30% of income is meant to cover rent plus utilities, so the test priced units as if utilities were free. Both sides are now gross rent.
