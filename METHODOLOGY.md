@@ -180,7 +180,8 @@ the comparison, and it is neither a gate nor a finding.
 ## CHAS (`r/chas.R`)
 
 - Vintage is 2018-2022 5-year estimates throughout. Table variable positions
-  (`T7_est*`, `T8_est*`, `T18C_est*`, `T17B_est*`) are resolved from
+  (`T7_est*`, `T8_est*`, `T18A_est*`, `T18B_est*`, `T18C_est*`, `T17A_est*`,
+  `T17B_est*`) are resolved from
   `data/raw/chas/CHAS-data-dictionary-18-22.xlsx` at run time, never
   hardcoded — re-verify the dictionary's sheet/column structure before
   reusing this pattern against a different CHAS vintage.
@@ -188,9 +189,45 @@ the comparison, and it is neither a gate nor a finding.
   `chas.R` — not the primary/secondary split used in regional narrative
   chapters.
 - `chas_cb` (Table 7) is unchanged cost burden by AMI band and tenure.
-  `chas_gap` (Tables 8, 18C, 17B) is the renter-shortage and burden-rate data
-  behind a fact-sheet infographic, long/tidy (one row per `geoid` x
-  `measure`).
+  `chas_gap` (Tables 8, 18C, 17B) is the renter-only, 30%-AMI shortage and
+  burden-rate data behind a fact-sheet infographic, long/tidy (one row per
+  `geoid` x `measure`).
+- `fact_sheet_chas` (Tables 8 both tenures, 18A, 18B, 18C, 17A, 17B) is a
+  second, wide (one row per locality) gap output covering the 6 localities
+  with no PUMS-based gap estimate: Hanover, Goochland, Powhatan, New Kent,
+  Charles City, and Ashland. It differs from `chas_gap` in two ways:
+  - **Combined tenure.** Owner and renter households are summed, using
+    Tables 18A (owner with a mortgage) and 18B (owner with no mortgage) for
+    occupied owner stock and Table 17A for vacant-for-sale stock, alongside
+    the existing 18C/17B renter stock. Table 8's owner rows (previously
+    unused) supply owner-side need.
+  - **50%-AMI threshold, not 30%.** CHAS's owner value tiers (VHUD) start at
+    50% of area median with no 30% break, so 50% is the only cumulative cut
+    that works for both tenures. The renter side sums the `<=RHUD30` and
+    `RHUD30-50` tiers to match.
+  - Per locality, it reports: `need` (households at or below 50% AMI),
+    `stock_occupied` (occupied units priced at or below the 50%-AMI tier,
+    any occupant income), `stock_vacant` (same tier, vacant),
+    `already_affordable` (occupied units in `stock_occupied` whose occupant
+    is also at or below 50% AMI), `occupied_higher_income`
+    (`stock_occupied` minus `already_affordable`), `needed_not_built`
+    (`need` minus `stock_occupied` plus `stock_vacant`), `gap` (`need` minus
+    `already_affordable`), and a cost-burden rate computed from Table 7 over
+    the same combined-tenure, `<=50%`-AMI population — combined plus
+    owner-only/renter-only subtotals throughout. `occupied_higher_income`
+    plus `needed_not_built` plus `stock_vacant` equals `gap`; `gap` equals
+    `need` only when `stock_vacant` is zero.
+  - This methodology was reverse-engineered from a New Kent print fact sheet
+    Jonathan built in Canva before this script existed (need 1,435; already
+    affordable 409; occupied by higher earners 500; needed but not built
+    526; total gap 1,026) and reproduces those figures exactly. `chas.R`'s
+    validation block logs a comparison against them as a non-gating,
+    internal cross-check (not a HUD-published benchmark).
+  - Reuses `already_affordable`'s naming even though a vacant unit has no
+    occupant to be "already" housed — `already_affordable` covers occupied
+    units only; vacant affordable stock is its own reported figure and folds
+    into `needed_not_built` (it reduces how much still needs to be built)
+    but not into `already_affordable` or `occupied_higher_income`.
 - **"Not computed" households** (Table 8's zero/negative-income category) are
   excluded from every `chas_gap` denominator — shortage, occupant split, and
   burden rate all use only households with a computed burden status. Reported
