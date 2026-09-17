@@ -41,8 +41,10 @@
 #         renter shortage and burden figures, long/tidy (one row per geoid x
 #         measure).
 #         data/fact_sheet_chas.rds (+ data-out/fact-sheet-chas.csv) -- combined-
-#         tenure 50%-AMI gap figures for the 6 non-PUMS-coverage localities, wide
-#         (one row per locality).
+#         tenure 50%-AMI gap figures for the 6 non-PUMS-coverage localities.
+#         The .rds is wide, one row per locality; the .csv is transposed --
+#         one row per measure, one column per locality, geoid dropped -- for
+#         direct use filling in the fact-sheet diagram.
 
 ## 1. Setup ----
 library(tidyverse)
@@ -890,6 +892,13 @@ fact_sheet_chas <- fs_wide |>
     needed_not_built_renter = need_renter - (stock_occupied_renter + stock_vacant_renter),
     needed_not_built_total  = need_total - (stock_occupied_total + stock_vacant_total),
 
+    # Fact-sheet "additional units needed" box: needed_not_built_total plus
+    # stock_vacant_total, folding vacant affordable stock in with unbuilt
+    # units. Both are units that aren't currently housing a very-low-income
+    # household, so gap_total = occupied_higher_income_total + needed_total
+    # holds exactly -- see LOG.md for the algebra.
+    needed_total = needed_not_built_total + stock_vacant_total,
+
     gap_owner  = need_owner - already_affordable_owner,
     gap_renter = need_renter - already_affordable_renter,
     gap_total  = need_total - already_affordable_total,
@@ -909,11 +918,34 @@ fact_sheet_chas <- fs_wide |>
     already_affordable_total, already_affordable_owner, already_affordable_renter,
     occupied_higher_income_total, occupied_higher_income_owner, occupied_higher_income_renter,
     needed_not_built_total, needed_not_built_owner, needed_not_built_renter,
+    needed_total,
     gap_total, gap_owner, gap_renter,
     cost_burden_rate_total, cost_burden_rate_owner, cost_burden_rate_renter,
     reliability
   ) |>
   arrange(name)
+
+# CSV-export shape: measures as rows, localities as columns, geoid dropped --
+# built for direct use filling in the fact-sheet diagram boxes, where each
+# fact sheet is one locality (one column) and the reader wants the figures
+# stacked in the diagram's own top-to-bottom order. data/fact_sheet_chas.rds
+# keeps the locality-per-row shape above for any other downstream use.
+fs_csv_order <- c(
+  "need_total", "already_affordable_total", "occupied_higher_income_total",
+  "needed_total", "gap_total", "cost_burden_rate_total"
+)
+fs_csv_measures <- c(fs_csv_order, setdiff(names(fact_sheet_chas)[-(1:2)], fs_csv_order))
+
+fact_sheet_chas_csv <- fact_sheet_chas |>
+  select(-geoid) |>
+  # reliability is character and every other measure is numeric; coerce to a
+  # common type so pivot_longer can stack them into one value column.
+  pivot_longer(-name, names_to = "measure", values_to = "value",
+               values_transform = as.character) |>
+  pivot_wider(names_from = name, values_from = value) |>
+  mutate(measure = factor(measure, levels = fs_csv_measures)) |>
+  arrange(measure) |>
+  mutate(measure = as.character(measure))
 
 ## 7. Write output ----
 write_rds(chas_cb, "data/chas_cb.rds")
@@ -925,9 +957,9 @@ export_csv(chas_gap, "chas_gap")
 message("Wrote data/chas_gap.rds + data-out/chas_gap.csv (", nrow(chas_gap), " rows)")
 
 write_rds(fact_sheet_chas, "data/fact_sheet_chas.rds")
-export_csv(fact_sheet_chas, "fact-sheet-chas")
-message("Wrote data/fact_sheet_chas.rds + data-out/fact-sheet-chas.csv (",
-        nrow(fact_sheet_chas), " rows)")
+export_csv(fact_sheet_chas_csv, "fact-sheet-chas")
+message("Wrote data/fact_sheet_chas.rds (", nrow(fact_sheet_chas),
+        " rows) + data-out/fact-sheet-chas.csv (", nrow(fact_sheet_chas_csv), " measures)")
 
 ## 8. Validate ----
 
@@ -1185,7 +1217,11 @@ d_fs <- read_rds("data/fact_sheet_chas.rds")
 stopifnot(
   nrow(d_fs) == 6,
   setequal(unname(d_fs$geoid), unname(fact_sheet_geo)),
-  nrow(distinct(d_fs, geoid)) == 6   # exactly one row per locality
+  nrow(distinct(d_fs, geoid)) == 6,   # exactly one row per locality
+  # Internal identity, not a CHAS benchmark: needed_total folds vacant
+  # affordable stock into needed_not_built_total, so it and
+  # occupied_higher_income_total always sum to gap_total exactly.
+  d_fs$occupied_higher_income_total + d_fs$needed_total == d_fs$gap_total
 )
 
 # Logged, non-gating comparison against the New Kent print fact sheet that
@@ -1210,7 +1246,7 @@ iwalk(new_kent_expected, \(expected, measure) {
 # already exceeds need, or already-affordable stock exceeds occupied stock.
 negative_gap <- d_fs |>
   select(geoid, name, needed_not_built_total, needed_not_built_owner,
-         needed_not_built_renter, gap_total, gap_owner, gap_renter) |>
+         needed_not_built_renter, needed_total, gap_total, gap_owner, gap_renter) |>
   pivot_longer(-c(geoid, name), names_to = "measure", values_to = "estimate") |>
   filter(estimate < 0)
 

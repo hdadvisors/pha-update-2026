@@ -1,7 +1,27 @@
-geoid,name,need_total,need_owner,need_renter,stock_occupied_total,stock_occupied_owner,stock_occupied_renter,stock_vacant_total,stock_vacant_owner,stock_vacant_renter,already_affordable_total,already_affordable_owner,already_affordable_renter,occupied_higher_income_total,occupied_higher_income_owner,occupied_higher_income_renter,needed_not_built_total,needed_not_built_owner,needed_not_built_renter,gap_total,gap_owner,gap_renter,cost_burden_rate_total,cost_burden_rate_owner,cost_burden_rate_renter,reliability
-5103368,Ashland town,1014,460,554,1020,305,715,85,15,70,638,253,385,382,52,330,-91,140,-231,376,207,169,0.5567620927936822,0.4157782515991471,0.6783088235294118,Low
-51036,Charles City County,810,610,200,1462,1094,368,23,4,19,589,392,197,873,702,171,-675,-488,-187,221,218,3,0.5512978986402967,0.5223880597014925,0.6359223300970874,Low
-51075,Goochland County,1615,1085,530,1485,670,815,60,40,20,684,190,494,801,480,321,70,375,-305,931,895,36,0.5241336633663366,0.4898897058823529,0.5946969696969697,Low
-51085,Hanover County,6725,4055,2670,5310,2580,2730,89,19,70,2360,780,1580,2950,1800,1150,1326,1456,-130,4365,3275,1090,0.6070368171021377,0.5124170149987706,0.7512176845260398,Low
-51127,New Kent County,1435,1210,225,909,624,285,0,0,0,409,299,110,500,325,175,526,586,-60,1026,911,115,0.6256123163051085,0.5764119601328903,0.8888888888888888,Low
-51145,Powhatan County,1520,1150,370,1605,915,690,0,0,0,734,405,329,871,510,361,-85,235,-320,786,745,41,0.5912361020274689,0.5623916811091855,0.68,Low
+measure,Ashland town,Charles City County,Goochland County,Hanover County,New Kent County,Powhatan County
+need_total,1014,810,1615,6725,1435,1520
+already_affordable_total,638,589,684,2360,409,734
+occupied_higher_income_total,382,873,801,2950,500,871
+needed_total,-6,-652,130,1415,526,-85
+gap_total,376,221,931,4365,1026,786
+cost_burden_rate_total,0.556762092793682,0.551297898640297,0.524133663366337,0.607036817102138,0.625612316305108,0.591236102027469
+need_owner,460,610,1085,4055,1210,1150
+need_renter,554,200,530,2670,225,370
+stock_occupied_total,1020,1462,1485,5310,909,1605
+stock_occupied_owner,305,1094,670,2580,624,915
+stock_occupied_renter,715,368,815,2730,285,690
+stock_vacant_total,85,23,60,89,0,0
+stock_vacant_owner,15,4,40,19,0,0
+stock_vacant_renter,70,19,20,70,0,0
+already_affordable_owner,253,392,190,780,299,405
+already_affordable_renter,385,197,494,1580,110,329
+occupied_higher_income_owner,52,702,480,1800,325,510
+occupied_higher_income_renter,330,171,321,1150,175,361
+needed_not_built_total,-91,-675,70,1326,526,-85
+needed_not_built_owner,140,-488,375,1456,586,235
+needed_not_built_renter,-231,-187,-305,-130,-60,-320
+gap_owner,207,218,895,3275,911,745
+gap_renter,169,3,36,1090,115,41
+cost_burden_rate_owner,0.415778251599147,0.522388059701492,0.489889705882353,0.512417014998771,0.57641196013289,0.562391681109185
+cost_burden_rate_renter,0.678308823529412,0.635922330097087,0.59469696969697,0.75121768452604,0.888888888888889,0.68
+reliability,Low,Low,Low,Low,Low,Low
