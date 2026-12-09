@@ -1,0 +1,5 @@
+locality,short_name,need,occupied_below,occupied_higher,not_built,pay_affordable,burdened_mismatch,burdened_shortage,gap,affordable,shortage,no_cash_rent
+Richmond city,Richmond,25091,14928,6634,3529,4881,10047,10163,20210,21562,10163,673
+Henrico County,Henrico,17715,7851,4565,5299,2469,5382,9864,15246,12416,9864,692
+Chesterfield County,Chesterfield,11003,4510,3859,2634,1270,3240,6493,9733,8369,6493,477
+Richmond region (core-3 PUMAs),Core-3 total,53809,27289,15058,11462,8620,18669,26520,45189,42347,26520,1842

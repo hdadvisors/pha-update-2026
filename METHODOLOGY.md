@@ -177,6 +177,16 @@ source states both 2015 and 2019 as 38,778 despite a stated +1,220 increase
 (`r/baseline.R`'s own transcription note). `pums_gap.R` section 9a still prints
 the comparison, and it is neither a gate nor a finding.
 
+## Fact-sheet gap decomposition (`r/pums/pums_gap_sheet.R`)
+
+The print fact sheets for Richmond, Henrico, and Chesterfield are the authoritative presentation of the PUMS rental gap, and `gaps.qmd` sections 1-2 are built on them (decided 2026-12-09; PHA is satisfied with how the sheets present and calculate the figures). `pums_gap_sheet.R` recombines `pums_gap`, `pums_gap_occupancy`, and `pums_ami_bands` into one row per locality at the at-or-below-50%-AMI cut, plus a core-3 total that is the sum of the three localities. It reproduces all 24 printed components exactly (the script logs the comparison).
+
+- **Definitions.** `need` is renters at or below 50% AMI (the `pums_gap` renter count). `occupied_below` is the `pums_gap` "available" figure, which includes vacant-for-rent units. `occupied_higher` is `units_occupied_above`. `not_built` is need minus affordable units. `gap` is the cost-burdened renter count at or below 50% AMI. `burdened_mismatch` is `occupied_below` minus `pay_affordable`; `burdened_shortage` is `gap` minus `burdened_mismatch`.
+- **The gap is a cost-burden measure, not a unit shortage.** The NLIHC-style shortage (renters minus available) equals the sheet's "burdened: shortage" component by construction (10,163 / 9,864 / 6,493), and the sheet's gap adds the "mismatch" renters on top of it. The split is a residual identity: it treats every not-burdened renter at or below 50% AMI as sitting inside the available set. That assumption has not been tested against the data.
+- **Cumulative thresholds are not additive.** The at-or-below-30% and at-or-below-50% rows in `pums_gap` overlap; summing them double counts. This is how a reader can reach a wrong "21,090" for Richmond (10,930 + 10,160).
+- **Denominator difference.** `pums_ami_bands` counts 25,764 Richmond renters at or below 50% AMI against 25,091 in `pums_gap`; the 673 difference is no-cash-rent renters, whom `pums_ami_bands` folds into "not burdened". The sheet takes need from `pums_gap` and removes those renters from `pay_affordable` (5,554 - 673 = 4,881). The gap is unaffected.
+- **What `gaps.qmd` no longer shows.** The 30% AMI view, the discrete-band competition table, the vacant/occupied split of affordable units, and the "Since 2022" callout were dropped from sections 1-2 so every number a reader sees ties to a fact sheet. The vacant split is the main one: the sheet's "occupied by renters below 50% AMI" includes vacant units. Those figures remain in `pums_gap.rds` and `pums_gap_occupancy.rds`. No 2022 comparison is usable anyway (see the rental gap section above).
+
 ## CHAS (`r/chas.R`)
 
 - Vintage is 2018-2022 5-year estimates throughout. Table variable positions
