@@ -3,7 +3,7 @@ name: new-chapter
 description: >
   Scaffold a new Quarto section/chapter .qmd following an HDA Quarto book's chapter
   anatomy (title + setup chunk reading .rds → takeaway-sentence H2s → alternating
-  figure/table + bullet blocks → per-section change callout → closing summary). Use
+  figure/table + narrative paragraphs → per-section change callout → closing summary). Use
   whenever creating a new report chapter or section in an HDA housing report
   (pha-update-2026, fhfh, or similar Quarto book). Trigger on "new chapter", "scaffold
   <section>.qmd", "start the demand/ownership/rental/gaps/burden section".
@@ -63,7 +63,7 @@ Change-callout        : <this project's per-section callout — e.g. pha "Since 
 Baseline frame        : <e.g. read_rds("data/baseline_2022.rds") ; delta computed inline>
 Table style           : <kbl() |> kable_styling(c("condensed","striped")) ; formattable comma/percent>
 Cross-ref rule        : <NO @fig/@tbl/@sec inside labs(caption=) or kbl footnote() — gridtext
-                        <a>-tag error; keep cross-refs in markdown bullets only>
+                        <a>-tag error; keep cross-refs in the narrative text only>
 fig-alt               : <every figure gets #| fig-alt: (posit-dev alt-text skill)>
 Section plan          : <the section's scope + takeaway themes from the PLAN's section-content
                         plan and the current phase file>
@@ -76,13 +76,13 @@ If a field isn't in the docs, ask rather than guess.
 ## Step 2 — Emit the chapter skeleton
 
 Substitute config values. Build takeaway H2s from the section's themes (not data-topic
-headings). Alternate figure/table blocks with bullet findings. Canonical anatomy:
+headings). Alternate figure/table blocks with narrative paragraphs. Canonical anatomy:
 
 ````markdown
 # <Section title> {#sec-<slug>}
 
-<!-- Purpose: <1-line section purpose>. Narrative rule: takeaway titles + bullet
-     findings + callouts only — no drafted prose. -->
+<!-- Purpose: <1-line section purpose>. Narrative rule: takeaway titles + short narrative
+     paragraphs (live numbers via inline R) + callouts. -->
 
 ```{r}
 #| label: setup
@@ -95,7 +95,7 @@ baseline   <- read_rds("data/baseline_2022.rds") # change-callout baseline (if u
 # Palette anchors — match ggtext subtitle spans to fills
 green <- pha_pal[1]; dblue <- pha_pal[6]   # (names/indices from config)
 
-# Inline-scalar block — expose a few numbers for bullet text via `r ...`
+# Inline-scalar block — expose the numbers the narrative cites via `r ...`
 <scalar> <- <obj> |> filter(...) |> pull(estimate)
 ```
 
@@ -121,9 +121,10 @@ ggplot(<df>, aes(<...>)) +
   add_zero_line("y")
 ```
 
-- **<Bullet finding — a plain statement traceable to the figure above.>**
-- <2–5 bullets per section; specific enough to expand to prose without reopening the data.>
-- <Inline scalars via `r label_percent()(<scalar>)` where a live number sharpens the point.>
+<One to three short paragraphs under the figure. Open with the finding, stated plainly and
+traceable to the figure above. Live numbers come from inline scalars via
+`r label_percent()(<scalar>)`, never typed values. State only what the data show. Voice:
+`hda-core:hda-style` report-narrative (no contractions, no first person).>
 
 ```{r}
 #| label: tbl-<slug>
@@ -137,7 +138,7 @@ ggplot(<df>, aes(<...>)) +
   footnote(general = <caption helper text>, general_title = "", footnote_as_chunk = TRUE)
 ```
 
-- <Bullets for the table block.>
+<A short paragraph for the table block.>
 
 ::: {.callout-note}
 ## Since 2022
@@ -147,7 +148,7 @@ ggplot(<df>, aes(<...>)) +
 
 ## <Next takeaway H2 …>
 
-<!-- repeat figure/table + bullet blocks; apply reliability treatment to
+<!-- repeat figure/table + narrative blocks; apply reliability treatment to
      secondary-locality/Ashland figures (suppress CV>30, footnote Medium). -->
 
 ::: {.callout-note}
@@ -160,8 +161,9 @@ ggplot(<df>, aes(<...>)) +
 
 State these back to the user:
 
-- **Narrative rule:** takeaway H2s + 2–5 bullet findings per section + callouts. **No
-  drafted paragraphs** — bullets specific enough that a human expands them to prose.
+- **Narrative rule:** takeaway H2s + one to three short narrative paragraphs per figure or
+  table + callouts. Numbers come from inline scalars; claims stay within what the figure
+  shows (no causal explanations the data cannot support).
 - **Change callout placement:** add the "Since 2022" box to sections that have a comparable
   baseline metric in the frame — not every H2. Sections with no clean 2022 analogue (e.g.
   DOM, inventory) skip it. Confirm the baseline frame's actual columns once `baseline.R` has
@@ -170,7 +172,7 @@ State these back to the user:
   treatment (suppress CV>30, footnote Medium).
 - **Every figure** gets `#| fig-alt:`. **No `@fig`/`@tbl`/`@sec` cross-refs inside
   `labs(caption=)` or kbl `footnote()`** — gridtext throws an `<a>`-tag error; keep
-  cross-refs in markdown bullets.
+  cross-refs in the narrative text.
 - **ggplot2 4.0 (S7):** override strip text with `strip.text = ggtext::element_markdown()`,
   never a raw `element_text()` — `theme_pha`'s strip element is a ggtext markdown element and
   ggplot2 4.0 only merges elements of the same class. Facet freely; match the class.

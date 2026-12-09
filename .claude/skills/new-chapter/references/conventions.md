@@ -9,7 +9,7 @@ read it for anatomy, not as a copy source.
 ## Chapter anatomy (mandatory order)
 
 `# Title {#sec-slug}` → setup chunk (`source("_common.R")`, `read_rds()` stubs, an
-inline-scalar block) → **theme-based takeaway H2s** → alternating figure/table + bullet
+inline-scalar block) → **theme-based takeaway H2s** → alternating figure/table + narrative
 blocks → per-section change callout → closing summary/caveat callout.
 
 **Data flow is one-way:** chapters `read_rds()` from `data/` only. **Chapters never call
@@ -64,11 +64,11 @@ mislabels small cells.
 
 ## Narrative rule
 
-Chapters ship with: **takeaway H2s** (a finding, not a data-topic heading), **2–5 bullet
-findings per section** (plain statements each traceable to a figure/table), and **callout
-boxes**. **No drafted paragraphs** — bullets specific enough that a human expands them to
-prose without reopening the data. Expose a few live numbers via inline `r ...` scalars from
-the setup chunk.
+Chapters ship with: **takeaway H2s** (a finding, not a data-topic heading), **one to three
+short narrative paragraphs** under each figure/table (each claim traceable to it), and
+**callout boxes**. Write in the `hda-core:hda-style` report-narrative voice (no
+contractions, no first person, lead with the finding). Live numbers come from inline
+`r ...` scalars, never typed values, and claims stay within what the data show.
 
 ## The change callout (signature convention)
 
@@ -83,7 +83,7 @@ callout; the skill's config block flexes this per project.)
 ## Known gotchas
 
 - **No `@fig`/`@tbl`/`@sec` cross-refs inside `labs(caption=)` or kbl `footnote()`** —
-  gridtext `<a>`-tag error. Keep all cross-refs in **markdown bullets**.
+  gridtext `<a>`-tag error. Keep all cross-refs in the **narrative text**.
 - **ggplot2 4.0 (S7):** override strip text with `strip.text = ggtext::element_markdown()`,
   never a raw `element_text()`. `theme_pha`'s strip element is a ggtext markdown element;
   ggplot2 4.0 only merges elements of the same class, so `element_text()` is what clashes.

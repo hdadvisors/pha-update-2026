@@ -76,7 +76,7 @@ Script anatomy: a header comment stating what, source, and output → numbered `
 
 ## Narrative rule
 
-Chapters ship with takeaway H2s, 2 to 5 bullet findings per section (plain statements traceable to a figure or table), and callout boxes for the "Since 2022" change and for data caveats. **No drafted paragraphs.** The bullets must be specific enough that a human expands them into prose without reopening the data.
+Chapters ship with takeaway H2s, short narrative paragraphs under each figure or table (one to three paragraphs, each claim traceable to the figure or table above it), and callout boxes for the "Since 2022" change and for data caveats. Write the prose in the `hda-core:hda-style` report-narrative voice: no contractions, no first person, lead with the finding, one hedge per claim at most. Live numbers come from inline `r ...` scalars, not typed values, so they stay in step with the data. State only what the figure or data show: no causal explanations, and no characterizations the chart cannot support.
 
 ## Execution on Windows
 
@@ -104,7 +104,7 @@ Public repo, with GitHub Pages live from the start on `main`/`docs` at `https://
 
 - **PEP** — the post-2020 API requires an explicit `vintage=` argument; `year=` alone misbehaves silently. Use Vintage 2025 and fall back to the FTP tables if the API lags.
 - **huduser.gov** — send a browser User-Agent and Referer or the server returns 202 or an empty body. The CHAS data dictionary is a separate download from the table zips.
-- **gridtext and `theme_pha`** — an `@fig`, `@tbl`, or `@sec` cross-reference inside `labs(caption=)` or a kbl `footnote()` throws a gridtext `<a>`-tag error. Keep cross-references in markdown bullets.
+- **gridtext and `theme_pha`** — an `@fig`, `@tbl`, or `@sec` cross-reference inside `labs(caption=)` or a kbl `footnote()` throws a gridtext `<a>`-tag error. Keep cross-references in the narrative text.
 - **ggplot2 4.0 (S7)** — override strip text with `ggtext::element_markdown()`, never a raw `element_text()`. `theme_pha`'s strip element is a ggtext markdown element and ggplot2 4.0 only merges theme elements of the same class, so an `element_text()` override is the thing that clashes. Faceting is fine; the override just has to match the class. Documented at `hdatools/R/themes.R`, `theme_pha`'s `@details`.
 - **PUMS `RNTP` is 0, not NA, outside the cash-renter universe.** It arrives as a hard 0 on every owner-occupied row (15,558 on the core-3 file) and on every no-cash-rent renter row (221). A 0 there means no rent is charged, not a rent of zero. An affordability test that reads `RNTP` ungated scores all of them as the cheapest units in the file, clearing every rent ceiling at every AMI threshold. Gate on `tenure_detail == "Renter"` before using it. `r/pums/pums_prep.R`'s `contract_rent_nominal` does this, and its section 10a asserts the gate. Found while switching `r/pums/pums_gap.R` to a contract-to-contract rent comparison.
 - **`dplyr::join_by(a == b)` on differently-named columns** — the joined result keeps only `a`, silently dropping `b`. A downstream `mutate()` or `select()` that expects `b` to survive gets a column-not-found error, or worse, an `NA` after a `bind_rows()` masks the missing column with a same-named one from another frame. Join on the equal-named keys only and enforce the cross-name equality with a `filter()` immediately after, so both columns survive. Found while building `r/mls_clean.R`'s cross-MLS price-tolerance match.
@@ -147,7 +147,7 @@ pha-update-2026/
 
 - Repo: `hdadvisors/pha-update-2026`, public. Pages serves `docs/` on `main`.
 - Theming: `hdatools::theme_pha()` and `pha_pal` everywhere. Static ggplot2 and kableExtra tables. No leaflet, no ggiraph — see [METHODOLOGY.md](METHODOLOGY.md).
-- Chapter anatomy: `# Title {#sec-slug}` → setup chunk (`source("_common.R")`, `read_rds()` stubs, inline-scalar block) → theme-based takeaway H2s → alternating figure and table blocks with bullets → a per-section "Since 2022" callout → a closing summary callout. The `/new-chapter` skill emits this shape.
+- Chapter anatomy: `# Title {#sec-slug}` → setup chunk (`source("_common.R")`, `read_rds()` stubs, inline-scalar block) → theme-based takeaway H2s → alternating figure and table blocks with narrative paragraphs → a per-section "Since 2022" callout → a closing summary callout. The `/new-chapter` skill emits this shape.
 
 ## Geography and vintages
 

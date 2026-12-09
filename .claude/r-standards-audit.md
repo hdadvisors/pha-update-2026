@@ -133,7 +133,7 @@ A `SKILL.md` is **not** a v0 source — both are Tier 2 audit targets. Where a v
 | PHA-E11 | Every figure gets `#| fig-alt:` alt text — full sentences describing content and trend. | C:82; CH:92 |
 | PHA-E12 | Secondary-locality and Ashland ACS estimates always carry reliability treatment: suppress cells with a CV above 30, footnote the Medium cells, and state reliability in a bullet or the callout. Small counts (PIT, evictions) are presented as counts with volatility caveats, never as rates. | C:81; CH:52–60 |
 | PHA-E13 | Chapter anatomy, mandatory order: `# Title {#sec-slug}` → setup chunk (`source("_common.R")`, `read_rds()` stubs, an inline-scalar block) → theme-based takeaway H2s → alternating figure/table + bullet blocks → per-section change callout → closing summary or caveat callout. | CH:11–13 |
-| PHA-E14 | Narrative rule: takeaway H2s, 2 to 5 bullet findings per section (plain statements each traceable to a figure or table), and callout boxes. No drafted paragraphs — bullets specific enough that a human expands them into prose without reopening the data. Expose a few live numbers via inline `r ...` scalars. | C:86; CH:67–71 |
+| PHA-E14 | Narrative rule: takeaway H2s, one to three short narrative paragraphs under each figure or table (each claim traceable to it), and callout boxes. Live numbers come from inline `r ...` scalars. (Revised from "2 to 5 bullet findings, no drafted paragraphs" when the regional chapters moved to prose.) | C:86; CH:67–71 |
 | PHA-E15 | Every section carries a per-section `::: {.callout-note}` "Since 2022" box comparing 2020-2024 figures to `baseline_2022`, computed inline. Baseline deltas are narrative and logged, never a `stopifnot()` gate. | C:86; CH:75–81 |
 
 **44 rules: 13 A, 6 B, 10 C, 15 E.**
