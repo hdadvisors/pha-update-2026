@@ -100,6 +100,10 @@ tidycensus, tigris, and fredr package downloads are approved. Direct fetches fro
 
 Public repo, with GitHub Pages live from the start on `main`/`docs` at `https://hdadvisors.github.io/pha-update-2026/`, carrying a **noindex** robots meta tag set in `_quarto.yml` until the report is final. Phase 7 removes it. PHA reviewers comment through a **private** Hypothesis group, because Hypothesis annotations are public by default.
 
+## Local summary pages
+
+Local pages (`local-*.qmd`, via `_local-template.qmd`) use **gt**, not kbl: every table is a `gt()` piped through `gt_pha()` from `_common.R`, which carries the source note. Numbers come from `data/local_summary.rds` (`r/local_summary.R`), built from `r/acs_local_extra.R` plus the existing `.rds` files. Conventions are in [METHODOLOGY.md](METHODOLOGY.md). In ggplot, always pass an explicit `color =` to `geom_text()`: under `theme_pha()` the default text ink is invisible.
+
 ## Known gotchas
 
 - **PEP** — the post-2020 API requires an explicit `vintage=` argument; `year=` alone misbehaves silently. Use Vintage 2025 and fall back to the FTP tables if the API lags.
@@ -134,7 +138,9 @@ pha-update-2026/
 ├── gaps.qmd               # Section 4 Housing gap
 ├── burden.qmd             # Section 5 Cost burden and instability
 ├── data-notes.qmd         # Appendix: data and methodology (public-facing; doubles as PHA training doc)
-├── local-*.qmd            # 9 local summaries — stubs, not yet built
+├── _local-template.qmd    # shared body for the local pages; included, never rendered alone
+├── local-richmond.qmd     # built: YAML flags + geo + include of the template (PUMS / CoStar / assisted)
+├── local-*.qmd            # 8 other local summaries — stubs, to be converted to the template
 │                          # + tracker.qmd, exec-sum.qmd — not yet started
 ├── r/                     # collection and prep scripts — committed (r/pums/ not yet built)
 ├── data/                  # .rds outputs and raw drops — gitignored (except data/raw/README.md)

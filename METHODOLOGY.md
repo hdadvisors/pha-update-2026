@@ -279,7 +279,18 @@ The print fact sheets for Richmond, Henrico, and Chesterfield are the authoritat
 ## Chart and deliverable scope
 
 - Static ggplot only. No ggiraph, girafe, plotly, or leaflet interactivity. The 2022 report's ggiraph interactivity is not carried forward, and this cycle's deliverable includes a PDF.
-- Print fact sheets are produced in Canva. The Quarto locality pages (`local-*.qmd`) are source reference for that process, not the print deliverable itself.
+- Print fact sheets are produced in Canva (`pdf/2026_pha_local_summaries.pdf`) and are the source of truth for locality figures. The Quarto locality pages (`local-*.qmd`) are the detailed web companion: they reproduce the sheets' numbers and add context.
+
+## Local summary pages
+
+- **One template, nine pages.** Each `local-*.qmd` sets `geo` and three YAML flags (`gap_pums`, `rent_costar`, `show_assisted`), then includes `_local-template.qmd`. All numbers come from `data/local_summary.rds` (`r/local_summary.R`); the template asserts the flags match that file's `gap_method`, `rent_source`, and `show_assisted` columns.
+- **Benchmark is the region only** (the eight `rr` localities). Counts are summed. Medians are never summed: price comes from the MLS "Richmond Region" series, rent from CoStar "Richmond region", and the region's median household income is left blank.
+- **Rent source split.** Richmond, Chesterfield, Henrico, and Hanover use CoStar average asking rent (Q2 2020 to Q2 2026) with an inventory and vacancy table. Charles City, Goochland, New Kent, and Powhatan use ACS B25064 median gross rent (2016-2020 to 2020-2024 5-year vintages), with no region comparison because the two rent bases differ.
+- **Gap method split.** Richmond, Chesterfield, and Henrico use the PUMS renter gap at or below 50% AMI (`pums_gap_sheet.rds`). The other localities use CHAS owners and renters combined (`fact_sheet_chas.rds`). The two are not comparable.
+- **CHAS netting rule.** When `needed_total` (needed but not built) is zero or negative (Charles City, Powhatan, Ashland), drop that component and show higher-income occupancy as need minus already-affordable, so it equals the gap. A table footnote explains the netting. Hanover, New Kent, and Goochland show `occupied_higher_income_total` and `needed_total` as published.
+- **Display basis follows the PDF.** Prices round to the nearest $100 and rents to the nearest dollar before incomes and percent changes are derived. Income needed to buy runs through `r/affordcalc.R` at the latest PMMS rate and lands within $100 of the PDF values.
+- **Assisted housing** (HUD programs, NHPD expirations) renders only for Richmond, Chesterfield, Henrico, and Hanover.
+- **No "Since 2022" callouts** on local pages.
 
 ## Out of scope this cycle
 

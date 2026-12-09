@@ -8,7 +8,7 @@ The report is a Quarto book that renders to a website, and later to a PDF. It co
 
 ## Status
 
-In progress. The scaffold, environment, most data scripts, and five of the five regional chapters have content; the PUMS engine, the local summaries, the tracker, and the executive summary are still to come.
+In progress. The scaffold, environment, most data scripts, and five of the five regional chapters have content; the PUMS engine, the other eight local summaries (Richmond is built), the tracker, and the executive summary are still to come.
 
 The punch list is [TODO.md](TODO.md). Session-by-session history is in [LOG.md](LOG.md).
 

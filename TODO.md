@@ -38,7 +38,13 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 
 ## Not started
 
-- [ ] 9 local summaries (`local-*.qmd`) — currently 28-line stubs.
+- [x] `local-richmond.qmd` — first full draft on the shared `_local-template.qmd` (2026-12-09). Data: `r/acs_local_extra.R`, `r/local_summary.R`, `acs_stock.rds` re-run. Rendered with `quarto render local-richmond.qmd`; numbers checked against the PDF and the mock-up.
+- [ ] 7 more local summaries (Chesterfield, Henrico, Hanover, New Kent, Charles City, Goochland, Powhatan) — convert each stub to the YAML-flags-plus-include shape (the CHAS, ACS-rent, and no-assisted branches already render; they need a polish pass).
+- [ ] Ashland local summary — deferred. Needs: `r/acs_local_extra.R` Ashland place pulls (B25003, B25070, B25091, B25077, B25064), an Ashland MLS series in `r/mls_stats.R`, an Ashland row in `local_summary.R`, and the no-BPS supply chart (B25034 units built 2020 or later). Ashland's third PDF takeaway is no longer true after the burden correction; Jonathan rewrites it.
+- [ ] Reliability treatment on secondary-locality pages: the template suppresses renter income when its CV exceeds 30, but `local_summary.rds` does not carry CVs for burden, rent, or income. Add before building the four secondary pages.
+- [ ] Retire `r/local_stats.R`, `data/local_stats.rds`, and `local_summary_stats_scratch.csv` once all nine pages are built.
+- [ ] Check for duplicate figure/table labels across the nine local pages on the first full `quarto render`.
+- [ ] Canva fixes: Richmond renter cost burden 52% (not 50%), New Kent renter burden 39% (not 36%) and income to rent $68,840 (not $69,100), Ashland burden 22% owners / 48% renters (not 34% / 55%) and its third takeaway. Also review three PDF roundings: Hanover renter burden 44.5% (prints 45%), Hanover rent growth 39.5% (prints 39%), New Kent rent growth 61.4% (prints 62%).
 - [ ] `tracker.qmd` — regional progress tracker.
 - [ ] `exec-sum.qmd` — executive summary, derived from `archive/soh-2026/`.
 

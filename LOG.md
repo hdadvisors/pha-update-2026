@@ -5,6 +5,18 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-09 (local-richmond.qmd first draft)
+
+**What changed.** New `r/acs_local_extra.R` (B25119 median income by tenure 2019/2024, B25064 annual 5-year vintages 2020-2024, 8 rr localities; Ashland deferred) and `r/local_summary.R` (one wide table, 8 localities plus a Region row: config, PDF takeaways, price, rent, sales activity, households, permits, burden, incomes, profile, stock, HUD units, gap components). `r/acs_stock.R` was re-run because `acs_stock.rds` was missing locally. `gt` added to renv (the snapshot also recorded the PUMS packages `survey` and `srvyr`, and moved `class` and `xfun` to the installed versions). New `gt_pha()` in `_common.R`, `_local-template.qmd`, and `local-richmond.qmd` as a YAML-flags-plus-include shell. The other branches (CHAS gap, ACS rent, assisted omitted, netted gap) were test-rendered on throwaway pages for Hanover, New Kent, and Charles City, then deleted.
+
+**PDF vs. computed.** 101 of 104 checked values pass; the PDF is the source of truth. Three differ by rounding only: Hanover renter burden 44.5% (PDF 45%), Hanover rent growth 39.5% (PDF 39%), New Kent rent growth 61.4% (PDF 62%). ACS rents and changes for the four secondary localities reproduce the PDF. Display basis is prices to $100 and rents to $1, which closes the earlier income-to-rent gaps.
+
+**Income to buy.** `r/affordcalc.R` reproduces the PDF's buy incomes without any formula change: the implied rate is 6.54-6.55%, and the latest PMMS value is 6.542%. Differences are -$89 to +$0; Richmond is $134,423 here and $134,500 in the PDF. The odd-looking 0.288-0.297 income/price ratios come from the flat $1,500 insurance and the 1% tax on very different prices, not from locality-specific inputs.
+
+**Data surprises.** Richmond's renter share of households is 56.5% (B25003), not the mock-up's 57%. Median days on market is 10 from transaction records, against the mock-up's 10.5 (a median of monthly medians). The mock-up's region income-to-buy ($132,200) is reproduced.
+
+**Open.** Duplicate figure labels across nine pages are untested until a full render. Reliability tiering on the secondary pages (see TODO). `fig-alt` and the figure captions are set dynamically with `knitr::opts_current$set()` over a static `#| fig-alt:` line; confirm the alt text lands in the rendered HTML on the next full render. `geom_text()` needs an explicit `color =` under `theme_pha()`.
+
 ## 2026-12-09 (burden.qmd finished)
 
 **NA labels, root cause.** `r/acs_burden.R` pulls four vintages (2014, 2019, 2022, 2024), but `fig-burden-trend` and `fig-severe-trend` map only three to period labels, so the 2018-22 rows got `period = NA`. `burden.qmd` now filters `burden_raw` to 2014/2019/2024, the three non-overlapping windows; the data file is unchanged and `acs_burden.R`'s header notes the unused year.
