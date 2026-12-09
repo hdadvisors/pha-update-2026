@@ -1,0 +1,780 @@
+<!-- Shared body for every local-*.qmd summary page. Underscore-prefixed, so Quarto never
+     renders it on its own; each local page includes it with {{< include _local-template.qmd >}}.
+     The including page sets `geo` (locality GEOID) in a setup chunk and three YAML flags that
+     switch content blocks: gap_pums, rent_costar, show_assisted. The setup chunk below asserts
+     the flags match data/local_summary.rds, which is the single source for config and numbers
+     (r/local_summary.R). Branches: PUMS vs. CHAS gap, CoStar vs. ACS rent, assisted section on
+     or off. Richmond (PUMS / CoStar / assisted) is fully built; the other branches are
+     scaffolded and render, but need a polish pass when their pages are built.
+     Figure alt text is set per figure by an `alt_*` chunk placed just above it, referenced with
+     `#| fig-alt: !expr alt_*`. -->
+
+```{r}
+#| label: local-setup
+#| include: false
+library(gt)
+
+ls_all <- read_rds("data/local_summary.rds")
+loc <- ls_all |> filter(geoid == geo)
+reg <- ls_all |> filter(geoid == "region")
+stopifnot(nrow(loc) == 1, nrow(reg) == 1)
+
+mls_stats <- read_rds("data/mls_stats.rds")
+costar    <- read_rds("data/costar_rental.rds")
+bps       <- read_rds("data/bps.rds")
+acs_extra <- read_rds("data/acs_local_extra.rds")
+psh       <- read_rds("data/psh.rds")
+nhpd      <- read_rds("data/nhpd.rds")
+
+# Names, switches, formatters
+name     <- loc$short_name
+the_name <- if_else(str_detect(loc$display_name, "^(City|Town) of"),
+                    paste("the", loc$display_name), loc$display_name)
+is_pums   <- loc$gap_method == "pums"
+is_costar <- loc$rent_source == "costar"
+rent_what <- if (is_costar) "average asking rent" else "median gross rent"
+cap1 <- \(x) paste0(toupper(substr(x, 1, 1)), substring(x, 2))
+pmms_now <- read_rds("data/fred.rds") |> slice_max(month, n = 1) |> pull(rate)
+
+# The YAML flags that switch content blocks must agree with the data config
+fm <- rmarkdown::yaml_front_matter(knitr::current_input())
+stopifnot(
+  isTRUE(fm$gap_pums) == is_pums,
+  isTRUE(fm$rent_costar) == is_costar,
+  isTRUE(fm$show_assisted) == loc$show_assisted
+)
+
+usd <- label_dollar(accuracy = 1)
+num <- label_comma()
+pc  <- label_percent(accuracy = 1)
+pc1 <- label_percent(accuracy = 0.1)
+sgn_pc <- \(x) paste0(if_else(x >= 0, "+", "−"), pc(abs(x)))
+
+# Named palette lookups (never pha_pal[n] position)
+blue  <- unname(pha_color("Blue"));   teal  <- unname(pha_color("Teal"))
+orange <- unname(pha_color("Orange")); odeep <- unname(pha_color("Orange Deep"))
+navy  <- unname(pha_color("Navy"));   tlite <- unname(pha_color("Teal Light"))
+grey  <- "#8a989e"; ink <- "#383c3d"
+
+# Wording helpers
+vs_pts <- \(a, b) {
+  d <- round((a - b) * 100)
+  if (d == 0) "in line with" else paste0(abs(d), if (abs(d) == 1) " point " else " points ", if (d > 0) "above" else "below")
+}
+span <- \(txt, col) paste0("<span style='color:", col, "'>**", txt, "**</span>")
+
+# Derived scalars
+total_permits <- loc$permits_sf + loc$permits_mf
+mf_share      <- loc$permits_mf / total_permits
+inv_added     <- loc$units_2026 - loc$units_2020
+buy_ratio     <- loc$income_needed_buy / loc$income_2024
+cover_rent    <- loc$income_2024 >= loc$income_needed_rent
+cover_buy     <- loc$income_2024 >= loc$income_needed_buy
+gap_share     <- loc$gap_total / loc$gap_need
+hud_share     <- loc$hud_units / reg$hud_units
+price_inc_ratio <- loc$price_chg / loc$income_chg
+
+# Renter income is an ACS estimate; suppress it when its CV exceeds 30
+renter_inc_cv <- acs_extra$income_tenure |>
+  filter(geoid == geo, year == 2024, tenure == "Renter") |> pull(cv)
+show_renter_inc <- length(renter_inc_cv) == 1 && !is.na(renter_inc_cv) && renter_inc_cv <= 30
+
+# Near-term subsidy expirations (assisted section; defined here so inline text never fails)
+near_term <- nhpd |>
+  filter(geoid == geo, expire_window == "2026-2030") |>
+  summarise(properties = n(), units = sum(total_units))
+
+# Section headings that depend on the locality's numbers
+h2_own <- paste0("Home prices are up ", pc(loc$price_chg), " since 2020, ",
+                 if_else(loc$price_chg > reg$price_chg, "faster than", "slower than"), " the region")
+h2_rent <- if (is_costar) {
+  paste0("Average asking rents rose ", pc(loc$rent_chg), " while the apartment inventory grew ",
+         pc(loc$units_2026 / loc$units_2020 - 1))
+} else {
+  paste0("Median gross rent rose ", pc(loc$rent_chg), " between 2020 and 2024")
+}
+h2_income <- case_when(
+  cover_rent & !cover_buy ~ paste0("Typical incomes cover the ", rent_what, " but not a median-priced home"),
+  cover_rent & cover_buy ~ paste0("Typical incomes cover both the ", rent_what, " and a median-priced home"),
+  !cover_rent & !cover_buy ~ paste0("Typical incomes cover neither the ", rent_what, " nor a median-priced home"),
+  .default = paste0("Typical incomes cover a median-priced home but not the ", rent_what)
+)
+h2_supply <- if (mf_share >= 0.5) {
+  paste0("Multifamily units are ", pc(mf_share), " of the homes permitted since 2020")
+} else {
+  paste0("Single-family homes are ", pc(1 - mf_share), " of the homes permitted since 2020")
+}
+h2_people <- paste0(pc(loc$renter_share), " of ", name, " households rent, compared with ",
+                    pc(reg$renter_share), " regionwide")
+h2_burden <- paste0(pc(loc$renter_cb), " of renters are cost-burdened, and ",
+                    pc(loc$renter_sev), " are severely burdened")
+h2_gap <- paste0(if_else(gap_share >= 0.5, "Most", "Many"), " ",
+                 if (is_pums) "renters" else "households",
+                 " with very low incomes don’t have an affordable home")
+h2_assist <- paste0("About ", num(round(loc$hud_units, -2)), " HUD-assisted homes, with ",
+                    num(near_term$units), " units’ subsidies expiring by 2030")
+```
+
+This page summarizes housing market conditions, affordability, and the affordable housing gap for `r the_name`. It is the web companion to the printed local highlights sheet, with more context on each measure. Regional comparisons use the eight localities in the Richmond region.
+
+## Key takeaways
+
+```{r}
+#| label: takeaways
+#| results: asis
+cat(paste0("- ", c(loc$takeaway_1, loc$takeaway_2, loc$takeaway_3), collapse = "\n"), "\n")
+```
+
+## Housing market at a glance
+
+```{r}
+#| label: tbl-glance
+#| tbl-cap: "Housing market measures compared with the region"
+
+# Pills for the "vs. region" column: orange-deep = less affordable than region, teal = more
+# affordable, grey = neutral.
+tone <- c(worse = odeep, better = teal, neutral = "#5b6b72")
+pill <- \(txt, kind) sprintf(
+  "<span style='display:inline-block;font-size:.78rem;font-weight:600;padding:1px 7px;border-radius:10px;white-space:nowrap;color:%s;background:%s22'>%s</span>",
+  tone[[kind]], tone[[kind]], txt)
+rel_pill <- \(a, b) {
+  d <- a / b - 1
+  pill(sgn_pc(d), if (abs(d) < 0.005) "neutral" else if (d > 0) "worse" else "better")
+}
+share_pill <- \(a, b) pill(paste0(pc(a / b), " of region"), "neutral")
+pts_pill <- \(a, b) {
+  d <- round((a - b) * 100)
+  pill(paste0(if (d >= 0) "+" else "−", abs(d), if (abs(d) == 1) " pt" else " pts"),
+       if (d == 0) "neutral" else if (d > 0) "worse" else "better")
+}
+bar <- \(share) sprintf(
+  "<span style='display:inline-flex;align-items:center;gap:8px;justify-content:flex-end;width:100%%'>%s <i style='display:inline-block;width:70px;height:8px;border-radius:4px;background:rgba(128,128,128,.25);position:relative;overflow:hidden'><i style='position:absolute;inset:0 auto 0 0;width:%s;background:%s;border-radius:4px'></i></i></span>",
+  pc(share), pc(share), orange)
+icon <- \(ic, text) paste0(as.character(fontawesome::fa(ic, height = "1em", fill = blue)), "&nbsp; ", text)
+
+# Region rent comparisons are valid only when the locality uses the same CoStar basis
+reg_rent   <- if (is_costar) usd(reg$rent_current) else "—"
+reg_inc_rt <- if (is_costar) usd(reg$income_needed_rent) else "—"
+rent_vs    <- if (is_costar) rel_pill(loc$rent_current, reg$rent_current) else ""
+inc_rt_vs  <- if (is_costar) rel_pill(loc$income_needed_rent, reg$income_needed_rent) else ""
+
+glance <- tribble(
+  ~group, ~measure, ~local, ~region, ~vs,
+  "Market", icon("house", "Median sales price, Jun 2026"), usd(loc$price_2026), usd(reg$price_2026), rel_pill(loc$price_2026, reg$price_2026),
+  "Market", icon("building", loc$rent_label), usd(loc$rent_current), reg_rent, rent_vs,
+  "Market", icon("money-bill", "Income needed to afford rent"), usd(loc$income_needed_rent), reg_inc_rt, inc_rt_vs,
+  "Market", icon("money-bill", "Income needed to buy median home"), usd(round(loc$income_needed_buy, -2)), usd(round(reg$income_needed_buy, -2)), rel_pill(loc$income_needed_buy, reg$income_needed_buy),
+  "Growth since 2020", icon("users", "Households added"), num(loc$hh_added), num(reg$hh_added), share_pill(loc$hh_added, reg$hh_added),
+  "Growth since 2020", icon("house", "Single-family units permitted"), num(loc$permits_sf), num(reg$permits_sf), share_pill(loc$permits_sf, reg$permits_sf),
+  "Growth since 2020", icon("building", "Multifamily units permitted"), num(loc$permits_mf), num(reg$permits_mf), share_pill(loc$permits_mf, reg$permits_mf),
+  "Cost burden, 2024", icon("house", "Homeowners cost-burdened"), bar(loc$owner_cb), pc(reg$owner_cb), pts_pill(loc$owner_cb, reg$owner_cb),
+  "Cost burden, 2024", icon("building", "Renters cost-burdened"), bar(loc$renter_cb), pc(reg$renter_cb), pts_pill(loc$renter_cb, reg$renter_cb)
+)
+
+glance |>
+  gt(groupname_col = "group") |>
+  fmt_passthrough(columns = everything(), escape = FALSE) |>
+  cols_label(measure = "Measure", local = name, region = "Region", vs = "vs. region") |>
+  cols_align("right", columns = c(local, region, vs)) |>
+  tab_style(cell_text(weight = "bold"), cells_body(columns = local)) |>
+  gt_pha(source = paste(
+    "Region = the eight Richmond-region localities. Orange means less affordable than the region and teal means more affordable.",
+    paste0("Income needed assumes rent at 30% of income and, for buying, 10% down, a 28% front-end ratio, and a ",
+           "30-year mortgage at ", pmms_now, "%."),
+    if (!is_costar) "Regional rent comparisons are omitted because CoStar and ACS rents are not on the same basis." else NULL,
+    combine_sources(mls_cap("June 2026"), costar_cap(), bps_cap("2020-2025"), acs_cap("B25003, B25070, B25091")),
+    sep = "<br>"))
+```
+
+## `r h2_own`
+
+```{r}
+#| label: alt_price
+#| include: false
+alt_price <- paste0(
+  "Line chart of the monthly median sales price in ", name, " and in the region from June 2020 to June 2026. ",
+  name, " rose from ", usd(loc$price_2020), " to ", usd(loc$price_2026), ", up ", pc(loc$price_chg),
+  ". The region rose from ", usd(reg$price_2020), " to ", usd(reg$price_2026), ", up ", pc(reg$price_chg), ".")
+```
+
+```{r}
+#| label: fig-price
+#| fig-cap: "Median sales price compared with the region, monthly"
+#| fig-alt: !expr alt_price
+#| fig-asp: 0.5
+
+price_ts <- mls_stats |>
+  filter(new_resale == "All", as.character(county) %in% c(loc$mls_county, "Richmond Region")) |>
+  mutate(series = if_else(as.character(county) == "Richmond Region", "Region", name))
+price_end <- price_ts |> slice_max(month, n = 1, by = series)
+
+ggplot(price_ts, aes(month, med_sales_price, color = series)) +
+  geom_line(aes(linewidth = series == name), show.legend = FALSE) +
+  geom_point(data = price_end, size = 2.5, show.legend = FALSE) +
+  geom_text(data = price_end,
+            aes(y = med_sales_price + if_else(med_sales_price == max(med_sales_price), 14000, -14000),
+                label = usd(round(med_sales_price, -2))),
+            hjust = -0.15, size = 3.4, fontface = "bold", show.legend = FALSE) +
+  scale_color_manual(values = setNames(c(blue, grey), c(name, "Region"))) +
+  scale_linewidth_manual(values = c(`TRUE` = 1.1, `FALSE` = 0.8)) +
+  scale_y_continuous(labels = label_dollar(scale_cut = cut_short_scale())) +
+  scale_x_date(date_labels = "%Y", expand = expansion(mult = c(0.01, 0.12))) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0(name, "’s median price is ", pc(loc$price_chg), " above June 2020"),
+    subtitle = paste0("Monthly median sales price, ", span(name, blue), " vs. ", span("region", grey)),
+    caption = mls_cap("June 2020 to June 2026"), x = NULL, y = NULL
+  ) +
+  theme_pha()
+```
+
+The median sales price in `r name` rose from `r usd(loc$price_2020)` in June 2020 to `r usd(loc$price_2026)` in June 2026, an increase of `r pc(loc$price_chg)`. Over the same period the regional median rose `r pc(reg$price_chg)`, from `r usd(reg$price_2020)` to `r usd(reg$price_2026)`.
+
+```{r}
+#| label: tbl-sales
+#| tbl-cap: "Sales activity, 12 months ending June 2026"
+
+tibble(
+  measure = c("Closed sales", "Median days on market", "Sold within 7 days", "Cash sales", "New construction"),
+  local = c(num(loc$sales_n), loc$sales_med_dom, pc(loc$sales_pct_7d), pc(loc$sales_pct_cash), pc(loc$sales_pct_new)),
+  region = c(num(reg$sales_n), reg$sales_med_dom, pc(reg$sales_pct_7d), pc(reg$sales_pct_cash), pc(reg$sales_pct_new))
+) |>
+  gt() |>
+  cols_label(measure = "Measure", local = name, region = "Region") |>
+  cols_align("right", columns = c(local, region)) |>
+  tab_style(cell_text(weight = "bold"), cells_body(columns = local)) |>
+  gt_pha(source = mls_cap("July 2025 to June 2026"))
+```
+
+Over the 12 months ending June 2026, `r num(loc$sales_n)` homes closed in `r name`. The median home spent `r loc$sales_med_dom` days on the market, and `r pc(loc$sales_pct_7d)` sold within a week. Cash buyers accounted for `r pc(loc$sales_pct_cash)` of sales, compared with `r pc(reg$sales_pct_cash)` regionwide, and new construction accounted for `r pc(loc$sales_pct_new)`, compared with `r pc(reg$sales_pct_new)` regionwide.
+
+## `r h2_rent`
+
+::: {.content-visible when-meta="rent_costar"}
+
+```{r}
+#| label: alt_rent
+#| include: false
+alt_rent <- paste0(
+  "Line chart of the average asking rent in ", name, " and in the region from the second quarter of 2020 to the second quarter of 2026. ",
+  name, " rose from ", usd(loc$ask_rent_2020), " to ", usd(loc$ask_rent_2026), ", up ", pc(loc$costar_chg),
+  ". The region rose from ", usd(reg$ask_rent_2020), " to ", usd(reg$ask_rent_2026), ", up ", pc(reg$rent_chg), ".")
+```
+
+```{r}
+#| label: fig-rent
+#| eval: !expr is_costar
+#| fig-cap: "Average asking rent compared with the region, quarterly"
+#| fig-alt: !expr alt_rent
+#| fig-asp: 0.5
+
+rent_ts <- costar |>
+  filter(locality %in% c(loc$costar_locality, "Richmond region"), quarter >= as.Date("2020-04-01")) |>
+  mutate(series = if_else(locality == "Richmond region", "Region", name))
+rent_end <- rent_ts |> slice_max(quarter, n = 1, by = series)
+
+ggplot(rent_ts, aes(quarter, ask_rent, color = series)) +
+  geom_line(aes(linewidth = series == name), show.legend = FALSE) +
+  geom_point(data = rent_end, size = 2.5, show.legend = FALSE) +
+  geom_text(data = rent_end, aes(label = usd(ask_rent)), hjust = -0.15, size = 3.4,
+            fontface = "bold", show.legend = FALSE) +
+  scale_color_manual(values = setNames(c(orange, grey), c(name, "Region"))) +
+  scale_linewidth_manual(values = c(`TRUE` = 1.1, `FALSE` = 0.8)) +
+  scale_y_continuous(labels = label_dollar()) +
+  scale_x_date(date_labels = "%Y", expand = expansion(mult = c(0.01, 0.12))) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = paste0("Asking rents in ", name, " are up ", pc(loc$rent_chg), " since 2020"),
+    subtitle = paste0("Average asking rent, ", span(name, orange), " vs. ", span("region", grey)),
+    caption = costar_cap(), x = NULL, y = NULL
+  ) +
+  theme_pha()
+```
+
+Average asking rent in `r name` rose from `r usd(loc$ask_rent_2020)` in the second quarter of 2020 to `r usd(loc$ask_rent_2026)` in the second quarter of 2026, an increase of `r pc(loc$rent_chg)`, compared with `r pc(reg$rent_chg)` regionwide.
+
+```{r}
+#| label: tbl-inventory
+#| eval: !expr is_costar
+#| tbl-cap: "Apartment inventory, asking rent, and vacancy, second quarter"
+
+costar |>
+  filter(locality %in% c(loc$costar_locality, "Richmond region"),
+         quarter %in% as.Date(c("2020-04-01", "2022-04-01", "2024-04-01", "2026-04-01"))) |>
+  mutate(series = if_else(locality == "Richmond region", "region", "local"), year = year(quarter)) |>
+  select(year, series, units, ask_rent, vac_pct) |>
+  pivot_wider(names_from = series, values_from = c(units, ask_rent, vac_pct)) |>
+  transmute(year = as.character(year), units = num(units_local), rent = usd(ask_rent_local),
+            vac = pc1(vac_pct_local), vac_reg = pc1(vac_pct_region)) |>
+  gt() |>
+  cols_label(year = "Year", units = "Units", rent = "Asking rent", vac = "Vacancy", vac_reg = "Region vacancy") |>
+  cols_align("right", columns = -year) |>
+  gt_pha(source = costar_cap())
+```
+
+CoStar tracked `r num(loc$units_2026)` apartment units in `r name` in the second quarter of 2026, up from `r num(loc$units_2020)` in 2020, an increase of `r num(inv_added)` units (`r pc(loc$units_2026 / loc$units_2020 - 1)`). That inventory is `r pc(loc$units_2026 / reg$units_2026)` of the region's tracked units. The vacancy rate was `r pc1(loc$vac_pct_2026)` in 2026, compared with `r pc1(loc$vac_pct_2020)` in 2020 and `r pc1(reg$vac_pct_2026)` regionwide in 2026.
+
+:::
+
+::: {.content-visible unless-meta="rent_costar"}
+
+```{r}
+#| label: alt_rent_acs
+#| include: false
+acs_rent_ts <- acs_extra$gross_rent |> filter(geoid == geo)
+alt_rent_acs <- paste0(
+  "Column chart of median gross rent in ", name, " for each ACS 5-year period from 2016-2020 through 2020-2024: ",
+  paste0(acs_rent_ts$year, " ", usd(acs_rent_ts$estimate), collapse = ", "), ".")
+```
+
+```{r}
+#| label: fig-rent-acs
+#| eval: !expr isFALSE(is_costar)
+#| fig-cap: "Median gross rent, ACS 5-year estimates"
+#| fig-alt: !expr alt_rent_acs
+#| fig-asp: 0.45
+
+ggplot(acs_rent_ts, aes(factor(year), estimate)) +
+  geom_col(fill = orange, width = 0.6) +
+  geom_text(color = ink, aes(label = usd(estimate)), vjust = -0.5, size = 3.4, fontface = "bold") +
+  scale_y_continuous(labels = label_dollar(), expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    title = paste0("Median gross rent in ", name, " is up ", pc(loc$rent_chg), " since 2020"),
+    subtitle = "Median gross rent, ACS 5-year period ending in",
+    caption = acs_cap("B25064", "2016-2020 through 2020-2024"), x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("y")
+```
+
+Median gross rent in `r name` rose from `r usd(loc$rent_base)` in the 2016-2020 ACS to `r usd(loc$rent_current)` in the 2020-2024 ACS, an increase of `r pc(loc$rent_chg)`. These are five-year survey estimates with margins of error.
+
+:::
+
+## `r h2_income`
+
+```{r}
+#| label: alt_income
+#| include: false
+alt_income <- paste0(
+  "Horizontal bars in ", name, ". Median household income is ", usd(loc$income_2024),
+  if (show_renter_inc) paste0(" and median renter household income is ", usd(loc$renter_income)) else "",
+  ". Affording the ", rent_what, " takes ", usd(loc$income_needed_rent),
+  ", and buying the median-priced home takes ", usd(round(loc$income_needed_buy, -2)), ".")
+```
+
+```{r}
+#| label: fig-income
+#| fig-cap: "Household income compared with the income needed to rent or buy"
+#| fig-alt: !expr alt_income
+#| fig-asp: 0.4
+
+inc_df <- tibble(
+  label = c("Median household income", "Median renter household income",
+            paste0("Needed to afford ", rent_what), "Needed to buy median-priced home"),
+  value = c(loc$income_2024, if (show_renter_inc) loc$renter_income else NA_real_,
+            loc$income_needed_rent, round(loc$income_needed_buy, -2)),
+  type = c("income", "income", "rent", "buy")
+) |>
+  filter(!is.na(value)) |>
+  mutate(label = fct_rev(fct_inorder(str_wrap(label, 28))))
+
+ggplot(inc_df, aes(value, label, fill = type)) +
+  geom_col(width = 0.65) +
+  geom_text(color = ink, aes(label = usd(value)), hjust = -0.1, size = 3.5, fontface = "bold") +
+  scale_fill_manual(values = c(income = teal, rent = orange, buy = blue), guide = "none") +
+  scale_x_continuous(labels = label_dollar(scale_cut = cut_short_scale()),
+                     expand = expansion(mult = c(0, 0.18))) +
+  labs(
+    title = paste0("Buying takes ", round(buy_ratio, 1), " times the median household income"),
+    subtitle = paste0("Annual household income, ", name),
+    caption = combine_sources(acs_cap("B19013, B25119"), mls_cap(), costar_cap(), pmms_cap(), width = 110),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("x")
+```
+
+The median household income in `r name` was `r usd(loc$income_2024)` in the 2020-2024 ACS`r if (show_renter_inc) paste0(", and the median renter household earned ", usd(loc$renter_income)) else ""`. Affording the `r rent_what` of `r usd(loc$rent_current)` at 30% of income takes `r usd(loc$income_needed_rent)` a year. Buying the median-priced home at `r usd(loc$price_2026)` takes about `r usd(round(loc$income_needed_buy, -2))` a year, `r round(buy_ratio, 1)` times the median household income.
+
+```{r}
+#| label: alt_growth
+#| include: false
+alt_growth <- paste0(
+  "Horizontal bars of percent change since 2020 in ", name, ": median sales price up ", pc(loc$price_chg),
+  ", ", rent_what, " up ", pc(loc$rent_chg), ", and median household income up ", pc(loc$income_chg),
+  ". The region rose ", pc(reg$price_chg), " for price", if (is_costar) paste0(" and ", pc(reg$rent_chg), " for rent") else "", ".")
+```
+
+```{r}
+#| label: fig-growth
+#| fig-cap: "Percent change since 2020 in home prices, rents, and household income"
+#| fig-alt: !expr alt_growth
+#| fig-asp: 0.45
+
+growth_df <- bind_rows(
+  tibble(measure = "Median sales price", series = c(name, "Region"), value = c(loc$price_chg, reg$price_chg)),
+  tibble(measure = if (is_costar) "Average asking rent" else "Median gross rent",
+         series = c(name, if (is_costar) "Region"),
+         value = c(loc$rent_chg, if (is_costar) reg$rent_chg)),
+  tibble(measure = "Median household income", series = name, value = loc$income_chg)
+) |>
+  mutate(measure = fct_rev(fct_inorder(measure)),
+         series = factor(series, levels = c(name, "Region")))
+
+ggplot(growth_df, aes(value, measure, fill = series)) +
+  geom_col(position = position_dodge2(preserve = "single", width = 0.8), width = 0.7) +
+  geom_text(color = ink, aes(label = sgn_pc(value)), position = position_dodge2(preserve = "single", width = 0.8),
+            hjust = -0.1, size = 3.4, fontface = "bold") +
+  scale_fill_manual(values = setNames(c(blue, grey), c(name, "Region")), guide = "none") +
+  scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.15))) +
+  labs(
+    title = case_when(
+      price_inc_ratio >= 1.1 ~ paste0("Home prices have grown ", round(price_inc_ratio, 1), " times as fast as incomes"),
+      price_inc_ratio <= 0.9 ~ "Incomes have grown faster than home prices",
+      .default = "Home prices and incomes have grown at a similar pace"),
+    subtitle = paste0("Change since 2020, ", span(name, blue), " vs. ", span("region", grey)),
+    caption = combine_sources(mls_cap("June 2020 to June 2026"), if (is_costar) costar_cap() else acs_cap("B25064", "2016-2020 and 2020-2024"),
+                    acs_cap("B19013", "2015-2019 and 2020-2024"), width = 110),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("x")
+```
+
+Median household income grew `r pc(loc$income_chg)` between the 2015-2019 and 2020-2024 ACS periods, compared with `r pc(loc$price_chg)` for the median sales price between June 2020 and June 2026.
+
+::: {.callout-warning}
+## Periods differ across measures
+Incomes are five-year ACS estimates, while sales prices and `r if (is_costar) "asking rents" else "rents"` are `r if (is_costar) "point-in-time values" else "from different survey windows"`. The growth comparison shows direction and rough scale rather than a like-for-like rate.
+:::
+
+## `r h2_supply`
+
+```{r}
+#| label: alt_permits
+#| include: false
+permit_tot <- bps |> filter(geoid == geo, year %in% 2020:2025) |> summarise(units = sum(units), .by = year)
+alt_permits <- paste0(
+  "Stacked columns of units permitted in ", name, " each year from 2020 through 2025. Totals by year: ",
+  paste0(permit_tot$year, " ", num(permit_tot$units), collapse = ", "), ". Across the six years, ",
+  num(loc$permits_mf), " units were multifamily and ", num(loc$permits_sf), " were single-family.")
+```
+
+```{r}
+#| label: fig-permits
+#| fig-cap: "Residential units permitted by year and structure type"
+#| fig-alt: !expr alt_permits
+#| fig-asp: 0.5
+
+permit_ts <- bps |>
+  filter(geoid == geo, year %in% 2020:2025) |>
+  mutate(structure = factor(structure, levels = c("Single-family", "Multifamily")))
+
+ggplot(permit_ts, aes(factor(year), units, fill = structure)) +
+  geom_col(width = 0.65) +
+  geom_text(color = ink, data = permit_tot, aes(label = num(units), y = units, fill = NULL), vjust = -0.5, size = 3.4, fontface = "bold") +
+  scale_fill_manual(values = c(`Single-family` = blue, Multifamily = teal), guide = "none") +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    title = paste0(name, " permitted ", num(total_permits), " units from 2020 to 2025"),
+    subtitle = paste0("Units permitted, ", span("single-family", blue), " and ", span("multifamily", teal)),
+    caption = bps_cap("2020-2025"), x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("y")
+```
+
+`r cap1(the_name)` permitted `r num(total_permits)` new units between 2020 and 2025: `r num(loc$permits_mf)` multifamily and `r num(loc$permits_sf)` single-family. The locality accounts for `r pc(loc$permits_mf / reg$permits_mf)` of the region's multifamily permits and `r pc(loc$permits_sf / reg$permits_sf)` of its single-family permits. The number of households grew by `r num(loc$hh_added)` between the 2015-2019 and 2020-2024 ACS periods, compared with `r num(total_permits)` units permitted from 2020 through 2025.
+
+```{r}
+#| label: tbl-stock
+#| tbl-cap: "Housing stock by structure type and age, 2024"
+
+stock_row <- \(label, col, group) tibble(
+  group = group, measure = label,
+  local = pc(loc[[col]] / loc$stock_total), region = pc(reg[[col]] / reg$stock_total))
+bind_rows(
+  stock_row("Single-family detached", "stock_sf_det", "Structure type"),
+  stock_row("Townhome or attached", "stock_sf_att", "Structure type"),
+  stock_row("2 to 19 units", "stock_2_19", "Structure type"),
+  stock_row("20 or more units", "stock_20plus", "Structure type"),
+  stock_row("Built 2020 or later", "stock_new2020", "Year built"),
+  stock_row("Built before 1970", "stock_pre1970", "Year built")
+) |>
+  gt(groupname_col = "group") |>
+  cols_label(measure = "Share of housing units", local = name, region = "Region") |>
+  cols_align("right", columns = c(local, region)) |>
+  tab_style(cell_text(weight = "bold"), cells_body(columns = local)) |>
+  gt_pha(source = paste(acs_cap("B25024, B25034"), "Mobile homes and other structure types are not shown.", sep = "<br>"))
+```
+
+Buildings with 20 or more units hold `r pc(loc$stock_20plus / loc$stock_total)` of the homes in `r name`, compared with `r pc(reg$stock_20plus / reg$stock_total)` regionwide, and `r pc(loc$stock_sf_det / loc$stock_total)` are single-family detached homes, compared with `r pc(reg$stock_sf_det / reg$stock_total)`. Homes built before 1970 make up `r pc(loc$stock_pre1970 / loc$stock_total)` of the stock, and homes built in 2020 or later make up `r pc(loc$stock_new2020 / loc$stock_total)`.
+
+## `r h2_people`
+
+```{r}
+#| label: tbl-people
+#| tbl-cap: "Household profile, 2024"
+
+tibble(
+  measure = c("Households", "Renter households", "Householder living alone", "Family households",
+              "Households with someone 65+", "Average household size", "Residents under 18", "Residents 65 and older"),
+  local = c(num(loc$hh_2024), pc(loc$renter_share), pc(loc$share_alone), pc(loc$share_family),
+            pc(loc$share_hh_65), sprintf("%.2f", loc$hh_size), pc(loc$share_u18), pc(loc$share_pop_65)),
+  region = c(num(reg$hh_2024), pc(reg$renter_share), pc(reg$share_alone), pc(reg$share_family),
+             pc(reg$share_hh_65), sprintf("%.2f", reg$hh_size), pc(reg$share_u18), pc(reg$share_pop_65))
+) |>
+  gt() |>
+  cols_label(measure = "Measure", local = name, region = "Region") |>
+  cols_align("right", columns = c(local, region)) |>
+  tab_style(cell_text(weight = "bold"), cells_body(columns = local)) |>
+  gt_pha(source = paste(acs_cap("B25003, B11001, B11007, B25010, B01001"),
+                        "Regional average household size is weighted by households.", sep = "<br>"))
+```
+
+Renters head `r pc(loc$renter_share)` of households in `r name`, compared with `r pc(reg$renter_share)` regionwide. One-person households make up `r pc(loc$share_alone)` of the total, compared with `r pc(reg$share_alone)` regionwide, and family households make up `r pc(loc$share_family)`, compared with `r pc(reg$share_family)`. The average household has `r sprintf("%.2f", loc$hh_size)` people, compared with `r sprintf("%.2f", reg$hh_size)` regionwide.
+
+## `r h2_burden`
+
+```{r}
+#| label: alt_burden
+#| include: false
+alt_burden <- paste0(
+  "Horizontal stacked bars. In ", name, ", ", pc(loc$owner_cb), " of owners and ", pc(loc$renter_cb),
+  " of renters are cost-burdened, including ", pc(loc$owner_sev), " of owners and ", pc(loc$renter_sev),
+  " of renters who are severely burdened. In the region, ", pc(reg$owner_cb), " of owners and ", pc(reg$renter_cb),
+  " of renters are cost-burdened, including ", pc(reg$owner_sev), " and ", pc(reg$renter_sev), " severely burdened.")
+```
+
+```{r}
+#| label: fig-burden
+#| fig-cap: "Share of households cost-burdened and severely cost-burdened, by tenure"
+#| fig-alt: !expr alt_burden
+#| fig-asp: 0.5
+
+burden_df <- bind_rows(
+  tibble(tenure = "Owners", series = name, cb = loc$owner_cb, sev = loc$owner_sev),
+  tibble(tenure = "Owners", series = "Region", cb = reg$owner_cb, sev = reg$owner_sev),
+  tibble(tenure = "Renters", series = name, cb = loc$renter_cb, sev = loc$renter_sev),
+  tibble(tenure = "Renters", series = "Region", cb = reg$renter_cb, sev = reg$renter_sev)
+) |>
+  mutate(label = fct_rev(fct_inorder(paste0(tenure, " · ", series))), is_loc = series == name) |>
+  pivot_longer(c(sev, cb), names_to = "level", values_to = "share") |>
+  mutate(share = if_else(level == "cb", share - share[level == "sev"], share), .by = label) |>
+  mutate(level = factor(level, levels = c("cb", "sev"),
+                        labels = c("Cost-burdened", "Severely cost-burdened")))
+burden_tot <- burden_df |> summarise(total = sum(share), .by = c(label, is_loc))
+
+ggplot(burden_df, aes(share, label, fill = level, alpha = is_loc)) +
+  geom_col(width = 0.65) +
+  geom_text(color = ink, data = burden_tot, aes(x = total, label = pc(total), fill = NULL, alpha = NULL),
+            hjust = -0.15, size = 3.5, fontface = "bold") +
+  scale_fill_manual(values = cb_pal[c("Cost-burdened", "Severely cost-burdened")], guide = "none") +
+  scale_alpha_manual(values = c(`TRUE` = 1, `FALSE` = 0.55), guide = "none") +
+  scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    title = paste0(pc(loc$renter_sev), " of renters in ", name, " spend half their income on housing"),
+    subtitle = paste0("Share of households, ", span("cost-burdened", orange), " and ", span("severely", odeep)),
+    caption = acs_cap("B25070, B25091"), x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("x")
+```
+
+In `r name`, `r pc(loc$renter_cb)` of renter households are cost-burdened, and `r pc(loc$renter_sev)` (`r num(loc$renter_sev_n)` households) are severely cost-burdened. Among homeowners, `r pc(loc$owner_cb)` are cost-burdened and `r pc(loc$owner_sev)` are severely cost-burdened.
+
+The renter cost-burden rate is `r vs_pts(loc$renter_cb, reg$renter_cb)` the region's `r pc(reg$renter_cb)`, and the owner rate is `r vs_pts(loc$owner_cb, reg$owner_cb)` the region's `r pc(reg$owner_cb)`.
+
+## `r h2_gap`
+
+```{r}
+#| label: gap-parts
+#| include: false
+
+# Segments of the need bar, in order. PUMS splits the households at or below 50% AMI by how
+# they fare; CHAS shows supply components. When "not built" is netted away (NA), it drops out.
+gap_parts <- (if (is_pums) {
+  tibble(part = c("Pay an affordable rent", "Cost-burdened: unit priced for top of band",
+                  "Cost-burdened: home held by higher income", "Cost-burdened: home never built"),
+         n = c(loc$gap_pay_affordable, loc$gap_burd_mismatch, loc$gap_higher, loc$gap_not_built),
+         kind = c("ok", "mismatch", "higher", "notbuilt"))
+} else {
+  tibble(part = c("Already live in a home within reach", "Affordable homes held by higher income", "Needed but not built"),
+         n = c(loc$gap_already, loc$gap_higher, loc$gap_not_built),
+         kind = c("ok", "higher", "notbuilt"))
+}) |>
+  filter(!is.na(n)) |>
+  mutate(xmax = cumsum(n), xmin = xmax - n, xmid = (xmin + xmax) / 2,
+         last = row_number() == n(),
+         lab_x = if_else(last, xmax, xmid), lab_h = if_else(last, 1, 0.5))
+gap_unit <- if (is_pums) "renter households at or below 50% AMI" else "households at or below 50% AMI"
+
+alt_gap <- paste0(
+  "A single horizontal bar of ", num(loc$gap_need), " ", gap_unit, " in ", name, ". ",
+  paste0(gap_parts$part, ": ", num(gap_parts$n), collapse = "; "),
+  ". The gap is ", num(loc$gap_total), " households, ", pc(gap_share), " of the need.")
+```
+
+```{r}
+#| label: fig-gap
+#| fig-cap: "The affordable housing need at or below 50 percent AMI, split by how households fare"
+#| fig-alt: !expr alt_gap
+#| fig-asp: 0.42
+
+gap_fill <- c(ok = teal, mismatch = orange, higher = odeep, notbuilt = alpha(odeep, 0.12))
+gap_x0 <- gap_parts$xmax[1]
+
+ggplot() +
+  geom_rect(data = filter(gap_parts, kind != "notbuilt"),
+            aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = 1, fill = kind), color = "white") +
+  geom_rect(data = filter(gap_parts, kind == "notbuilt"),
+            aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = 1),
+            fill = gap_fill[["notbuilt"]], color = odeep, linetype = "dashed", linewidth = 0.6) +
+  geom_text(color = ink, data = gap_parts, aes(x = xmid, y = 1.12, label = num(n)), fontface = "bold", size = 3.8) +
+  geom_text(color = ink, data = gap_parts, aes(x = lab_x, hjust = lab_h, y = -0.1, label = str_wrap(part, 19)),
+            vjust = 1, lineheight = 0.9, size = 3) +
+  annotate("segment", x = gap_x0, xend = loc$gap_need, y = -0.82, yend = -0.82, color = odeep, linewidth = 0.7) +
+  annotate("segment", x = c(gap_x0, loc$gap_need), xend = c(gap_x0, loc$gap_need), y = -0.82, yend = -0.72,
+           color = odeep, linewidth = 0.7) +
+  annotate("text", x = (gap_x0 + loc$gap_need) / 2, y = -0.98,
+           label = paste0("The gap: ", num(loc$gap_total), " (", loc$gap_ratio_text, ")"),
+           color = odeep, fontface = "bold", size = 3.8) +
+  scale_fill_manual(values = gap_fill, guide = "none") +
+  scale_x_continuous(expand = expansion(mult = 0.01)) +
+  scale_y_continuous(limits = c(-1.1, 1.3)) +
+  labs(
+    title = paste0(loc$gap_ratio_text, " very low-income ", if (is_pums) "renters" else "households",
+                   " in ", name, " are in the gap"),
+    subtitle = paste0(cap1(gap_unit), ", ", name),
+    caption = if (is_pums) combine_sources(pums_cap(), "HUD FY2026 Income Limits.", width = 110) else chas_cap("8, 17A, 17B, 18A, 18B, 18C"),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  theme(axis.text = element_blank(), axis.ticks = element_blank(), axis.line = element_blank(),
+        panel.grid.major.x = element_blank(), panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+```
+
+```{r}
+#| label: tbl-gap
+#| tbl-cap: "How the need for affordable homes at or below 50 percent AMI is met, and not met"
+
+gap_rows <- (if (is_pums) {
+  tribble(
+    ~group, ~measure, ~n,
+    "Total need", "Renter households at or below 50% AMI", loc$gap_need,
+    "Current supply", "Affordable homes occupied by renters below 50% AMI", loc$gap_already,
+    "Current supply", "Affordable homes occupied by higher-income households", loc$gap_higher,
+    "Current supply", "Additional units needed but not built", loc$gap_not_built,
+    "How it plays out", "Households paying affordable rents", loc$gap_pay_affordable,
+    "How it plays out", "Cost-burdened: unit priced for the higher end of the band", loc$gap_burd_mismatch,
+    "How it plays out", "Cost-burdened: not enough units affordable below 50% AMI", loc$gap_burd_shortage,
+    "The gap", "Need an affordable home, or help affording their current one", loc$gap_total
+  )
+} else {
+  tribble(
+    ~group, ~measure, ~n,
+    "Total need", "Households at or below 50% AMI (owners and renters)", loc$gap_need,
+    "Current supply", "Already live in a home priced within reach", loc$gap_already,
+    "Current supply", "Affordable homes occupied by higher-income households", loc$gap_higher,
+    "Current supply", "Additional units needed but not built", loc$gap_not_built,
+    "The gap", "Need an affordable home, or help affording their current one", loc$gap_total
+  )
+}) |> filter(!is.na(n))
+
+gap_rows |>
+  mutate(n_fmt = num(n), share = pc(n / loc$gap_need)) |>
+  select(group, measure, n_fmt, share) |>
+  gt(groupname_col = "group") |>
+  cols_label(measure = "Component", n_fmt = "Homes", share = "Share of need") |>
+  cols_align("right", columns = c(n_fmt, share)) |>
+  tab_style(cell_text(weight = "bold", color = odeep), cells_body(rows = measure == gap_rows$measure[nrow(gap_rows)])) |>
+  gt_pha(source = paste(
+    if (is_pums) pums_cap() else chas_cap("8, 17A, 17B, 18A, 18B, 18C"),
+    if (!is_pums && is.na(loc$gap_not_built))
+      "In this locality the units needed but not built net to zero or below, so the higher-income line is shown as need minus homes already affordable, which equals the gap."
+    else NULL,
+    sep = "<br>"))
+```
+
+::: {.content-visible when-meta="gap_pums"}
+
+`r cap1(the_name)` has `r num(loc$gap_need)` renter households at or below 50% AMI. Only `r num(loc$gap_pay_affordable)` of them (`r pc(loc$gap_pay_affordable / loc$gap_need)`) live in a home they can afford, which leaves `r num(loc$gap_total)` (`r pc(gap_share)`) who need an affordable home or help affording the one they have.
+
+Of the `r num(loc$gap_already)` affordable homes occupied by renters at this income, `r num(loc$gap_burd_mismatch)` households are still cost-burdened because the unit is priced for the higher end of the band. Another `r num(loc$gap_higher)` affordable homes are occupied by higher-income households, and `r num(loc$gap_not_built)` more are needed but not built, which together leave `r num(loc$gap_burd_shortage)` households without an affordable unit.
+
+That shortage is `r pc(loc$shortage_share_core3)` of the `r num(loc$core3_shortage)`-unit shortage at 50% AMI across Richmond city, Henrico, and Chesterfield.
+
+:::
+
+::: {.content-visible unless-meta="gap_pums"}
+
+`r cap1(the_name)` has `r num(loc$gap_need)` owner and renter households at or below 50% AMI. `r num(loc$gap_total)` of them (`r pc(gap_share)`) need an affordable home or help paying for the one they have.
+
+`r num(loc$gap_already)` households already live in a home priced within their reach. Higher-income households occupy `r num(loc$gap_higher)` affordable homes`r if (!is.na(loc$gap_not_built)) paste0(", and ", num(loc$gap_not_built), " more units are needed but not built") else ""`.
+
+::: {.callout-warning}
+## Small-sample estimates
+CHAS tabulations for smaller localities carry wide margins of error. Read these figures as orders of magnitude rather than precise counts.
+:::
+
+:::
+
+::: {.content-visible when-meta="show_assisted"}
+
+## `r h2_assist`
+
+```{r}
+#| label: tbl-hud
+#| eval: !expr loc$show_assisted
+#| tbl-cap: "HUD-assisted housing by program, 2024"
+
+hud_latest <- psh |> filter(year == max(year), geoid == geo)
+hud_order <- c("Housing Choice Vouchers", "Public Housing", "Project Based Section 8", "202/PRAC", "811/PRAC")
+hud_tbl <- hud_latest |>
+  filter(program_label != "Summary of All HUD Programs") |>
+  arrange(match(program_label, hud_order)) |>
+  transmute(program = program_label, units = total_units, occ = pct_occupied / 100)
+hud_all <- hud_latest |> filter(program_label == "Summary of All HUD Programs")
+
+bind_rows(
+  hud_tbl,
+  tibble(program = "All HUD programs", units = hud_all$total_units, occ = hud_all$pct_occupied / 100)
+) |>
+  mutate(units = num(units), occ = pc(occ)) |>
+  gt() |>
+  cols_label(program = "Program", units = "Units", occ = "Occupied") |>
+  cols_align("right", columns = c(units, occ)) |>
+  tab_style(cell_text(weight = "bold"), cells_body(rows = program == "All HUD programs")) |>
+  gt_pha(source = posh_cap())
+```
+
+```{r}
+#| label: tbl-nhpd
+#| eval: !expr loc$show_assisted
+#| tbl-cap: "Subsidized properties by latest subsidy expiration"
+
+nhpd_tbl <- nhpd |>
+  filter(geoid == geo) |>
+  summarise(properties = n(), units = sum(total_units), .by = expire_window) |>
+  complete(expire_window, fill = list(properties = 0, units = 0)) |>
+  arrange(expire_window)
+
+nhpd_tbl |>
+  mutate(properties = num(properties), units = num(units)) |>
+  gt() |>
+  cols_label(expire_window = "Expiration window", properties = "Properties", units = "Units") |>
+  cols_align("right", columns = c(properties, units)) |>
+  gt_pha(source = nhpd_cap())
+```
+
+`r cap1(the_name)` holds `r num(loc$hud_units)` of the region's `r num(reg$hud_units)` HUD-assisted units (`r pc(hud_share)`). `r near_term$properties` subsidized properties with `r num(near_term$units)` units have subsidies that expire by 2030, the nearest-term preservation risk in the database.
+
+:::
+
+::: {.callout-note}
+## About these data
+- Sales prices are medians of closed MLS sales. `r if (is_costar) "Rents are CoStar average asking rents for market-rate apartments." else "Rents are ACS median gross rents, which are five-year survey estimates, rather than CoStar average asking rents."`
+- `r if (is_pums) "The affordable housing gap uses detailed Census microdata for renters at or below 50% AMI." else "The affordable housing gap uses HUD CHAS data for owners and renters combined at or below 50% AMI, so it is not directly comparable with the renter-only gap for Richmond city, Henrico, and Chesterfield."`
+- See @sec-ownership, @sec-rental, @sec-gaps, and @sec-data-notes for full definitions.
+:::

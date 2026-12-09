@@ -1,28 +1,18 @@
 ---
-title: "Richmond City"
-subtitle: "Primary locality"
+title: "City of Richmond"
+subtitle: "Local summary · Primary locality"
+# Content switches for _local-template.qmd. These must match the locality's row in
+# data/local_summary.rds (gap_method, rent_source, show_assisted); the template asserts it.
+gap_pums: true
+rent_costar: true
+show_assisted: true
 ---
 
 ```{r}
 #| label: setup
 #| include: false
 source("_common.R")
-local_stats <- read_rds("data/local_stats.rds")
+geo <- "51760"
 ```
 
-```{r}
-#| label: table
-loc <- local_stats |> filter(geoid == "51760")
-
-tbl <- loc |>
-  select(
-    `Metric`    = metric_label,
-    `2022 ref.` = value_2022_fmt,
-    `2024/25`   = value_current_fmt,
-    `Change`    = change_fmt
-  ) |>
-  mutate(across(where(is.character), \(x) replace_na(x, "—")))
-
-kbl(tbl, format = "html", align = c("l", "r", "r", "r")) |>
-  kable_styling(c("condensed", "striped"), full_width = FALSE)
-```
+{{< include _local-template.qmd >}}
