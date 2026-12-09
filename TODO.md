@@ -29,7 +29,8 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 
 ## Chapter gaps
 
-- [ ] `gaps.qmd` sections 1-2 — data is ready (`data/pums_gap.rds`, `data/pums_gap_occupancy.rds`). Chapter build not started.
+- [x] `gaps.qmd` sections 1-2 — built 2026-12-09 on the fact-sheet decomposition (`r/pums/pums_gap_sheet.R` → `data/pums_gap_sheet.rds`; matches all 24 printed components for Richmond, Henrico, Chesterfield). Rendered and checked with `quarto render gaps.qmd`. Sections 3-4 still carry the old kbl/preliminary draft.
+- [ ] Confirm the fact sheets' residual-identity assumption (every not-burdened renter at or below 50% AMI sits inside the available set) before reusing the wording for other localities — see LOG.md 2026-12-09.
 - [ ] `ownership.qmd` — "Sales inventory and months of supply" callout, depends on an active-listings source.
 - [ ] `rental.qmd` — "Submarket rents and vacancy" callout, needs CoStar submarket-level detail.
 - [ ] `burden.qmd` — "Cost burden by race and ethnicity (CHAS Table 9)" callout, not yet built.

@@ -4,6 +4,38 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
+
+## 2026-12-09 (correction: gaps.qmd sections 1-2 rebuilt on the fact-sheet decomposition)
+
+**Corrects the entry below.** The first build led with the NLIHC-style shortage at 30% and 50% AMI and read as if it contradicted the print fact sheets: Richmond showed a 10,163 shortage at 50% AMI where the sheet prints a 20,210 gap. They are different measures, and the sheets are the authoritative presentation (PHA is satisfied with them), so the chapter was rebuilt on them. The `fig-rental-gap`, `fig-occupancy`, `tbl-gap-locality`, and `tbl-competition` blocks and both callouts are gone.
+
+**What changed.**
+- New `r/pums/pums_gap_sheet.R` writes `data/pums_gap_sheet.rds` + `data-out/pums_gap_sheet.csv`: the at-or-below-50%-AMI decomposition for Richmond, Henrico, Chesterfield, and their core-3 sum. Cached inputs only, so it is a short run. Ran clean; all 24 fact-sheet components (8 per locality) match the PDF exactly, and the core-3 sum equals the pooled `pums_gap` need and available counts.
+- `gaps.qmd` sections 1-2 now use the sheet vocabulary: `fig-need-split` (need split into occupied by renters below 50% AMI, occupied by higher-income earners, and needed but not built), `tbl-gap-sheet` (total need / current supply / how it plays out / the gap, one column per locality plus core-3 total), and `fig-higher-income`. Core-3 totals: need 53,809, gap 45,189 (84%), higher-income earners in 36% of affordable homes. No reader-facing reconciliation notes, per Jonathan.
+- METHODOLOGY.md has a new "Fact-sheet gap decomposition" section with the definitions and the reconciliation notes below.
+
+**Reconciliation findings (internal).**
+- Cumulative thresholds overlap: 10,930 + 10,160 for Richmond double counts the lowest-income renters. Richmond's at-or-below-50% shortage is 10,163 alone.
+- The sheet's "gap" is cost-burdened renters at or below 50% AMI (from `pums_ami_bands`), not a unit shortage. The sheet's "burdened: shortage" component equals the `pums_gap` shortage by construction, and "burdened: mismatch" is available units minus renters paying an affordable share. The split is a residual identity that assumes every not-burdened renter sits inside the available set; not tested.
+- `pums_ami_bands` counts 673 more Richmond renters than `pums_gap` (no-cash-rent renters, folded into "not burdened"). The sheet removes them from "pay affordable" (5,554 - 673 = 4,881); the gap is unaffected.
+- The sheet's "occupied by renters below 50% AMI" includes vacant-for-rent units, so the earlier vacant/occupied split of affordable units would not have tied to the sheets and was dropped from the chapter.
+
+**Open.**
+- No "Since 2022" callout in sections 1-2, a deviation from the per-section convention, because no 2022 comparison is usable and the headline figure is now the sheet's cost-burden gap.
+- The 30% AMI view is no longer in the chapter; it remains in `data/pums_gap.rds`.
+- Sections 3-4 are unchanged and still use the older kbl and preliminary-draft framing.
+- The residual-identity assumption above is worth confirming before the sheet wording is reused for the other six localities.
+
+## 2026-12-09 (gaps.qmd sections 1-2 built from the PUMS gap outputs)
+
+**What changed.** Replaced the two "To be added" placeholders in `gaps.qmd` with the PUMS-based rental gap sections: a renters-vs-available-units column chart (`fig-rental-gap`) and locality table (`tbl-gap-locality`) at the 30% and 50% AMI cumulative thresholds, an occupant-split stacked bar (`fig-occupancy`) showing who lives in the affordable stock, and a discrete-band competition table (`tbl-competition`, bands below 80% AMI only). Reads `data/pums_gap.rds` and `data/pums_gap_occupancy.rds`; all numbers are inline R. No new data and no `r/` script changed.
+
+**Checked.** The chapter code was purled and run outside Quarto with no errors or warnings from the new chunks. Core-3 figures match the 2026-09-09 log: shortage 23,788 at or below 30% AMI (24 available units per 100 renters) and 26,520 at or below 50% AMI (51 per 100); higher-income households occupy 31% of units affordable at 30% AMI and 36% at 50% AMI. `quarto render gaps.qmd` ran clean (13 s) and the figures and page text were reviewed. Two fixes came out of the render: `geom_text` needs an explicit `color` under `theme_pha()` (the default label color is invisible), and the kbl `footnote()` printed the `**Source:**` markdown literally, so source and notes now sit in a markdown line under each table instead.
+
+**Judgment calls.** Only the 30% and 50% AMI thresholds are shown as shortage findings, per the METHODOLOGY.md caution on 80%+ (a warning callout says so). The "Since 2022" callout is framed as context, not a trend, because METHODOLOGY.md says no 2022 comparison is usable. The core-3 frame uses its own locality names rather than `pha`, since Hanover has no PUMS estimate.
+
+**Left open.** Render and review the chapter; Chesterfield's 30% AMI occupant split is a Medium/Low reliability estimate and is only flagged in a bullet, not suppressed; sections 3-4 are unchanged and still use the older kbl and preliminary-draft framing.
+
 ## 2026-09-10 (fact-sheet-chas.csv — combined-tenure, 50%-AMI gap for the 6 non-PUMS localities)
 
 **Ran clean.** `Rscript r/chas.R`. Every `stopifnot()` passed, including the new owner-side Table 8 and Table 18A/18B/17A structural checks. Wrote `data/fact_sheet_chas.rds` + `data-out/fact-sheet-chas.csv` (6 rows). The logged New Kent comparison ties out exactly against the print fact sheet that prompted this script: need 1,435, already affordable 409, occupied by higher earners 500, needed but not built 526, total gap 1,026 — all five figures match to the unit.

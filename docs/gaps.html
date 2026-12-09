@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -41,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aeddc29676b851ba24e8d04ba852dc56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-09a5b69bad41a4c69bbd388170c791c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -275,8 +278,8 @@ document.addEventListener("DOMContentLoaded", function () {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#affordable-and-available-rental-gap-by-income" id="toc-affordable-and-available-rental-gap-by-income" class="nav-link active" data-scroll-target="#affordable-and-available-rental-gap-by-income"><span class="header-section-number">4.1</span> Affordable-and-available rental gap by income</a></li>
-  <li><a href="#competition-for-limited-supply-of-affordable-rentals" id="toc-competition-for-limited-supply-of-affordable-rentals" class="nav-link" data-scroll-target="#competition-for-limited-supply-of-affordable-rentals"><span class="header-section-number">4.2</span> Competition for limited supply of affordable rentals</a></li>
+  <li><a href="#most-renters-with-very-low-incomes-dont-have-an-affordable-home" id="toc-most-renters-with-very-low-incomes-dont-have-an-affordable-home" class="nav-link active" data-scroll-target="#most-renters-with-very-low-incomes-dont-have-an-affordable-home"><span class="header-section-number">4.1</span> Most renters with very low incomes don’t have an affordable home</a></li>
+  <li><a href="#higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need" id="toc-higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need" class="nav-link" data-scroll-target="#higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need"><span class="header-section-number">4.2</span> Higher-income households occupy many of the homes very low-income renters need</a></li>
   <li><a href="#starter-homes-out-of-reach-for-most-renters" id="toc-starter-homes-out-of-reach-for-most-renters" class="nav-link" data-scroll-target="#starter-homes-out-of-reach-for-most-renters"><span class="header-section-number">4.3</span> Starter homes out of reach for most renters</a></li>
   <li><a href="#what-renters-need-to-buy-their-first-home" id="toc-what-renters-need-to-buy-their-first-home" class="nav-link" data-scroll-target="#what-renters-need-to-buy-their-first-home"><span class="header-section-number">4.4</span> What renters need to buy their first home</a></li>
   </ul>
@@ -307,42 +310,151 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- Purpose: the affordable-and-available rental gap by AMI (PUMS, NLIHC-style), the
      starter-home gap (renters who could buy), and minimum income for homeownership by
      price/size/type vs household income profiles. Theme-based takeaway H2s; static ggplot
-     only; "Since 2022" callout per section; fig-alt throughout.
+     only; fig-alt throughout.
+     Sections 1-2 read data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R): the at-or-below-50%-AMI
+     decomposition printed on the Richmond, Henrico, and Chesterfield fact sheets, plus their
+     sum as the core-3 total. Keep vocabulary and counts identical to the sheets.
      Sections 3-4 built from MLS + FRED + ACS + CHAS + HUD income limits (r/gaps.R,
-     r/affordcalc.R, r/hud_ami.R) -- a preliminary draft ahead of the PUMS pipeline
-     (Section 5 row 15), which still gates sections 1-2. -->
-<p>This section quantifies the region’s housing shortfall three ways: rental units affordable and available by income band, renters positioned to become owners, and the income required to buy at today’s prices.</p>
-<section id="affordable-and-available-rental-gap-by-income" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="affordable-and-available-rental-gap-by-income"><span class="header-section-number">4.1</span> Affordable-and-available rental gap by income</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="To be added">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+     r/affordcalc.R, r/hud_ami.R). -->
+<p>This section quantifies the region’s housing shortfall three ways: the rental homes very low-income renters need, renters positioned to become owners, and the income required to buy at today’s prices.</p>
+<section id="most-renters-with-very-low-incomes-dont-have-an-affordable-home" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="most-renters-with-very-low-incomes-dont-have-an-affordable-home"><span class="header-section-number">4.1</span> Most renters with very low incomes don’t have an affordable home</h2>
+<div class="cell" data-layout-align="left">
+<div class="cell-output-display">
+<div id="fig-need-split" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Horizontal bars for Richmond city, Henrico, Chesterfield, and the core-3 total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the core three, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built." data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-need-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gaps_files/figure-html/fig-need-split-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal bars for Richmond city, Henrico, Chesterfield, and the core-3 total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the core three, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built.">
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>To be added
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-need-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Across the core three, only about half of the homes very low-income renters need are occupied by renters at that income
+</figcaption>
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>An NLIHC-style bar chart of the surplus or deficit of rental units that are both affordable to and available to each AMI band (30/50/80/100/120% AMI), for the region’s core three localities (Chesterfield, Henrico, Richmond city). Built from detailed Census microdata, with AMI bands assigned from HUD’s FY2026 Income Limits by household size.</p>
+</div>
+<ul>
+<li><strong>The core-3 localities need 53,809 affordable homes for renters earning 50 percent AMI or below, and 45,189 of those renters — 84% — need an affordable home or help affording the one they’re in.</strong></li>
+<li>Only 27,289 homes are occupied by renters below 50 percent AMI; higher-income earners occupy 15,058, and 11,462 more units are needed but not built.</li>
+<li>Between 81% and 88% of very low-income renters are cost-burdened in each of the three localities.</li>
+</ul>
+<div class="cell" data-layout-align="left">
+<div id="tbl-gap-sheet" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="left">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gap-sheet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.1: Affordable homes needed by renters at or below 50 percent AMI, current supply, and how it plays out
+</figcaption>
+<div aria-describedby="tbl-gap-sheet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-condensed table-striped cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Richmond</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Henrico</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Chesterfield</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Core-3 total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" data-grouplength="1">
+<td colspan="5" style="border-bottom: 1px solid"><strong>Total need</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Affordable homes needed for renters at or below 50% AMI</td>
+<td style="text-align: right;">25,091</td>
+<td style="text-align: right;">17,715</td>
+<td style="text-align: right;">11,003</td>
+<td style="text-align: right;">53,809</td>
+</tr>
+<tr class="odd" data-grouplength="3">
+<td colspan="5" style="border-bottom: 1px solid"><strong>Current supply</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Homes occupied by renters below 50% AMI</td>
+<td style="text-align: right;">14,928</td>
+<td style="text-align: right;">7,851</td>
+<td style="text-align: right;">4,510</td>
+<td style="text-align: right;">27,289</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Homes occupied by higher-income earners</td>
+<td style="text-align: right;">6,634</td>
+<td style="text-align: right;">4,565</td>
+<td style="text-align: right;">3,859</td>
+<td style="text-align: right;">15,058</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Additional units needed but not built</td>
+<td style="text-align: right;">3,529</td>
+<td style="text-align: right;">5,299</td>
+<td style="text-align: right;">2,634</td>
+<td style="text-align: right;">11,462</td>
+</tr>
+<tr class="odd" data-grouplength="3">
+<td colspan="5" style="border-bottom: 1px solid"><strong>How it plays out</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Households paying affordable rents</td>
+<td style="text-align: right;">4,881</td>
+<td style="text-align: right;">2,469</td>
+<td style="text-align: right;">1,270</td>
+<td style="text-align: right;">8,620</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Cost-burdened: unit priced for the higher end of earners below 50% AMI</td>
+<td style="text-align: right;">10,047</td>
+<td style="text-align: right;">5,382</td>
+<td style="text-align: right;">3,240</td>
+<td style="text-align: right;">18,669</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Cost-burdened: not enough apartments affordable below 50% AMI</td>
+<td style="text-align: right;">10,163</td>
+<td style="text-align: right;">9,864</td>
+<td style="text-align: right;">6,493</td>
+<td style="text-align: right;">26,520</td>
+</tr>
+<tr class="odd" data-grouplength="1">
+<td colspan="5" style="border-bottom: 1px solid"><strong>The gap</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em; font-weight: bold;" data-indentlevel="1">Very low-income renters who need an affordable home, or help affording the one they're in</td>
+<td style="text-align: right; font-weight: bold;">20,210</td>
+<td style="text-align: right; font-weight: bold;">15,246</td>
+<td style="text-align: right; font-weight: bold;">9,733</td>
+<td style="text-align: right; font-weight: bold;">45,189</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
+</figure>
+</div>
+</div>
+<p><strong>Source:</strong> U.S. Census Bureau, 2020-2024 American Community Survey 5-year Public Use Microdata Sample (PUMS).</p>
 </section>
-<section id="competition-for-limited-supply-of-affordable-rentals" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="competition-for-limited-supply-of-affordable-rentals"><span class="header-section-number">4.2</span> Competition for limited supply of affordable rentals</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="To be added">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need"><span class="header-section-number">4.2</span> Higher-income households occupy many of the homes very low-income renters need</h2>
+<div class="cell" data-layout-align="left">
+<div class="cell-output-display">
+<div id="fig-higher-income" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the core three. The remainder is occupied by renters below 50 percent AMI." data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-higher-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="gaps_files/figure-html/fig-higher-income-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the core three. The remainder is occupied by renters below 50 percent AMI.">
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>To be added
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-higher-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Higher-income earners occupy over a third of the homes affordable at 50 percent AMI
+</figcaption>
+</figure>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>A table of renter households versus affordable units versus affordable-and-available units by AMI band, showing how higher-income occupancy of low-cost units compounds the shortage at the bottom. Source: detailed Census microdata with HUD’s FY2026 Income Limits.</p>
 </div>
-</div>
+<ul>
+<li><strong>Higher-income earners occupy 15,058 of the 42,347 homes affordable to renters at or below 50 percent AMI across the core-3 localities — 36% of them.</strong></li>
+<li>The share is highest in Chesterfield (46%) and lowest in Richmond city (31%); Henrico is at 37%.</li>
+<li>Beyond those homes, 11,462 additional units are needed but not built — 21% of the core-3 need.</li>
+</ul>
 </section>
 <section id="starter-homes-out-of-reach-for-most-renters" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="starter-homes-out-of-reach-for-most-renters"><span class="header-section-number">4.3</span> Starter homes out of reach for most renters</h2>
@@ -354,7 +466,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <img src="gaps_files/figure-html/fig-starter-gap-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Column chart of renter households in the four primary localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-starter-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: Most renter households fall short of the income a starter home now requires
+Figure&nbsp;4.3: Most renter households fall short of the income a starter home now requires
 </figcaption>
 </figure>
 </div>
@@ -377,7 +489,7 @@ Figure&nbsp;4.1: Most renter households fall short of the income a starter home 
 <img src="gaps_files/figure-html/fig-min-income-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Column chart showing the share of four-primary-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-min-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.2: Even entry-level homes now require six-figure household income across the board
+Figure&nbsp;4.4: Even entry-level homes now require six-figure household income across the board
 </figcaption>
 </figure>
 </div>
@@ -387,7 +499,7 @@ Figure&nbsp;4.2: Even entry-level homes now require six-figure household income 
 <div id="tbl-min-income" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="left">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-min-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: Minimum income needed to buy, by structure type and price point
+Table&nbsp;4.2: Minimum income needed to buy, by structure type and price point
 </figcaption>
 <div aria-describedby="tbl-min-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">

@@ -3,10 +3,12 @@
 <!-- Purpose: the affordable-and-available rental gap by AMI (PUMS, NLIHC-style), the
      starter-home gap (renters who could buy), and minimum income for homeownership by
      price/size/type vs household income profiles. Theme-based takeaway H2s; static ggplot
-     only; "Since 2022" callout per section; fig-alt throughout.
+     only; fig-alt throughout.
+     Sections 1-2 read data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R): the at-or-below-50%-AMI
+     decomposition printed on the Richmond, Henrico, and Chesterfield fact sheets, plus their
+     sum as the core-3 total. Keep vocabulary and counts identical to the sheets.
      Sections 3-4 built from MLS + FRED + ACS + CHAS + HUD income limits (r/gaps.R,
-     r/affordcalc.R, r/hud_ami.R) -- a preliminary draft ahead of the PUMS pipeline
-     (Section 5 row 15), which still gates sections 1-2. -->
+     r/affordcalc.R, r/hud_ami.R). -->
 
 ```{r}
 #| label: setup
@@ -16,6 +18,7 @@ source("_common.R")
 income_table  <- read_rds("data/gaps_income_table.rds")
 starter       <- read_rds("data/gaps_starter.rds")
 baseline      <- read_rds("data/baseline_2022.rds")
+sheet         <- read_rds("data/pums_gap_sheet.rds")
 
 # Named lookups, not pha_pal[n] position, so the mapping survives a palette reorder.
 green <- unname(pha_color("Teal")); orange <- unname(pha_color("Orange"))
@@ -30,21 +33,152 @@ bands <- starter$renter_bands
 base_140k <- baseline |> filter(metric == "max_affordable_home_price_by_wage") |> pull(value)
 base_gap80 <- baseline |> filter(metric == "rental_gap_80ami") |> slice(1) |> pull(value)
 base_gap30 <- baseline |> filter(metric == "rental_gap_30ami") |> pull(value)
+
+# ---- Rental gap: fact-sheet decomposition, renters at or below 50% AMI --------
+# data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R) carries the same components the
+# local fact sheets print; the Core-3 total is the sum of the three localities.
+loc_order <- c("Richmond", "Henrico", "Chesterfield", "Core-3 total")
+sheet <- sheet |> mutate(short_name = factor(short_name, levels = loc_order)) |> arrange(short_name)
+sp <- function(nm, col) sheet[[col]][sheet$short_name == nm]
+core <- "Core-3 total"
+locs3 <- loc_order[1:3]
+
+gap_share <- sheet |> transmute(short_name, burden_share = gap / need)
+higher_share <- sheet |> transmute(short_name, higher_share = occupied_higher / (occupied_below + occupied_higher))
 ```
 
-This section quantifies the region's housing shortfall three ways: rental units affordable and available by income band, renters positioned to become owners, and the income required to buy at today's prices.
+This section quantifies the region's housing shortfall three ways: the rental homes very low-income renters need, renters positioned to become owners, and the income required to buy at today's prices.
 
-## Affordable-and-available rental gap by income
+## Most renters with very low incomes don't have an affordable home
 
-::: {.callout-note title="To be added"}
-An NLIHC-style bar chart of the surplus or deficit of rental units that are both affordable to and available to each AMI band (30/50/80/100/120% AMI), for the region's core three localities (Chesterfield, Henrico, Richmond city). Built from detailed Census microdata, with AMI bands assigned from HUD's FY2026 Income Limits by household size.
-:::
+```{r}
+#| label: fig-need-split
+#| fig-cap: "Across the core three, only about half of the homes very low-income renters need are occupied by renters at that income"
+#| fig-alt: "Horizontal bars for Richmond city, Henrico, Chesterfield, and the core-3 total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the core three, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built."
 
-## Competition for limited supply of affordable rentals
+comp_lv <- c("Occupied by renters below 50% AMI", "Occupied by higher-income earners", "Needed but not built")
 
-::: {.callout-note title="To be added"}
-A table of renter households versus affordable units versus affordable-and-available units by AMI band, showing how higher-income occupancy of low-cost units compounds the shortage at the bottom. Source: detailed Census microdata with HUD's FY2026 Income Limits.
-:::
+need_plot <- sheet |>
+  transmute(
+    locality = short_name, need,
+    !!comp_lv[1] := occupied_below,
+    !!comp_lv[2] := occupied_higher,
+    !!comp_lv[3] := not_built
+  ) |>
+  pivot_longer(-c(locality, need), names_to = "component", values_to = "n") |>
+  mutate(component = factor(component, levels = comp_lv)) |>
+  arrange(locality, component) |>
+  mutate(share = n / need, y = 5 - as.integer(locality)) |>
+  mutate(xmax = cumsum(share), .by = locality) |>
+  mutate(xmin = xmax - share, xmid = (xmin + xmax) / 2)
+
+ggplot() +
+  geom_rect(data = filter(need_plot, component != comp_lv[3]),
+            aes(xmin = xmin, xmax = xmax, ymin = y - 0.34, ymax = y + 0.34, fill = component)) +
+  geom_rect(data = filter(need_plot, component == comp_lv[3]),
+            aes(xmin = xmin, xmax = xmax, ymin = y - 0.34, ymax = y + 0.34),
+            fill = alpha(red, 0.12), color = red, linetype = "dashed", linewidth = 0.6) +
+  geom_text(data = need_plot, aes(x = xmid, y = y, label = label_comma()(n),
+                                  color = component == comp_lv[3]), size = 3.4) +
+  scale_color_manual(values = c(`TRUE` = red, `FALSE` = "white"), guide = "none") +
+  scale_fill_manual(values = setNames(c(green, orange), comp_lv[1:2]), guide = "none") +
+  scale_y_continuous(breaks = 4:1, labels = loc_order, expand = expansion(add = 0.4)) +
+  scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.01))) +
+  labs(
+    title = "Only about half of the homes needed are occupied by renters at that income",
+    subtitle = paste0(
+      "Homes needed by renters at or below 50% AMI<br>",
+      "<span style='color:", green, "'>**Renters below 50% AMI**</span>, <span style='color:", orange,
+      "'>**higher-income**</span>, <span style='color:", red, "'>**not built**</span>"
+    ),
+    caption = pums_cap(),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("x")
+```
+
+- **The core-3 localities need `r label_comma()(sp(core, "need"))` affordable homes for renters earning 50 percent AMI or below, and `r label_comma()(sp(core, "gap"))` of those renters — `r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])` — need an affordable home or help affording the one they're in.**
+- Only `r label_comma()(sp(core, "occupied_below"))` homes are occupied by renters below 50 percent AMI; higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))`, and `r label_comma()(sp(core, "not_built"))` more units are needed but not built.
+- Between `r label_percent(accuracy = 1)(min(gap_share$burden_share[gap_share$short_name %in% locs3]))` and `r label_percent(accuracy = 1)(max(gap_share$burden_share[gap_share$short_name %in% locs3]))` of very low-income renters are cost-burdened in each of the three localities.
+
+```{r}
+#| label: tbl-gap-sheet
+#| tbl-cap: "Affordable homes needed by renters at or below 50 percent AMI, current supply, and how it plays out"
+
+row_defs <- tribble(
+  ~group,                   ~label,                                                                ~col,
+  "Total need",             "Affordable homes needed for renters at or below 50% AMI",            "need",
+  "Current supply",         "Homes occupied by renters below 50% AMI",                            "occupied_below",
+  "Current supply",         "Homes occupied by higher-income earners",                            "occupied_higher",
+  "Current supply",         "Additional units needed but not built",                              "not_built",
+  "How it plays out",       "Households paying affordable rents",                                 "pay_affordable",
+  "How it plays out",       "Cost-burdened: unit priced for the higher end of earners below 50% AMI", "burdened_mismatch",
+  "How it plays out",       "Cost-burdened: not enough apartments affordable below 50% AMI",      "burdened_shortage",
+  "The gap",                "Very low-income renters who need an affordable home, or help affording the one they're in", "gap"
+)
+
+gap_vals <- loc_order |>
+  map(\(nm) map_chr(row_defs$col, \(cl) label_comma()(sp(nm, cl)))) |>
+  set_names(loc_order) |>
+  as_tibble()
+gap_tbl <- bind_cols(row_defs, gap_vals)
+
+grp_n <- table(factor(gap_tbl$group, levels = unique(gap_tbl$group)))
+
+gap_tbl |>
+  select(label, all_of(loc_order)) |>
+  kbl(align = "lrrrr", col.names = c(" ", loc_order)) |>
+  kable_styling(c("condensed", "striped"), full_width = FALSE) |>
+  pack_rows(index = set_names(as.integer(grp_n), names(grp_n))) |>
+  row_spec(nrow(gap_tbl), bold = TRUE)
+```
+
+`r pums_cap()`
+
+## Higher-income households occupy many of the homes very low-income renters need
+
+```{r}
+#| label: fig-higher-income
+#| fig-cap: "Higher-income earners occupy over a third of the homes affordable at 50 percent AMI"
+#| fig-alt: "Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the core three. The remainder is occupied by renters below 50 percent AMI."
+
+hi_plot <- sheet |>
+  transmute(locality = short_name,
+            `Renters below 50% AMI` = occupied_below,
+            `Higher-income earners` = occupied_higher) |>
+  pivot_longer(-locality, names_to = "occupant", values_to = "n") |>
+  mutate(share = n / sum(n), .by = locality) |>
+  mutate(
+    occupant = factor(occupant, levels = c("Renters below 50% AMI", "Higher-income earners")),
+    locality = fct_rev(locality)
+  )
+
+ggplot(hi_plot, aes(x = share, y = locality, fill = occupant)) +
+  geom_col(width = 0.7, position = position_stack(reverse = TRUE)) +
+  geom_text(aes(label = label_percent(accuracy = 1)(share)),
+            position = position_stack(vjust = 0.5, reverse = TRUE), size = 3.4, color = "white") +
+  scale_fill_manual(values = c("Renters below 50% AMI" = green, "Higher-income earners" = orange), guide = "none") +
+  scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.01))) +
+  labs(
+    title = paste0("Higher-income earners occupy ",
+                   label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core]),
+                   " of the homes affordable at 50% AMI"),
+    subtitle = paste0(
+      "Occupants of homes affordable at or below 50% AMI<br>",
+      "<span style='color:", green, "'>**Renters below 50% AMI**</span> and <span style='color:", orange,
+      "'>**higher-income earners**</span>"
+    ),
+    caption = pums_cap(),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("x")
+```
+
+- **Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))` of the `r label_comma()(sp(core, "occupied_below") + sp(core, "occupied_higher"))` homes affordable to renters at or below 50 percent AMI across the core-3 localities — `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core])` of them.**
+- The share is highest in Chesterfield (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Chesterfield"])`) and lowest in Richmond city (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Richmond"])`); Henrico is at `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Henrico"])`.
+- Beyond those homes, `r label_comma()(sp(core, "not_built"))` additional units are needed but not built — `r label_percent(accuracy = 1)(sp(core, "not_built") / sp(core, "need"))` of the core-3 need.
 
 ## Starter homes out of reach for most renters
 
