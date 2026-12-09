@@ -1,17 +1,21 @@
 # Cost burden and instability {#sec-burden}
 
-<!-- Purpose: cost burden trends and housing instability — burden by tenure/race-ethnicity/
-     income (ACS + CHAS + PUMS), wage affordability (OEWS), evictions, delinquency, and PIT
-     homelessness counts. Theme-based takeaway H2s; static ggplot only; "Since 2022" callout
-     per section; fig-alt throughout. Narrative rule: short narrative paragraphs (live numbers
-     via inline R) under each takeaway H2. Built in Task 11. -->
+<!-- Purpose: cost burden trends and housing instability — burden by tenure, locality, income
+     band, and race/ethnicity (ACS + CHAS), rent-by-wage affordability (OEWS + FMR), evictions,
+     PIT homelessness counts, and McKinney-Vento student counts. Theme-based takeaway H2s;
+     static ggplot only; "Since 2022" callout where a comparable 2022 baseline exists;
+     fig-alt throughout. Narrative rule: short narrative paragraphs (live numbers via inline R)
+     under each takeaway H2. Mortgage delinquency is out of scope (no data in the repo). -->
 
 ```{r}
 #| label: setup
 #| include: false
 source("_common.R")
 
-burden_raw <- read_rds("data/acs_burden.rds")
+# Three non-overlapping ACS windows only: acs_burden.rds also carries 2018-22 (year 2022),
+# which overlaps 2020-24 and has no period label, so it is dropped here.
+burden_raw <- read_rds("data/acs_burden.rds") |>
+  filter(year %in% c(2014, 2019, 2024))
 chas       <- read_rds("data/chas_cb.rds")
 baseline   <- read_rds("data/baseline_2022.rds")
 
@@ -100,6 +104,71 @@ chas_high_owner <- chas_reg |> filter(tenure == "Owner", income_band == "100%+ A
                                        burden != "Not cost-burdened") |>
   summarise(share = sum(share)) |> pull(share)
 
+# Locality renter burden, 2020-24 (Fig 5.2 narrative). Virginia is the reference row.
+loc_renter <- burden_raw |>
+  filter(geoid %in% c(pha, "51"), year == 2024, tenure == "Renter", burden != "Not computed") |>
+  summarise(
+    burd = sum(share[burden != "Not cost-burdened"]),
+    sev  = sum(share[burden == "Severely cost-burdened"]),
+    .by = name
+  ) |>
+  mutate(locality = str_remove(name, " County, Virginia|, Virginia"))
+loc_burd <- \(x) loc_renter$burd[loc_renter$locality == x]
+loc_sev  <- \(x) loc_renter$sev[loc_renter$locality == x]
+
+loc3 <- c(loc_burd("Chesterfield"), loc_burd("Richmond city"), loc_burd("Henrico"))
+loc3_txt <- if (identical(label_percent(accuracy = 1)(min(loc3)), label_percent(accuracy = 1)(max(loc3)))) {
+  label_percent(accuracy = 1)(min(loc3))
+} else {
+  paste0(label_percent(accuracy = 1)(min(loc3)), " to ", label_percent(accuracy = 1)(max(loc3)))
+}
+
+owner_loc_max <- burden_raw |>
+  filter(geoid %in% pha, year == 2024, tenure == "Owner", burden != "Not computed") |>
+  summarise(burd = sum(share[burden != "Not cost-burdened"]), .by = geoid) |>
+  pull(burd) |> max()
+
+# Severe renter burden by locality, 2015-19 vs 2020-24 (Fig 5.4 narrative)
+sev_loc <- burden_raw |>
+  filter(geoid %in% pha, tenure == "Renter", burden == "Severely cost-burdened",
+         year %in% c(2019, 2024)) |>
+  mutate(locality = str_remove(name, " County, Virginia|, Virginia")) |>
+  select(locality, year, share, estimate) |>
+  pivot_wider(names_from = year, values_from = c(share, estimate))
+sev_v   <- \(x, col) sev_loc[[col]][sev_loc$locality == x]
+sev_pts <- \(x) 100 * (sev_v(x, "share_2024") - sev_v(x, "share_2019"))
+
+# CHAS Table 9: cost burden by householder race/ethnicity, 2018-22, pooled to the 4 primary
+# localities (sum estimates, never average locality shares). Race groups are mutually
+# exclusive: non-Hispanic race groups plus Hispanic (any race).
+chas_race <- read_rds("data/chas_race.rds")
+race_reg <- chas_race |>
+  filter(geoid %in% pha) |>
+  summarise(estimate = sum(estimate), .by = c(tenure, race_group, burden)) |>
+  mutate(share = estimate / sum(estimate), hh = sum(estimate), .by = c(tenure, race_group))
+race_burd <- race_reg |>
+  filter(burden != "Not cost-burdened") |>
+  summarise(share = sum(share), hh = first(hh), .by = c(tenure, race_group))
+race_sev <- race_reg |> filter(burden == "Severely cost-burdened")
+rb  <- \(t, g) race_burd$share[race_burd$tenure == t & race_burd$race_group == g]
+rbn <- \(t, g) race_burd$hh[race_burd$tenure == t & race_burd$race_group == g]
+rsv <- \(t, g) race_sev$share[race_sev$tenure == t & race_sev$race_group == g]
+
+# OEWS wages vs FY2026 two-bedroom FMR (rental only). Income needed = rent x 12 / 0.30,
+# the same formula as income_needed_for_rent() in r/affordcalc.R.
+fmr   <- read_rds("data/fmr.rds")
+oews  <- read_rds("data/oews.rds")
+fmr_2br    <- fmr |> filter(fips5 == "51760", bedroom_size == 2) |> pull(fmr)
+income_2br <- fmr_2br * 12 / 0.30
+occ_top <- oews |>
+  filter(o_group == "detailed", !is.na(annual_wage_median)) |>
+  mutate(tot_emp = suppressWarnings(as.numeric(tot_emp))) |>
+  filter(!is.na(tot_emp)) |>
+  slice_max(tot_emp, n = 10)
+occ_n_below <- sum(occ_top$annual_wage_median < income_2br)
+occ_low  <- occ_top |> slice_min(annual_wage_median, n = 1)
+occ_high <- occ_top |> slice_max(annual_wage_median, n = 1)
+
 # Eviction filings, annual totals by locality (2016-2025; 2026 excluded as a partial year)
 evictions_raw <- read_rds("data/evictions.rds")
 evict_annual <- evictions_raw |>
@@ -175,7 +244,8 @@ ggplot(trend_df, aes(x = period, y = share, fill = burden, alpha = period_alpha)
       "<span style='color:", orange, "'>**Cost-burdened**</span> = 30–49%; ",
       "<span style='color:", red, "'>**severely cost-burdened**</span> = 50%+"
     ),
-    caption = acs_cap("B25070 & B25091", year = "2010-2014, 2015-2019 & 2020-2024"),
+    caption = str_replace(acs_cap("B25070 & B25091", year = "2010-2014, 2015-2019 & 2020-2024"),
+                          " American", "<br>American"),
     x = NULL, y = NULL
   ) +
   theme_pha() +
@@ -229,9 +299,9 @@ ggplot(loc_df, aes(x = locality, y = share, fill = burden)) +
   add_zero_line("y")
 ```
 
-Total renter cost burden is nearly uniform across the three largest localities, at 52% in Chesterfield, Richmond city, and Henrico. All three exceed the statewide renter burden rate of 49%. Renters in the city and the larger counties face the same burden.
+Total renter cost burden is nearly uniform across the three largest localities, at `r loc3_txt` in Chesterfield, Richmond city, and Henrico. All three exceed the statewide renter burden rate of `r label_percent(accuracy = 1)(loc_burd("Virginia"))`. Renters in the city and the larger counties face the same burden.
 
-The severity differs. In Richmond city, 28% of renters pay half or more of their income toward housing, compared with 24% in Henrico and 25% in Chesterfield. Hanover is the exception, with 45% of renters cost-burdened and below the statewide rate. That is still well above the owner burden rate in any locality.
+The severity differs. In Richmond city, `r label_percent(accuracy = 1)(loc_sev("Richmond city"))` of renters pay half or more of their income toward housing, compared with `r label_percent(accuracy = 1)(loc_sev("Henrico"))` in Henrico and `r label_percent(accuracy = 1)(loc_sev("Chesterfield"))` in Chesterfield. Hanover is the exception, with `r label_percent(accuracy = 1)(loc_burd("Hanover"))` of renters cost-burdened and below the statewide rate. That is still well above the highest owner burden rate in any of the four localities, `r label_percent(accuracy = 1)(owner_loc_max)`.
 
 ## Cost burden is nearly universal below 30 percent of area median income
 
@@ -266,6 +336,52 @@ ggplot(chas_plot, aes(x = income_band, y = share, fill = burden)) +
 Among households below 30% AMI, `r label_percent(accuracy = 1)(chas_low_renter)` of renters and `r label_percent(accuracy = 1)(chas_low_owner)` of owners are cost-burdened, and most of them severely. `r label_percent(accuracy = 1)(chas_low_renter_sev)` of renters and `r label_percent(accuracy = 1)(chas_low_owner_sev)` of owners in this band pay half or more of their income toward housing.
 
 Burden falls sharply as income rises. At 50-80% AMI, `r label_percent(accuracy = 1)(chas_mid_renter)` of renters and `r label_percent(accuracy = 1)(chas_mid_owner)` of owners are burdened. Above 100% AMI, only `r label_percent(accuracy = 1)(chas_high_renter)` of renters and `r label_percent(accuracy = 1)(chas_high_owner)` of owners are. Renters are more burdened than owners in every band below 80% AMI, and the difference is widest at 30-50% AMI (`r label_percent(accuracy = 1)(chas_30_50_renter)` of renters against `r label_percent(accuracy = 1)(chas_30_50_owner)` of owners). All figures pool the four primary localities.
+
+## Black and Hispanic households are cost-burdened at higher rates than White households
+
+```{r}
+#| label: fig-chas-race
+#| fig-cap: "Black and Hispanic households are cost-burdened at higher rates than White households"
+#| fig-alt: "Faceted stacked bar chart of cost burden shares by householder race and ethnicity for renters and owners in the four primary Richmond region localities, 2018-2022. Among renters, Black households have the highest burdened share at about 55 percent, followed by Hispanic households at about 50 percent and households of another race at about 49 percent; White renters are at about 42 percent and Asian renters lowest at about 28 percent. Among owners, burdened shares are far lower: Black owners are highest at about 27 percent and White owners lowest at about 15 percent."
+
+race_order <- race_burd |>
+  filter(tenure == "Renter") |>
+  arrange(desc(share)) |>
+  pull(race_group) |> as.character()
+
+race_plot <- race_reg |>
+  mutate(
+    race_group = factor(race_group, levels = race_order),
+    burden = fct_rev(burden)
+  )
+
+ggplot(race_plot, aes(x = race_group, y = share, fill = burden)) +
+  geom_col() +
+  facet_wrap(~tenure) +
+  scale_fill_manual(values = cb_pal) +
+  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  labs(
+    title = "Black and Hispanic households are cost-burdened<br>at higher rates than White households",
+    subtitle = paste0(
+      "Share of households by cost burden and householder race, four primary localities<br>",
+      "<span style='color:", orange, "'>**Cost-burdened**</span> = 30–49% of income; ",
+      "<span style='color:", red, "'>**severely cost-burdened**</span> = 50%+"
+    ),
+    caption = chas_cap("9"),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  theme(legend.position = "none", axis.text.x = ggtext::element_markdown(angle = 30, hjust = 1)) +
+  add_zero_line("y")
+```
+
+Among renters, `r label_percent(accuracy = 1)(rb("Renter", "Black"))` of Black households and `r label_percent(accuracy = 1)(rb("Renter", "Hispanic"))` of Hispanic households are cost-burdened, compared with `r label_percent(accuracy = 1)(rb("Renter", "White"))` of White households and `r label_percent(accuracy = 1)(rb("Renter", "Asian"))` of Asian households. Severe burden follows the same order: `r label_percent(accuracy = 1)(rsv("Renter", "Black"))` of Black renters pay half or more of their income toward housing, against `r label_percent(accuracy = 1)(rsv("Renter", "White"))` of White renters.
+
+The gap persists among owners at lower levels. `r label_percent(accuracy = 1)(rb("Owner", "Black"))` of Black owners and `r label_percent(accuracy = 1)(rb("Owner", "Hispanic"))` of Hispanic owners are burdened, compared with `r label_percent(accuracy = 1)(rb("Owner", "White"))` of White owners. Black households make up `r label_comma()(rbn("Renter", "Black"))` of the `r label_comma()(sum(race_burd$hh[race_burd$tenure == "Renter"]))` renter households in the four localities, nearly as many as White renter households (`r label_comma()(rbn("Renter", "White"))`).
+
+::: {.callout-note title="About these race groups"}
+CHAS assigns each household to one mutually exclusive group by the race of the householder: White, Black, and Asian alone and non-Hispanic, plus Hispanic of any race. "Another race" combines American Indian or Alaska Native, Pacific Islander, and other or multiple-race households, which are too few to show separately. CHAS figures are 2018–2022 and are rounded to the nearest five households, so the groups are not directly comparable with the overlapping race categories in the 2020–2024 ACS elsewhere in this report. The 2022 Framework published no comparable race baseline.
+:::
 
 ## Severe burden is rising in the counties, easing in Richmond
 
@@ -310,7 +426,8 @@ ggplot(sev_df, aes(x = period, y = share, color = locality, group = locality)) +
       "Share of renter households paying 50% or more of income on housing, primary localities<br>",
       "2010–14 shown muted for context · 2015–19 to 2020–24 change is the focus"
     ),
-    caption = acs_cap("B25070", year = "2010-2014, 2015-2019 & 2020-2024"),
+    caption = str_replace(acs_cap("B25070", year = "2010-2014, 2015-2019 & 2020-2024"),
+                          " American", "<br>American"),
     x = NULL, y = NULL
   ) +
   theme_pha() +
@@ -318,9 +435,50 @@ ggplot(sev_df, aes(x = period, y = share, color = locality, group = locality)) +
   add_zero_line("y")
 ```
 
-Severe renter burden rose in every primary locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose 4.2 points to 25%, Hanover rose 2.7 points to 22%, and Henrico rose 1.9 points to 24%. Richmond city moved the other way, easing from 30% to 28%, though it still has the region's largest severe-burden caseload at about 15,800 renter households.
+Severe renter burden rose in every primary locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose `r label_number(accuracy = 0.1)(sev_pts("Chesterfield"))` points to `r label_percent(accuracy = 1)(sev_v("Chesterfield", "share_2024"))`, Hanover rose `r label_number(accuracy = 0.1)(sev_pts("Hanover"))` points to `r label_percent(accuracy = 1)(sev_v("Hanover", "share_2024"))`, and Henrico rose `r label_number(accuracy = 0.1)(sev_pts("Henrico"))` points to `r label_percent(accuracy = 1)(sev_v("Henrico", "share_2024"))`. Richmond city moved the other way, easing from `r label_percent(accuracy = 1)(sev_v("Richmond city", "share_2019"))` to `r label_percent(accuracy = 1)(sev_v("Richmond city", "share_2024"))`, though it still has the region's largest severe-burden caseload at about `r label_comma(accuracy = 100)(sev_v("Richmond city", "estimate_2024"))` renter households.
 
-Chesterfield added the most severely burdened renter households of any locality, about 1,600 (from 5,962 to 7,599), a 27% increase in five years. The three counties had each dipped in 2015–19 before rising again, so their change across the full decade looks smaller than the last five years alone.
+Chesterfield added the most severely burdened renter households of any locality, about `r label_comma(accuracy = 100)(sev_v("Chesterfield", "estimate_2024") - sev_v("Chesterfield", "estimate_2019"))` (from `r label_comma()(sev_v("Chesterfield", "estimate_2019"))` to `r label_comma()(sev_v("Chesterfield", "estimate_2024"))`), a `r label_percent(accuracy = 1)(sev_v("Chesterfield", "estimate_2024") / sev_v("Chesterfield", "estimate_2019") - 1)` increase in five years. The three counties had each dipped in 2015–19 before rising again, so their change across the full decade looks smaller than the last five years alone.
+
+## Most of the region's largest occupations pay less than a two-bedroom rent requires
+
+```{r}
+#| label: fig-wage-rent
+#| fig-cap: "Most of the region's largest occupations pay less than a two-bedroom rent requires"
+#| fig-alt: "Horizontal bar chart of median annual wages for the ten largest occupations in the Richmond metro area, colored by whether the median wage is below or at least the annual income needed to afford a two-bedroom apartment at the FY2026 Fair Market Rent without spending more than 30 percent of income. Most of the ten occupations, including cashiers, retail salespersons, and home health and personal care aides, fall below the threshold; general and operations managers and registered nurses are above it."
+
+wage_pal <- c("Below" = unname(pha_color("Orange Deep")), "At or above" = unname(pha_color("Blue")))
+
+occ_plot <- occ_top |>
+  mutate(
+    status = if_else(annual_wage_median < income_2br, "Below", "At or above"),
+    occ_title = fct_wrap(fct_reorder(occ_title, annual_wage_median), 32)
+  )
+
+ggplot(occ_plot, aes(x = occ_title, y = annual_wage_median, fill = status)) +
+  geom_col() +
+  geom_hline(yintercept = income_2br, linetype = "dashed", color = "black", linewidth = 0.7) +
+  coord_flip() +
+  scale_fill_manual(values = wage_pal) +
+  scale_y_continuous(labels = label_dollar()) +
+  labs(
+    title = "Most of the region's largest occupations<br>pay less than a two-bedroom rent requires",
+    subtitle = paste0(
+      "Median annual wage, ten largest occupations, Richmond MSA<br>",
+      "<span style='color:", wage_pal[["Below"]], "'>**Below**</span> or ",
+      "<span style='color:", wage_pal[["At or above"]], "'>**at or above**</span> ",
+      label_dollar()(income_2br), " (dashed line)"
+    ),
+    caption = paste0(oews_cap(), "<br>", fmr_cap(), " Two-bedroom FMR."),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  theme(legend.position = "none") +
+  add_zero_line("y")
+```
+
+The FY2026 Fair Market Rent for a two-bedroom unit in the Richmond area is `r label_dollar()(fmr_2br)` a month. Renting at that level without spending more than 30% of income requires `r label_dollar()(income_2br)` a year. The median wage falls below that line in `r occ_n_below` of the ten largest occupations in the Richmond metro area.
+
+The lowest median among them is `r label_dollar()(occ_low$annual_wage_median)` for `r str_to_lower(occ_low$occ_title)`, and the highest is `r label_dollar()(occ_high$annual_wage_median)` for `r str_to_lower(occ_high$occ_title)`. Wages are individual earnings for one worker, and many renter households have more than one earner, so the chart is a benchmark for a single full-time income rather than a measure of household burden. The wage data cover the full Richmond metro area, which is broader than the four primary localities.
 
 ## Eviction filings have nearly recovered regionally, but Richmond still files fewer than before the pandemic
 
@@ -398,7 +556,7 @@ Unsheltered homelessness trended upward even as the total eased, peaking at `r l
 
 ::: {.callout-important}
 ## Since 2022
-The 2022 Framework flagged the COVID-era jump in the point-in-time count from `r label_comma()(base_pit_2019)` in 2019 to `r label_comma()(base_pit_2021)` in 2021 (+68 percent). This update finds the count has since eased but not returned to baseline: `r label_comma()(pit_2025)` in 2025 remains `r label_percent(accuracy = 1)((pit_2025 - base_pit_2019) / base_pit_2019)` above 2019.
+The 2022 Framework flagged the COVID-era jump in the point-in-time count from `r label_comma()(base_pit_2019)` in 2019 to `r label_comma()(base_pit_2021)` in 2021 (+`r label_percent(accuracy = 1)((base_pit_2021 - base_pit_2019) / base_pit_2019)`). This update finds the count has since eased but not returned to baseline: `r label_comma()(pit_2025)` in 2025 remains `r label_percent(accuracy = 1)((pit_2025 - base_pit_2019) / base_pit_2019)` above 2019.
 :::
 
 ## Homeless student counts have nearly doubled regionally since the pandemic
@@ -439,8 +597,8 @@ Henrico's count more than doubled, from `r label_comma()(vdoe_henrico_2021)` to 
 The 2022 Framework found Richmond Public Schools' homeless student count had fallen `r abs(base_student_chg)` percent from 2017-18 to 2019-20, a pre-pandemic decline. This update finds the opposite direction since the pandemic: Richmond's count climbed `r label_percent(accuracy = 1)((vdoe_rich_2025 - vdoe_rich_2021) / vdoe_rich_2021)` from 2020-21 to 2024-25, reaching `r label_comma()(vdoe_rich_2025)` students. **Caveat:** the two periods are not directly comparable — the 2022 figure covers a pre-pandemic two-year window, while this update covers five post-pandemic school years.
 :::
 
-## Planned content
+## Summary
 
-::: {.callout-note title="Planned content"}
-**Cost burden by race and ethnicity (CHAS).** HUD's CHAS tables will further break burden down by race and ethnicity, complementing the income-band cut above.
+::: {.callout-note title="Summary"}
+Renter cost burden stands at `r label_percent(accuracy = 1)(renter_burd_2024)` in 2020–24, up from `r label_percent(accuracy = 1)(renter_sh_2019)` in 2015–19, while owner burden has kept falling to `r label_percent(accuracy = 1)(owner_burd_2024)`. Burden concentrates among the lowest-income households, where `r label_percent(accuracy = 1)(chas_low_renter)` of renters below 30% AMI are burdened, and it falls harder on Black and Hispanic households (`r label_percent(accuracy = 1)(rb("Renter", "Black"))` and `r label_percent(accuracy = 1)(rb("Renter", "Hispanic"))` of renters) than on White households (`r label_percent(accuracy = 1)(rb("Renter", "White"))`). The median wage falls below the income a two-bedroom Fair Market Rent requires in `r occ_n_below` of the ten largest occupations. Eviction filings have returned to within `r label_percent(accuracy = 1)(abs(evict_reg_2025 - evict_reg_2019) / evict_reg_2019)` of their 2019 level, and homeless student counts are up `r label_percent(accuracy = 1)((vdoe_reg_2025 - vdoe_reg_2021) / vdoe_reg_2021)` since 2020–21.
 :::

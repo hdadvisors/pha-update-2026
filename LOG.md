@@ -5,6 +5,20 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-09 (burden.qmd finished)
+
+**NA labels, root cause.** `r/acs_burden.R` pulls four vintages (2014, 2019, 2022, 2024), but `fig-burden-trend` and `fig-severe-trend` map only three to period labels, so the 2018-22 rows got `period = NA`. `burden.qmd` now filters `burden_raw` to 2014/2019/2024, the three non-overlapping windows; the data file is unchanged and `acs_burden.R`'s header notes the unused year.
+
+**New: `r/chas_race.R`** (CHAS 2018-22 Table 9, tenure x race x burden, 8 counties) -> `data/chas_race.rds` + `data-out/chas_race.csv` (336 rows). Ran clean; Table 9 matches Table 7's computed households by tenure to within 0.05% (owner -0.005%, renter -0.04%). Four-locality burdened shares: renters Black 54.7%, Hispanic 50.3%, Another race 49.2%, White 42.5%, Asian 27.9%; owners Black 27.5%, Hispanic 20.9%, Another race 19.2%, Asian 18.6%, White 15.1%. American Indian or Alaska Native (163 renter, 273 owner households) and Pacific Islander (25, 155) are folded into "Another race". New race H2 and a caveat callout sit after the AMI section.
+
+**New: OEWS rent-by-wage section.** Ten largest occupations by employment vs. the income needed for the $1,655 FY2026 two-bedroom FMR at 30% of income ($66,200); 8 of 10 fall below. Rental only. `data/oews.rds` and `data/fmr.rds` did not exist locally, so `r/oews.R` and `r/fmr.R` were run (both passed). **Vintage fix:** the OEWS file is the May 2025 release (`MSA_M2025_dl.xlsx`), so the `oews.R` header, `oews_cap()` default, and TODO now say 2025 (they said 2024).
+
+**Other fixes.** Locality and severe-trend narrative figures moved to inline R; two typed values were off by rounding (Hanover renter burden 44%, not 45%; Hanover severe rise 2.6 points, not 2.7). The PIT callout's "+68 percent" is now computed. Multi-year ACS captions wrap to two lines. Added a closing summary callout and removed the "Planned content" block. The header comment drops delinquency (no data in the repo).
+
+**No "Since 2022" callout** on the locality, AMI, race, or wage sections: `baseline_2022` has no comparable measure (its 50%-AMI renter change is a 2015-based count with no CHAS 2016-20 counterpart here). **No 2022 percentage change logged for race or wages.**
+
+**Left open.** The OEWS section uses a single-earner benchmark against the MSA, not the four localities. `data-notes.qmd`'s OEWS row is updated; it still needs a CHAS Table 9 row.
+
 ## 2026-12-09 (regional chapters: bullets converted to narrative)
 
 **What changed.** The bullet findings in `demand.qmd`, `ownership.qmd`, `rental.qmd`, `gaps.qmd`, and `burden.qmd` are now one to three short paragraphs per figure or table, in the `hda-core:hda-style` report-narrative voice (no contractions, no first person). Callouts are unchanged. The CLAUDE.md narrative rule, the `/new-chapter` skill and its conventions, and PHA-E14 in `.claude/r-standards-audit.md` now describe prose, not bullets. The skill's donor exemplar chapter still has bullets.

@@ -6,7 +6,7 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 
 - [x] `r/acs_stock.R` — housing stock (B25001, B25002/04, B25024, B25034-36, B25041/42): units, occupancy/vacancy, structure type, year built, bedrooms.
 - [x] `r/fmr.R` — HUD FY2026 FMR and SAFMR by locality/zip. Files already staged under `data/raw/`.
-- [x] `r/oews.R` — OEWS wage affordability, Richmond MSA, latest (2024) release.
+- [x] `r/oews.R` — OEWS wage affordability, Richmond MSA, May 2025 release (file `MSA_M2025_dl.xlsx`).
 - [x] `r/chas.R` extended — Tables 8, 18C, and 17B added for a fact-sheet renter-shortage/cost-burden infographic (`data/chas_gap.rds`); existing Table 7 output renamed `data/chas_cb.rds`. Ran clean 2026-09-04 after correcting three validation tolerances for CHAS's nearest-5 cell rounding (see LOG.md). The infographic/chart itself is not built yet — this is data only.
 - [x] `r/chas.R` extended again (2026-09-10) — Tables 18A, 18B, and 17A added, plus Table 8's owner rows, for `fact-sheet-chas.csv`: combined-tenure, 50%-AMI gap and cost-burden figures, one row per locality, for the 6 non-PUMS-coverage localities (Hanover, Goochland, Powhatan, New Kent, Charles City, Ashland). Reproduces the methodology behind the New Kent print fact sheet — ran clean, New Kent's row matches the artifact exactly. See LOG.md for the negative-`needed_not_built` surprise in 5 of the 6 localities and the resulting fact-sheet framing guidance (lead with `gap_total`, not `needed_not_built`).
 - [ ] `r/pums/*` — the PUMS engine. `gaps.qmd` sections 1-2 are now unblocked; `pums_labels.R` and `rva_puma.R` are what remain.
@@ -33,7 +33,7 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 - [ ] Confirm the fact sheets' residual-identity assumption (every not-burdened renter at or below 50% AMI sits inside the available set) before reusing the wording for other localities — see LOG.md 2026-12-09.
 - [ ] `ownership.qmd` — "Sales inventory and months of supply" callout, depends on an active-listings source.
 - [ ] `rental.qmd` — "Submarket rents and vacancy" callout, needs CoStar submarket-level detail.
-- [ ] `burden.qmd` — "Cost burden by race and ethnicity (CHAS Table 9)" callout, not yet built.
+- [x] `burden.qmd` — finished 2026-12-09: NA period labels fixed, CHAS Table 9 race section (`r/chas_race.R`), OEWS rent-by-wage section, typed numbers moved to inline R, closing summary. No "Since 2022" callout on the locality, AMI, race, or wage sections (no comparable 2022 baseline). Mortgage delinquency dropped as out of scope.
 - [ ] `r/affordcalc.R`'s ownership assumptions (10% down, 30-year term, 1.0% property tax, \$1,500/year insurance, no PMI) are explicit placeholders — need PHA review before treating as final.
 
 ## Not started
