@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -41,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aeddc29676b851ba24e8d04ba852dc56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-09a5b69bad41a4c69bbd388170c791c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -307,7 +310,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- Purpose: cost burden trends and housing instability — burden by tenure/race-ethnicity/
      income (ACS + CHAS + PUMS), wage affordability (OEWS), evictions, delinquency, and PIT
      homelessness counts. Theme-based takeaway H2s; static ggplot only; "Since 2022" callout
-     per section; fig-alt throughout. Built in Task 11. -->
+     per section; fig-alt throughout. Narrative rule: short narrative paragraphs (live numbers
+     via inline R) under each takeaway H2. Built in Task 11. -->
 <section id="renter-cost-burden-is-climbing-again-since-2019" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="renter-cost-burden-is-climbing-again-since-2019"><span class="header-section-number">5.1</span> Renter cost burden is climbing again since 2019</h2>
 <div class="cell" data-layout-align="left">
@@ -324,12 +328,9 @@ Figure&nbsp;5.1: Renter cost burden is climbing again since 2019
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Renter cost burden eased to 50% by 2015–19 but has since climbed back to 52% in 2020–24 — a 1% increase in just five years.</strong></li>
-<li>Severe burden drives the recent rise: severely cost-burdened renters grew from 24.5 percent of all renters in 2015–19 to 26% in 2020–24.</li>
-<li>Owners kept moving the opposite direction: the burdened owner share fell from 21% in 2015–19 to 20% in 2020–24, continuing a decade-long decline from 26 percent in 2010–14.</li>
-<li>Because the renter population grew while the burdened share rose, the count of cost-burdened renter households climbed from 65,366 in 2015–19 to 72,649 in 2020–24 — a faster five-year rise than the change across the full prior decade.</li>
-</ul>
+<p>Renter cost burden eased to 50% in 2015–19 but climbed back to 52% in 2020–24, a rise of 1.5 percentage points in five years. Severe burden drives the recent rise. Severely cost-burdened renters grew from 25% of all renters in 2015–19 to 26% in 2020–24.</p>
+<p>Because the renter population grew while the burdened share rose, the count of cost-burdened renter households climbed from 65,366 to 72,649. That is a faster five-year rise than the change across the full prior decade.</p>
+<p>Owners moved in the opposite direction. The burdened owner share fell from 21% in 2015–19 to 20% in 2020–24, continuing a decade-long decline from 27% in 2010–14.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -360,12 +361,8 @@ Figure&nbsp;5.2: Renter cost burden tops 50 percent in Richmond, Henrico, and Ch
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Total renter cost burden is nearly uniform across the three largest localities: 52 percent in Chesterfield, 52 percent in Richmond, and 52 percent in Henrico — this is a regional condition, not a city problem.</strong></li>
-<li>Richmond has the largest severe tilt: 28 percent of city renters pay half or more of their income toward housing, against 24 percent in Henrico and 25 percent in Chesterfield.</li>
-<li>Hanover is the outlier at 45 percent total renter burden, still well above the owner rate anywhere in the region.</li>
-<li>The three largest localities all exceed the statewide renter burden rate of 49 percent; Hanover sits below it.</li>
-</ul>
+<p>Total renter cost burden is nearly uniform across the three largest localities, at 52% in Chesterfield, Richmond city, and Henrico. All three exceed the statewide renter burden rate of 49%. Renters in the city and the larger counties face the same burden.</p>
+<p>The severity differs. In Richmond city, 28% of renters pay half or more of their income toward housing, compared with 24% in Henrico and 25% in Chesterfield. Hanover is the exception, with 45% of renters cost-burdened and below the statewide rate. That is still well above the owner burden rate in any locality.</p>
 </section>
 <section id="cost-burden-is-nearly-universal-below-30-percent-of-area-median-income" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="cost-burden-is-nearly-universal-below-30-percent-of-area-median-income"><span class="header-section-number">5.3</span> Cost burden is nearly universal below 30 percent of area median income</h2>
@@ -383,21 +380,17 @@ Figure&nbsp;5.3: Cost burden is nearly universal below 30 percent of area median
 </div>
 </div>
 </div>
-<ul>
-<li><strong>NA of renters and NA of owners below 30 percent of area median income are cost-burdened, and most of them severely: NA of renters and NA of owners in this band pay half or more of income toward housing.</strong></li>
-<li>Burden falls sharply as income rises: by 50-80% AMI, NA of renters and NA of owners are burdened; above 100% AMI, fewer than NA of renters and NA of owners are.</li>
-<li>Renters are more burdened than owners at every income band below 100% AMI, widest at the bottom of the scale.</li>
-<li>These are regional totals for the four primary localities.</li>
-</ul>
+<p>Among households below 30% AMI, 86% of renters and 80% of owners are cost-burdened, and most of them severely. 76% of renters and 65% of owners in this band pay half or more of their income toward housing.</p>
+<p>Burden falls sharply as income rises. At 50-80% AMI, 51% of renters and 38% of owners are burdened. Above 100% AMI, only 3% of renters and 3% of owners are. Renters are more burdened than owners in every band below 80% AMI, and the difference is widest at 30-50% AMI (82% of renters against 54% of owners). All figures pool the four primary localities.</p>
 </section>
 <section id="severe-burden-is-rising-in-the-counties-easing-in-richmond" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="severe-burden-is-rising-in-the-counties-easing-in-richmond"><span class="header-section-number">5.4</span> Severe burden is rising in the counties, easing in Richmond</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-severe-trend" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Line chart of the severely cost-burdened renter share for the four primary localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. All four localities dip in 2015-2019, then diverge: Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall." data-fig-align="left">
+<div id="fig-severe-trend" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Line chart of the severely cost-burdened renter share for the four primary localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. Chesterfield, Hanover, and Henrico dip in 2015-2019, then rise again, while Richmond edges up slightly and then declines. Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall." data-fig-align="left">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-severe-trend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="burden_files/figure-html/fig-severe-trend-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Line chart of the severely cost-burdened renter share for the four primary localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. All four localities dip in 2015-2019, then diverge: Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall.">
+<img src="burden_files/figure-html/fig-severe-trend-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Line chart of the severely cost-burdened renter share for the four primary localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. Chesterfield, Hanover, and Henrico dip in 2015-2019, then rise again, while Richmond edges up slightly and then declines. Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-severe-trend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.4: Severe burden is rising in the counties, easing in Richmond
@@ -406,12 +399,8 @@ Figure&nbsp;5.4: Severe burden is rising in the counties, easing in Richmond
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Severe renter burden jumped in every primary locality except Richmond between 2015–19 and 2020–24: Chesterfield rose 4.2 points to 25 percent, Hanover rose 2.7 points to 22 percent, and Henrico rose 1.9 points to 24 percent.</strong></li>
-<li>Richmond moved the other way, easing from 30 percent in 2015–19 to 28 percent in 2020–24 — even as it still carries the region’s largest severe-burden caseload, about 15,800 renter households.</li>
-<li>All four localities had dipped in 2015–19 before this recent runup, so the full-decade change looks smaller than the last five years alone.</li>
-<li>Chesterfield added the most severely burdened renter households of any locality since 2015–19 — up about 1,600 (from 5,962 to 7,599), a 27 percent increase in five years.</li>
-</ul>
+<p>Severe renter burden rose in every primary locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose 4.2 points to 25%, Hanover rose 2.7 points to 22%, and Henrico rose 1.9 points to 24%. Richmond city moved the other way, easing from 30% to 28%, though it still has the region’s largest severe-burden caseload at about 15,800 renter households.</p>
+<p>Chesterfield added the most severely burdened renter households of any locality, about 1,600 (from 5,962 to 7,599), a 27% increase in five years. The three counties had each dipped in 2015–19 before rising again, so their change across the full decade looks smaller than the last five years alone.</p>
 </section>
 <section id="eviction-filings-have-nearly-recovered-regionally-but-richmond-still-files-fewer-than-before-the-pandemic" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="eviction-filings-have-nearly-recovered-regionally-but-richmond-still-files-fewer-than-before-the-pandemic"><span class="header-section-number">5.5</span> Eviction filings have nearly recovered regionally, but Richmond still files fewer than before the pandemic</h2>
@@ -429,11 +418,8 @@ Figure&nbsp;5.5: Eviction filings have nearly recovered regionally, but Richmond
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Regional filings fell 77% from 33,345 in 2019 to 7,739 at the 2021 pandemic-era low, then rebounded to 32,098 by 2025 — within 4% of the pre-pandemic total.</strong></li>
-<li>The recovery is uneven by locality: Chesterfield filings now exceed 2019, up from 7,080 to 7,564, while Richmond remains below 2019, down from 15,211 to 13,493.</li>
-<li>Henrico and Hanover filings are both within 1 percent of their 2019 totals.</li>
-</ul>
+<p>Regional eviction filings fell 77% from 33,345 in 2019 to 7,739 at the 2021 pandemic-era low. They then rebounded to 32,098 by 2025, within 4% of the pre-pandemic total.</p>
+<p>The recovery is uneven by locality. Chesterfield filings now exceed 2019, up from 7,080 to 7,564, while Richmond city remains below 2019, down from 15,211 to 13,493. Henrico and Hanover filings are each within 1% of their 2019 totals.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -464,11 +450,8 @@ Figure&nbsp;5.6: Homelessness eased from its pandemic-era peak but remains above
 </div>
 </div>
 </div>
-<ul>
-<li><strong>The point-in-time count fell to 659 in 2025, down 21% from the 2021 peak of 834, but still 33% above the 2019 count of 497.</strong></li>
-<li>Unsheltered homelessness trended upward even as the total eased, peaking at 206 persons in 2024.</li>
-<li>Sheltered persons made up the large majority of the count in every year, ranging from about 70 to 88 percent of the total.</li>
-</ul>
+<p>The Greater Richmond point-in-time count fell to 659 persons in 2025, down 21% from the 2021 peak of 834. It remains 33% above the 2019 count of 497.</p>
+<p>Unsheltered homelessness trended upward even as the total eased, peaking at 206 persons in 2024. Sheltered persons were still the large majority of the count in every year, between about 70% and 88% of the total.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -499,12 +482,8 @@ Figure&nbsp;5.7: Homeless student counts have nearly doubled regionally since th
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Henrico’s count more than doubled, from 551 in 2020-21 to 1,219 in 2024-25 (+121%), the largest increase in the region.</strong></li>
-<li>Richmond’s count rose 68% over the same span, from 543 to 911 students.</li>
-<li>Regional totals rose from 1,641 to 3,096 identified homeless students — a 89% increase in five school years.</li>
-<li>Hanover remains the smallest count in the region at 100 students in 2024-25, though it grew at a similar rate to Chesterfield and Richmond.</li>
-</ul>
+<p>School divisions in the four primary localities identified 3,096 students as homeless under the McKinney-Vento Act in 2024-25, up from 1,641 in 2020-21. That is a 89% increase over five school years.</p>
+<p>Henrico’s count more than doubled, from 551 to 1,219 (+121%), the largest increase in the region. Richmond city’s count rose 68%, from 543 to 911 students. Hanover has the smallest count at 100 in 2024-25, though it grew at a rate similar to Chesterfield and Richmond city.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

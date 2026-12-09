@@ -3,7 +3,8 @@
 <!-- Purpose: for-sale market conditions and homeownership access — sales prices, listings,
      production, homeownership rate by race/ethnicity (B25003A-I). Theme-based takeaway H2s;
      static ggplot only; "Since 2022" callout per section; fig-alt throughout. Built in Task 8.
-     Narrative rule: takeaway titles + bullet findings + callouts only — no drafted prose. -->
+     Narrative rule: takeaway titles + short narrative paragraphs (live numbers via inline R)
+     + callouts. -->
 
 ```{r}
 #| label: setup
@@ -24,7 +25,11 @@ green <- unname(pha_color("Teal")); orange <- unname(pha_color("Orange"))
 
 clean_name <- function(x) str_remove(x, " County, Virginia| city, Virginia|, Virginia")
 
-# Inline scalars for bullet text
+# Inline scalars for narrative text
+hh_total_24 <- tenure |>
+  filter(geoid %in% pha, year == 2024, tenure == "Total") |>
+  summarise(sum(estimate)) |> pull()
+
 owner_share_24 <- tenure |>
   filter(geoid %in% pha, year == 2024, tenure != "Total") |>
   summarise(est = sum(estimate), .by = tenure) |>
@@ -97,9 +102,9 @@ ggplot(own, aes(x = share, y = locality)) +
   theme_pha()
 ```
 
-- **The region as a whole is `r label_percent(accuracy = 0.1)(owner_share_24)` owner-occupied in 2024, just below the statewide rate of 67.3 percent.**
-- Hanover is the only primary locality where the owner share fell since 2019, dipping slightly from 82.5 to 82.1 percent.
-- The four core localities barely moved since 2019 — Richmond city (43.5 percent) remains the region's only majority-renter jurisdiction, and Hanover (82.1 percent) the highest among them.
+The four primary localities are `r label_percent(accuracy = 0.1)(owner_share_24)` owner-occupied in 2024, slightly below the statewide rate of 67.3%. Owner shares barely moved between 2019 and 2024. Hanover is the only locality where the share fell, and only slightly, from 82.5% to 82.1%.
+
+Richmond city (43.5%) remains the region's only majority-renter locality. Hanover (82.1%) has the highest owner share of the four.
 
 ## Racial homeownership gap remains high across region
 
@@ -129,10 +134,9 @@ ggplot(race_plot, aes(x = owner_rate, y = race_group)) +
   add_zero_line("x")
 ```
 
-- **White, non-Hispanic households own at `r label_percent(accuracy = 0.1)(race_rate("White, non-Hispanic"))`, `r label_number(accuracy = 0.1)(100 * (race_rate("White, non-Hispanic") - race_rate("Black")))` percentage points above Black households at `r label_percent(accuracy = 0.1)(race_rate("Black"))` and `r label_number(accuracy = 0.1)(100 * (race_rate("White, non-Hispanic") - race_rate("Hispanic or Latino")))` points above Hispanic or Latino households at `r label_percent(accuracy = 0.1)(race_rate("Hispanic or Latino"))`.**
-- Two groups sit above the region-wide rate of `r label_percent(accuracy = 0.1)(region_rate_24)`: White, non-Hispanic and Asian (`r label_percent(accuracy = 0.1)(race_rate("Asian"))`).
-- Another race is the lowest group at `r label_percent(accuracy = 0.1)(race_rate("Another race"))`, and multiracial households sit between the two poles at `r label_percent(accuracy = 0.1)(race_rate("Multiracial"))`.
-- Black and Hispanic or Latino households are the region's two largest groups after White, non-Hispanic — `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Black"])` and `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Hispanic or Latino"])` households — so the two lowest large-group rates cover roughly a third of all households in the four localities.
+White, non-Hispanic households own at `r label_percent(accuracy = 0.1)(race_rate("White, non-Hispanic"))`, which is `r label_number(accuracy = 0.1)(100 * (race_rate("White, non-Hispanic") - race_rate("Black")))` percentage points above Black households (`r label_percent(accuracy = 0.1)(race_rate("Black"))`) and `r label_number(accuracy = 0.1)(100 * (race_rate("White, non-Hispanic") - race_rate("Hispanic or Latino")))` points above Hispanic or Latino households (`r label_percent(accuracy = 0.1)(race_rate("Hispanic or Latino"))`). Only two groups exceed the region-wide rate of `r label_percent(accuracy = 0.1)(region_rate_24)`: White, non-Hispanic households and Asian households (`r label_percent(accuracy = 0.1)(race_rate("Asian"))`). Multiracial households fall in between at `r label_percent(accuracy = 0.1)(race_rate("Multiracial"))`, and households of another race have the lowest rate at `r label_percent(accuracy = 0.1)(race_rate("Another race"))`.
+
+Black and Hispanic or Latino households are the region's two largest groups after White, non-Hispanic households, with `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Black"])` and `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Hispanic or Latino"])` households. Together they account for about `r label_percent(accuracy = 1)((race_rate_24$total_hh[race_rate_24$race_group == "Black"] + race_rate_24$total_hh[race_rate_24$race_group == "Hispanic or Latino"]) / hh_total_24)` of all households in the four localities, so the lowest rates among the large groups apply to a substantial part of the region. The groups overlap slightly, because the Census Bureau counts Hispanic or Latino origin separately from race.
 
 ```{r}
 #| label: fig-owner-race-local
@@ -169,11 +173,9 @@ ggplot(race_local, aes(x = owner_rate, y = fct_wrap(race_group, 20))) +
   add_zero_line("x")
 ```
 
-- **The White-Black ownership gap is present in all four primary localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover.**
-- Richmond city posts the lowest rate for every group, from 52.6 percent for White, non-Hispanic households to 20.3 percent for another race.
-- Asian households have the widest locality spread of any reported group — 86.1 percent in Chesterfield and 68.8 in Henrico against 40.3 percent in Richmond city, a 46-point range.
-- Hispanic or Latino households own at 65.4 percent in Hanover and 59.2 in Chesterfield, but 29.9 percent in Richmond city.
-- Rates for two groups in Hanover (Asian and Another race) have low data reliability due to limited number of households
+The White-Black ownership gap appears in all four primary localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city has the lowest rate for every group, from 52.6% for White, non-Hispanic households down to 20.3% for households of another race.
+
+Asian households show the widest spread across localities, with ownership at 86.1% in Chesterfield and 68.8% in Henrico against 40.3% in Richmond city, a 46-point range. Hispanic or Latino households own at 65.4% in Hanover and 59.2% in Chesterfield, but at 29.9% in Richmond city. Estimates for Asian households and households of another race in Hanover are suppressed because the small number of households makes them unreliable.
 
 ## Home prices surged, then started to cool
 
@@ -210,10 +212,9 @@ ggplot(sale_recent, aes(x = month)) +
   add_zero_line("y")
 ```
 
-- **The median sale price reached `r label_dollar()(mls_latest_r$price)` in July 2026, up `r label_percent(accuracy = 1)(mls_latest_r$price / mls_2020$price - 1)` from `r label_dollar()(mls_2020$price)` in January 2020.**
-- Prices kept climbing after 2022: the 12-month average is up `r label_percent(accuracy = 1)(mls_latest_r$roll12 / since_2022$roll12 - 1)` since January 2022, from about `r label_dollar()(round(since_2022$roll12))` to `r label_dollar()(round(mls_latest_r$roll12))`.
-- The steepest appreciation came in 2020-2022, when the 12-month average rose from roughly `r label_dollar()(round(mls_2020$roll12))` to `r label_dollar()(round(since_2022$roll12))` — growth has continued since, but at roughly half that pace.
-- Monthly medians are seasonal and noisy; the 12-month average, shown here since 2020, is the better read on trend.
+The regional median sale price reached `r label_dollar()(mls_latest_r$price)` in July 2026, up `r label_percent(accuracy = 1)(mls_latest_r$price / mls_2020$price - 1)` from `r label_dollar()(mls_2020$price)` in January 2020. Prices kept climbing after 2022. The 12-month average is up `r label_percent(accuracy = 1)(mls_latest_r$roll12 / since_2022$roll12 - 1)` since January 2022, from about `r label_dollar()(round(since_2022$roll12))` to `r label_dollar()(round(mls_latest_r$roll12))`.
+
+The steepest appreciation came in 2020 through 2022, when the 12-month average rose from roughly `r label_dollar()(round(mls_2020$roll12))` to `r label_dollar()(round(since_2022$roll12))`. Growth has continued since, at roughly half that pace. Monthly medians are seasonal and noisy, so the 12-month average is the better read on trend.
 
 ## Home values on the rise to reflect market
 
@@ -247,17 +248,16 @@ ggplot(val, aes(x = estimate, y = locality, fill = factor(year))) +
   add_zero_line("x")
 ```
 
-- **Richmond city posted the fastest home value growth among the four primary localities since 2019 — up 53 percent, from $230,500 to $353,000 — continuing to erode its historical role as the region's lower-cost ownership market.**
-- Every primary locality gained at least 33 percent since 2019, and all four now exceed the $350,000 mark.
-- Hanover is the only primary locality above the statewide median home value of $383,700; Chesterfield and Henrico sit between $350,000 and the statewide median.
-- Medians are locality-level ACS estimates and do not sum or average to a regional figure; all plotted values are High reliability.
+Median home values rose at least 41% in every primary locality between 2019 and 2024, and all four now exceed $350,000. Richmond city, historically the region's lower-cost ownership market, grew fastest at 53%, from $230,500 to $353,000. It remains the lowest of the four, but only about $6,000 below Henrico.
+
+Hanover is the only primary locality above the statewide median home value of $383,700. Chesterfield and Henrico fall between $350,000 and the statewide median. These are locality-level ACS medians, so they do not sum or average to a regional figure. All plotted values have high reliability.
 
 ## Multifamily permits beginning to outpace single-family
 
 ```{r}
 #| label: fig-bps-permits
 #| fig-cap: "New residential permits shifting away from single-family"
-#| fig-alt: "Overlapping line chart of annual building permits by structure type (single-family and multifamily) for the Richmond region, 2000 through 2025, with 2000-2019 shown in muted grey and 2020-2025 shown in color. Single-family permits fell from about 4,825 units in 2020 to 3,792 in 2025. Multifamily permits rose from about 2,770 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025."
+#| fig-alt: "Overlapping line chart of annual building permits by structure type (single-family and multifamily) for the Richmond region, 2000 through 2025, with 2000-2019 shown in muted grey and 2020-2025 shown in color. Single-family permits fell from about 3,980 units in 2020 to 3,032 in 2025. Multifamily permits rose from about 2,760 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025."
 
 bps_reg <- bps |>
   filter(geoid %in% pha) |>
@@ -270,6 +270,11 @@ sf_2025 <- bps_reg |> filter(structure == "Single-family", year == max(year)) |>
 mf_2020 <- bps_reg |> filter(structure == "Multifamily", year == 2020) |> pull(units)
 mf_2025 <- bps_reg |> filter(structure == "Multifamily", year == max(year)) |> pull(units)
 bps_latest_yr <- max(bps_reg$year)
+
+bps_tot  <- bps_reg |> summarise(units = sum(units), .by = year)
+bps_peak <- bps_tot |> slice_max(units, n = 1)
+bps_low  <- bps_tot |> filter(year == 2009)
+bps_2022 <- bps_reg |> filter(year == 2022) |> select(structure, units) |> deframe()
 
 ggplot(bps_reg, aes(x = year, y = units, group = structure)) +
   geom_line(color = "grey70", linewidth = 0.7) +
@@ -291,11 +296,11 @@ ggplot(bps_reg, aes(x = year, y = units, group = structure)) +
   add_zero_line("y")
 ```
 
-- **Since 2020, multifamily permits are up `r label_percent(accuracy = 1)(mf_2025/mf_2020 - 1)`, from `r label_comma()(mf_2020)` to `r label_comma()(mf_2025)` units, while single-family permits fell `r label_percent(accuracy = 1)(1 - sf_2025/sf_2020)`, from `r label_comma()(sf_2020)` to `r label_comma()(sf_2025)`.**
-- 2022 was the first year in the 2000-2025 record that regional multifamily volume exceeded single-family (5,804 vs 3,946 units) — a pattern that repeated in 2023 and again in `r bps_latest_yr`.
-- Total regional permitting peaked in 2022 at 9,750 units, more than double the post-recession low of 2,186 in 2009, and has eased only modestly since.
+Since 2020, multifamily permits are up `r label_percent(accuracy = 1)(mf_2025/mf_2020 - 1)`, from `r label_comma()(mf_2020)` to `r label_comma()(mf_2025)` units, while single-family permits fell `r label_percent(accuracy = 1)(1 - sf_2025/sf_2020)`, from `r label_comma()(sf_2020)` to `r label_comma()(sf_2025)`. Multifamily permits exceeded single-family permits in 2022 (`r label_comma()(bps_2022[["Multifamily"]])` vs. `r label_comma()(bps_2022[["Single-family"]])` units), again in 2023, and again in `r bps_latest_yr`.
 
-## Rising mortgage rates lock many buyers on the sidelines
+Total regional permitting peaked in `r bps_peak$year` at `r label_comma()(bps_peak$units)` units, more than `r label_number(accuracy = 1)(floor(bps_peak$units / bps_low$units))` times the post-recession low of `r label_comma()(bps_low$units)` in 2009. It totaled `r label_comma()(mf_2025 + sf_2025)` in `r bps_latest_yr`.
+
+## Higher rates and higher prices have compounded since 2020
 
 ```{r}
 #| label: fig-pmms-price
@@ -334,10 +339,9 @@ ggplot(rate_price, aes(x = month)) +
   add_zero_line("y")
 ```
 
-- **The 30-year fixed rate fell to a low of `r label_percent(accuracy = 0.01, scale = 1)(rate_lo$rate)` in `r format(rate_lo$month, "%B %Y")`, peaked at `r label_percent(accuracy = 0.01, scale = 1)(rate_hi$rate)` in `r format(rate_hi$month, "%B %Y")`, and stands at `r label_percent(accuracy = 0.01, scale = 1)(rate_latest$rate)` as of `r format(rate_latest$month, "%B %Y")` — more than double the 2020-2021 low.**
-- Home prices did not pause for the rate run-up: the median sale price rose from `r label_dollar()(mls_2020$price)` in January 2020 to `r label_dollar()(mls_latest_r$price)` by July 2026, the 65 percent gain covered above.
-- Higher rates and higher prices are compounding rather than offsetting — a fixed monthly housing budget buys much less home today than it did when rates sat near 3 percent.
-- The mortgage rate is Freddie Mac's national PMMS survey, not Richmond-specific; both series here are nominal, unadjusted for inflation.
+The 30-year fixed mortgage rate fell to a low of `r label_percent(accuracy = 0.01, scale = 1)(rate_lo$rate)` in `r format(rate_lo$month, "%B %Y")`, peaked at `r label_percent(accuracy = 0.01, scale = 1)(rate_hi$rate)` in `r format(rate_hi$month, "%B %Y")`, and was `r label_percent(accuracy = 0.01, scale = 1)(rate_latest$rate)` in `r format(rate_latest$month, "%B %Y")`. That is more than double the 2020-2021 low.
+
+Home prices did not pause during the rate increase. The median sale price rose from `r label_dollar()(mls_2020$price)` in January 2020 to `r label_dollar()(mls_latest_r$price)` by July 2026, the 65% gain described above. Higher rates and higher prices have compounded, so a fixed monthly housing budget buys much less home than it did when rates sat near 3%. The rate series is Freddie Mac's national survey, not a Richmond-specific measure, and both series are nominal.
 
 <!-- ::: {.callout-note title="To be added"} -->
 <!-- **Sales inventory and months of supply.** Active listings, new listings, and months-of-supply trends from the regional MLS. -->

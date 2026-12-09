@@ -3,7 +3,7 @@
 <!-- Purpose: who lives in the region and how demand is changing — population, components
      of change, households by type/size/age, projections. Theme-based takeaway H2s; static
      ggplot only; "Since 2022" callout; fig-alt throughout. Narrative rule: takeaway titles
-     + bullet findings + callouts only — no drafted prose. Built in Task 7. -->
+     + short narrative paragraphs (live numbers via inline R) + callouts. Built in Task 7. -->
 
 ```{r}
 #| label: setup
@@ -95,8 +95,7 @@ ggplot() +
   theme_pha()
 ```
 
-- **The core region added about `r label_comma()(round(pop_chg, -3))` residents between the 2020 census and the 2025 population estimate, growth of `r label_percent(accuracy = 0.1)(pop_pct)` in five years.**
-- Every year from 2020 to 2025 added population, with the largest single-year gains in 2024 and 2025.
+The four primary localities added about `r label_comma()(round(pop_chg, -3))` residents between the 2020 census and the 2025 population estimate, growth of `r label_percent(accuracy = 0.1)(pop_pct)` in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.
 
 ## Most growth still comes from people moving into region
 
@@ -129,10 +128,9 @@ ggplot(components, aes(factor(year), value, fill = label)) +
   add_zero_line("y")
 ```
 
-- **Net migration has delivered the large majority of the region's growth every year since 2021, peaking at roughly `r label_comma()(round(mig_peak$value, -2))` net movers in `r mig_peak$year`.**
-- Natural change (births minus deaths) has stayed small — under about 2,100 residents per year regionwide — reflecting an aging population.
-- Overall, the region's demand pressure is *primarily* driven by households arriving from elsewhere, who need housing upon arrival.
-- The 2020 estimate period covers only April-June 2020 and is omitted from the chart.
+Net migration supplied the large majority of the region's growth in every year since 2021. It peaked at roughly `r label_comma()(round(mig_peak$value, -2))` net movers in `r mig_peak$year`. Natural change, meaning births minus deaths, stayed at about 2,100 residents per year or fewer across the four localities.
+
+Most of the region's demand pressure therefore comes from households that arrive from elsewhere and need a home on arrival. The chart omits 2020, because that estimate period covers only April through June.
 
 ## Every locality is projected to keep growing
 
@@ -175,8 +173,7 @@ ggplot(proj, aes(year, pop, color = locality)) +
   theme(legend.position = "none")
 ```
 
-- **Chesterfield is projected to grow 43% by 2050, reaching about 520,000 residents — up from the 38% growth projected in the 2022 Framework.**
-- Henrico (+25%, to 416,000), Hanover (+27%, to 139,000), and Richmond city (+22%, to 276,000) all continue growing, with no primary locality projected to plateau.
+Weldon Cooper Center projections show all four primary localities gaining population through 2050, with none leveling off. Chesterfield grows fastest, rising 43% to about 520,000 residents, compared with the 38% growth projected in the 2022 Framework. Hanover (+27%, to 139,000), Henrico (+25%, to 416,000), and Richmond city (+22%, to 276,000) grow more slowly but continue to add residents through 2050.
 
 ## Older adults becoming larger share of population
 
@@ -208,6 +205,15 @@ age_sex <- demog |>
   ) |>
   summarise(pop = sum(estimate), .by = c(sex, age_group))
 
+# Inline scalars: seniors living alone (B11007) and the 75+ sex split (B01001)
+sr_hh <- demog |> filter(table == "B11007", geoid %in% pha, year == max(year))
+sr_alone <- sr_hh |>
+  filter(label == "Total:!!Households with one or more people 65 years and over:!!1-person household") |>
+  summarise(sum(estimate)) |> pull()
+sr_alone_share <- sr_alone / (sr_hh |> filter(label == "Total:") |> summarise(sum(estimate)) |> pull())
+women_75 <- age_sex |> filter(age_group == "75+", sex == "Female") |> pull(pop)
+men_75   <- age_sex |> filter(age_group == "75+", sex == "Male") |> pull(pop)
+
 ggplot(age_sex, aes(x = if_else(sex == "Male", -pop, pop), y = age_group, fill = sex)) +
   geom_col(width = 0.8) +
   scale_fill_manual(values = c("Male" = dblue, "Female" = green)) +
@@ -226,10 +232,9 @@ ggplot(age_sex, aes(x = if_else(sex == "Male", -pop, pop), y = age_group, fill =
   add_zero_line("x")
 ```
 
-- **Residents 55 and older make up 30% of the region's population, and residents 65 and older make up 17%.**
-- The 25-34 age group is the region's single largest — prime household-formation years, which converts directly into near-term housing demand.
-- Seniors 65+ living alone represent a meaningful share of all households in the four primary localities — a group with distinct needs for smaller, accessible, and lower-maintenance homes.
-- Women outnumber men in the 75+ group, so older single-person households are disproportionately older women.
+Residents 55 and older make up 30% of the region's population, and residents 65 and older make up 17%. The 25-to-34 age group is the largest single cohort. These are prime household-formation years, so the group feeds near-term demand for homes.
+
+Older residents have different housing needs. About `r label_comma()(round(sr_alone, -2))` households (`r label_percent(accuracy = 1)(sr_alone_share)` of the total) are residents 65 and older living alone, a group that often needs smaller, more accessible, lower-maintenance homes. Women outnumber men by roughly three to two among residents 75 and older (`r label_comma()(round(women_75, -2))` to `r label_comma()(round(men_75, -2))`), so older single-person households are likely to be mostly women.
 
 ## Median household incomes continue to rise
 
@@ -277,11 +282,9 @@ ggplot(mhi, aes(estimate, locality)) +
   theme(legend.position = "none")
 ```
 
-- **Every locality's median household income rose at least 23 percent since 2019.**
-- Richmond city's median rose 37 percent since 2019 — from $47,250 to $64,587 — yet it remains the lowest among the four primary localities.
-- The slowest income growth among the four primary localities since 2019 was in Chesterfield (+23%).
-- Going back to 2014, every primary locality's median has risen at least 40% in nominal terms — a full decade of income growth that predates this recent acceleration.
-- Each vintage is expressed in its own survey-year dollars, so these changes are nominal; part of the increase reflects inflation.
+Median household income rose at least 23% in every primary locality between 2019 and 2024. Chesterfield had the slowest growth (+23%). Richmond city had the fastest (+37%, from $47,250 to $64,587), but its median is still the lowest of the four.
+
+The gains extend back further. Since 2014, every locality's median has risen at least 40%. Each ACS vintage is reported in its own survey-year dollars, so these changes are nominal and partly reflect inflation.
 
 ::: {.callout-note}
 ## Data caveats

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -41,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aeddc29676b851ba24e8d04ba852dc56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-09a5b69bad41a4c69bbd388170c791c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -276,7 +279,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#home-prices-surged-then-started-to-cool" id="toc-home-prices-surged-then-started-to-cool" class="nav-link" data-scroll-target="#home-prices-surged-then-started-to-cool"><span class="header-section-number">2.3</span> Home prices surged, then started to cool</a></li>
   <li><a href="#home-values-on-the-rise-to-reflect-market" id="toc-home-values-on-the-rise-to-reflect-market" class="nav-link" data-scroll-target="#home-values-on-the-rise-to-reflect-market"><span class="header-section-number">2.4</span> Home values on the rise to reflect market</a></li>
   <li><a href="#multifamily-permits-beginning-to-outpace-single-family" id="toc-multifamily-permits-beginning-to-outpace-single-family" class="nav-link" data-scroll-target="#multifamily-permits-beginning-to-outpace-single-family"><span class="header-section-number">2.5</span> Multifamily permits beginning to outpace single-family</a></li>
-  <li><a href="#rising-mortgage-rates-lock-many-buyers-on-the-sidelines" id="toc-rising-mortgage-rates-lock-many-buyers-on-the-sidelines" class="nav-link" data-scroll-target="#rising-mortgage-rates-lock-many-buyers-on-the-sidelines"><span class="header-section-number">2.6</span> Rising mortgage rates lock many buyers on the sidelines</a></li>
+  <li><a href="#higher-rates-and-higher-prices-have-compounded-since-2020" id="toc-higher-rates-and-higher-prices-have-compounded-since-2020" class="nav-link" data-scroll-target="#higher-rates-and-higher-prices-have-compounded-since-2020"><span class="header-section-number">2.6</span> Higher rates and higher prices have compounded since 2020</a></li>
   </ul>
 </nav>
     </div>
@@ -305,12 +308,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- Purpose: for-sale market conditions and homeownership access — sales prices, listings,
      production, homeownership rate by race/ethnicity (B25003A-I). Theme-based takeaway H2s;
      static ggplot only; "Since 2022" callout per section; fig-alt throughout. Built in Task 8.
-     Narrative rule: takeaway titles + bullet findings + callouts only — no drafted prose. -->
+     Narrative rule: takeaway titles + short narrative paragraphs (live numbers via inline R)
+     + callouts. -->
 <section id="homeownership-rates-remain-stable" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="homeownership-rates-remain-stable"><span class="header-section-number">2.1</span> Homeownership rates remain stable</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-owner-share" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Dumbbell chart comparing the owner-occupied share of households in 2019 and 2024 for the four primary Richmond region localities and Virginia. Hanover dipped slightly, the only primary locality where the owner share fell since 2019. Richmond city is lowest at about 44 percent, the only majority-renter locality." data-fig-align="left">
+<div id="fig-owner-share" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Dumbbell chart comparing the owner-occupied share of households in 2019 and 2024 for the four primary Richmond region localities and Virginia. Hanover dipped slightly, the only primary locality where the owner share fell since 2019. Richmond city is lowest at about 44 percent, the only majority-renter locality.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-owner-share-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="ownership_files/figure-html/fig-owner-share-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Dumbbell chart comparing the owner-occupied share of households in 2019 and 2024 for the four primary Richmond region localities and Virginia. Hanover dipped slightly, the only primary locality where the owner share fell since 2019. Richmond city is lowest at about 44 percent, the only majority-renter locality.">
@@ -322,17 +326,14 @@ Figure&nbsp;2.1: No significant changes to homeownership rates
 </div>
 </div>
 </div>
-<ul>
-<li><strong>The region as a whole is 65.1% owner-occupied in 2024, just below the statewide rate of 67.3 percent.</strong></li>
-<li>Hanover is the only primary locality where the owner share fell since 2019, dipping slightly from 82.5 to 82.1 percent.</li>
-<li>The four core localities barely moved since 2019 — Richmond city (43.5 percent) remains the region’s only majority-renter jurisdiction, and Hanover (82.1 percent) the highest among them.</li>
-</ul>
+<p>The four primary localities are 65.1% owner-occupied in 2024, slightly below the statewide rate of 67.3%. Owner shares barely moved between 2019 and 2024. Hanover is the only locality where the share fell, and only slightly, from 82.5% to 82.1%.</p>
+<p>Richmond city (43.5%) remains the region’s only majority-renter locality. Hanover (82.1%) has the highest owner share of the four.</p>
 </section>
 <section id="racial-homeownership-gap-remains-high-across-region" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="racial-homeownership-gap-remains-high-across-region"><span class="header-section-number">2.2</span> Racial homeownership gap remains high across region</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-owner-race" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Horizontal bar chart of the 2024 homeownership rate by race and ethnicity of householder for the four primary Richmond region localities combined, ordered from highest to lowest. White, non-Hispanic households are highest at 74.6 percent and Asian households at 70.7 percent, both above the region-wide rate of 65.1 percent. Multiracial households are at 54.9 percent, Black at 49.8 percent, Hispanic or Latino at 48.3 percent, and another race lowest at 41.7 percent." data-fig-align="left">
+<div id="fig-owner-race" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Horizontal bar chart of the 2024 homeownership rate by race and ethnicity of householder for the four primary Richmond region localities combined, ordered from highest to lowest. White, non-Hispanic households are highest at 74.6 percent and Asian households at 70.7 percent, both above the region-wide rate of 65.1 percent. Multiracial households are at 54.9 percent, Black at 49.8 percent, Hispanic or Latino at 48.3 percent, and another race lowest at 41.7 percent.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-owner-race-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="ownership_files/figure-html/fig-owner-race-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal bar chart of the 2024 homeownership rate by race and ethnicity of householder for the four primary Richmond region localities combined, ordered from highest to lowest. White, non-Hispanic households are highest at 74.6 percent and Asian households at 70.7 percent, both above the region-wide rate of 65.1 percent. Multiracial households are at 54.9 percent, Black at 49.8 percent, Hispanic or Latino at 48.3 percent, and another race lowest at 41.7 percent.">
@@ -344,15 +345,11 @@ Figure&nbsp;2.2: Racial homeownership gap remains high across region
 </div>
 </div>
 </div>
-<ul>
-<li><strong>White, non-Hispanic households own at 74.6%, 24.8 percentage points above Black households at 49.8% and 26.4 points above Hispanic or Latino households at 48.3%.</strong></li>
-<li>Two groups sit above the region-wide rate of 65.1%: White, non-Hispanic and Asian (70.7%).</li>
-<li>Another race is the lowest group at 41.7%, and multiracial households sit between the two poles at 54.9%.</li>
-<li>Black and Hispanic or Latino households are the region’s two largest groups after White, non-Hispanic — 117,413 and 27,491 households — so the two lowest large-group rates cover roughly a third of all households in the four localities.</li>
-</ul>
+<p>White, non-Hispanic households own at 74.6%, which is 24.8 percentage points above Black households (49.8%) and 26.4 points above Hispanic or Latino households (48.3%). Only two groups exceed the region-wide rate of 65.1%: White, non-Hispanic households and Asian households (70.7%). Multiracial households fall in between at 54.9%, and households of another race have the lowest rate at 41.7%.</p>
+<p>Black and Hispanic or Latino households are the region’s two largest groups after White, non-Hispanic households, with 117,413 and 27,491 households. Together they account for about 34% of all households in the four localities, so the lowest rates among the large groups apply to a substantial part of the region. The groups overlap slightly, because the Census Bureau counts Hispanic or Latino origin separately from race.</p>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-owner-race-local" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Four small horizontal bar charts, one per primary locality, of the 2024 homeownership rate by race and ethnicity of householder. White, non-Hispanic households own at 84.2 percent in Hanover, 83.9 in Chesterfield, 74.0 in Henrico, and 52.6 in Richmond city. Black households trail White, non-Hispanic households by 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city posts the lowest rate for every group, from 52.6 percent for White, non-Hispanic households down to 20.3 percent for another race. Two Hanover cells, Asian and another race, are suppressed for low reliability." data-fig-align="left">
+<div id="fig-owner-race-local" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Four small horizontal bar charts, one per primary locality, of the 2024 homeownership rate by race and ethnicity of householder. White, non-Hispanic households own at 84.2 percent in Hanover, 83.9 in Chesterfield, 74.0 in Henrico, and 52.6 in Richmond city. Black households trail White, non-Hispanic households by 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city posts the lowest rate for every group, from 52.6 percent for White, non-Hispanic households down to 20.3 percent for another race. Two Hanover cells, Asian and another race, are suppressed for low reliability.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-owner-race-local-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="ownership_files/figure-html/fig-owner-race-local-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Four small horizontal bar charts, one per primary locality, of the 2024 homeownership rate by race and ethnicity of householder. White, non-Hispanic households own at 84.2 percent in Hanover, 83.9 in Chesterfield, 74.0 in Henrico, and 52.6 in Richmond city. Black households trail White, non-Hispanic households by 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city posts the lowest rate for every group, from 52.6 percent for White, non-Hispanic households down to 20.3 percent for another race. Two Hanover cells, Asian and another race, are suppressed for low reliability.">
@@ -364,19 +361,14 @@ Figure&nbsp;2.3: The ownership gap by race holds in each locality
 </div>
 </div>
 </div>
-<ul>
-<li><strong>The White-Black ownership gap is present in all four primary localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover.</strong></li>
-<li>Richmond city posts the lowest rate for every group, from 52.6 percent for White, non-Hispanic households to 20.3 percent for another race.</li>
-<li>Asian households have the widest locality spread of any reported group — 86.1 percent in Chesterfield and 68.8 in Henrico against 40.3 percent in Richmond city, a 46-point range.</li>
-<li>Hispanic or Latino households own at 65.4 percent in Hanover and 59.2 in Chesterfield, but 29.9 percent in Richmond city.</li>
-<li>Rates for two groups in Hanover (Asian and Another race) have low data reliability due to limited number of households</li>
-</ul>
+<p>The White-Black ownership gap appears in all four primary localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city has the lowest rate for every group, from 52.6% for White, non-Hispanic households down to 20.3% for households of another race.</p>
+<p>Asian households show the widest spread across localities, with ownership at 86.1% in Chesterfield and 68.8% in Henrico against 40.3% in Richmond city, a 46-point range. Hispanic or Latino households own at 65.4% in Hanover and 59.2% in Chesterfield, but at 29.9% in Richmond city. Estimates for Asian households and households of another race in Hanover are suppressed because the small number of households makes them unreliable.</p>
 </section>
 <section id="home-prices-surged-then-started-to-cool" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="home-prices-surged-then-started-to-cool"><span class="header-section-number">2.3</span> Home prices surged, then started to cool</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-mls-price" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Line chart of the PHA region's monthly median home sale price from January 2020 through July 2026 in nominal dollars, with a 12-month rolling average and a shaded band marking 2022 onward. The trend climbs from about 264,000 dollars in January 2020 to roughly 435,000 dollars by mid-2026, with continued gains after 2022 though at roughly half the pace of 2020-2022." data-fig-align="left">
+<div id="fig-mls-price" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Line chart of the PHA region's monthly median home sale price from January 2020 through July 2026 in nominal dollars, with a 12-month rolling average and a shaded band marking 2022 onward. The trend climbs from about 264,000 dollars in January 2020 to roughly 435,000 dollars by mid-2026, with continued gains after 2022 though at roughly half the pace of 2020-2022.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mls-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="ownership_files/figure-html/fig-mls-price-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Line chart of the PHA region's monthly median home sale price from January 2020 through July 2026 in nominal dollars, with a 12-month rolling average and a shaded band marking 2022 onward. The trend climbs from about 264,000 dollars in January 2020 to roughly 435,000 dollars by mid-2026, with continued gains after 2022 though at roughly half the pace of 2020-2022.">
@@ -388,18 +380,14 @@ Figure&nbsp;2.4: Home prices are up 65 percent since the start of 2020
 </div>
 </div>
 </div>
-<ul>
-<li><strong>The median sale price reached $435,000 in July 2026, up 65% from $264,000 in January 2020.</strong></li>
-<li>Prices kept climbing after 2022: the 12-month average is up 27% since January 2022, from about $327,997 to $416,357.</li>
-<li>The steepest appreciation came in 2020-2022, when the 12-month average rose from roughly $268,541 to $327,997 — growth has continued since, but at roughly half that pace.</li>
-<li>Monthly medians are seasonal and noisy; the 12-month average, shown here since 2020, is the better read on trend.</li>
-</ul>
+<p>The regional median sale price reached $435,000 in July 2026, up 65% from $264,000 in January 2020. Prices kept climbing after 2022. The 12-month average is up 27% since January 2022, from about $327,997 to $416,357.</p>
+<p>The steepest appreciation came in 2020 through 2022, when the 12-month average rose from roughly $268,541 to $327,997. Growth has continued since, at roughly half that pace. Monthly medians are seasonal and noisy, so the 12-month average is the better read on trend.</p>
 </section>
 <section id="home-values-on-the-rise-to-reflect-market" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="home-values-on-the-rise-to-reflect-market"><span class="header-section-number">2.4</span> Home values on the rise to reflect market</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-home-value" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Horizontal grouped bar chart of median owner-occupied home values in 2019 and 2024 for the four primary Richmond region localities and Virginia, in nominal dollars. Every locality shows a large increase since 2019, with Richmond city rising the most in percentage terms, from 230,500 to 353,000 dollars. Hanover is the highest primary locality in 2024." data-fig-align="left">
+<div id="fig-home-value" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Horizontal grouped bar chart of median owner-occupied home values in 2019 and 2024 for the four primary Richmond region localities and Virginia, in nominal dollars. Every locality shows a large increase since 2019, with Richmond city rising the most in percentage terms, from 230,500 to 353,000 dollars. Hanover is the highest primary locality in 2024.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-home-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="ownership_files/figure-html/fig-home-value-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal grouped bar chart of median owner-occupied home values in 2019 and 2024 for the four primary Richmond region localities and Virginia, in nominal dollars. Every locality shows a large increase since 2019, with Richmond city rising the most in percentage terms, from 230,500 to 353,000 dollars. Hanover is the highest primary locality in 2024.">
@@ -411,21 +399,17 @@ Figure&nbsp;2.5: Home values are up at least a third in every locality since 201
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Richmond city posted the fastest home value growth among the four primary localities since 2019 — up 53 percent, from $230,500 to $353,000 — continuing to erode its historical role as the region’s lower-cost ownership market.</strong></li>
-<li>Every primary locality gained at least 33 percent since 2019, and all four now exceed the $350,000 mark.</li>
-<li>Hanover is the only primary locality above the statewide median home value of $383,700; Chesterfield and Henrico sit between $350,000 and the statewide median.</li>
-<li>Medians are locality-level ACS estimates and do not sum or average to a regional figure; all plotted values are High reliability.</li>
-</ul>
+<p>Median home values rose at least 41% in every primary locality between 2019 and 2024, and all four now exceed $350,000. Richmond city, historically the region’s lower-cost ownership market, grew fastest at 53%, from $230,500 to $353,000. It remains the lowest of the four, but only about $6,000 below Henrico.</p>
+<p>Hanover is the only primary locality above the statewide median home value of $383,700. Chesterfield and Henrico fall between $350,000 and the statewide median. These are locality-level ACS medians, so they do not sum or average to a regional figure. All plotted values have high reliability.</p>
 </section>
 <section id="multifamily-permits-beginning-to-outpace-single-family" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="multifamily-permits-beginning-to-outpace-single-family"><span class="header-section-number">2.5</span> Multifamily permits beginning to outpace single-family</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-bps-permits" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Overlapping line chart of annual building permits by structure type (single-family and multifamily) for the Richmond region, 2000 through 2025, with 2000-2019 shown in muted grey and 2020-2025 shown in color. Single-family permits fell from about 4,825 units in 2020 to 3,792 in 2025. Multifamily permits rose from about 2,770 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025." data-fig-align="left">
+<div id="fig-bps-permits" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Overlapping line chart of annual building permits by structure type (single-family and multifamily) for the Richmond region, 2000 through 2025, with 2000-2019 shown in muted grey and 2020-2025 shown in color. Single-family permits fell from about 3,980 units in 2020 to 3,032 in 2025. Multifamily permits rose from about 2,760 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bps-permits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ownership_files/figure-html/fig-bps-permits-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Overlapping line chart of annual building permits by structure type (single-family and multifamily) for the Richmond region, 2000 through 2025, with 2000-2019 shown in muted grey and 2020-2025 shown in color. Single-family permits fell from about 4,825 units in 2020 to 3,792 in 2025. Multifamily permits rose from about 2,770 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025.">
+<img src="ownership_files/figure-html/fig-bps-permits-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Overlapping line chart of annual building permits by structure type (single-family and multifamily) for the Richmond region, 2000 through 2025, with 2000-2019 shown in muted grey and 2020-2025 shown in color. Single-family permits fell from about 3,980 units in 2020 to 3,032 in 2025. Multifamily permits rose from about 2,760 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bps-permits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.6: New residential permits shifting away from single-family
@@ -434,17 +418,14 @@ Figure&nbsp;2.6: New residential permits shifting away from single-family
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Since 2020, multifamily permits are up 69%, from 2,764 to 4,677 units, while single-family permits fell 24%, from 3,980 to 3,032.</strong></li>
-<li>2022 was the first year in the 2000-2025 record that regional multifamily volume exceeded single-family (5,804 vs 3,946 units) — a pattern that repeated in 2023 and again in 2025.</li>
-<li>Total regional permitting peaked in 2022 at 9,750 units, more than double the post-recession low of 2,186 in 2009, and has eased only modestly since.</li>
-</ul>
+<p>Since 2020, multifamily permits are up 69%, from 2,764 to 4,677 units, while single-family permits fell 24%, from 3,980 to 3,032. Multifamily permits exceeded single-family permits in 2022 (5,804 vs.&nbsp;3,028 units), again in 2023, and again in 2025.</p>
+<p>Total regional permitting peaked in 2022 at 8,832 units, more than 4 times the post-recession low of 1,888 in 2009. It totaled 7,709 in 2025.</p>
 </section>
-<section id="rising-mortgage-rates-lock-many-buyers-on-the-sidelines" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="rising-mortgage-rates-lock-many-buyers-on-the-sidelines"><span class="header-section-number">2.6</span> Rising mortgage rates lock many buyers on the sidelines</h2>
+<section id="higher-rates-and-higher-prices-have-compounded-since-2020" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="higher-rates-and-higher-prices-have-compounded-since-2020"><span class="header-section-number">2.6</span> Higher rates and higher prices have compounded since 2020</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-pmms-price" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Dual-axis line chart of the 30-year fixed mortgage rate and the PHA region's monthly median home sale price, January 2020 through July 2026. The mortgage rate fell to a low of 2.68 percent in December 2020, rose to a peak of 7.62 percent in October 2023, and stands at 6.54 percent in July 2026. The median sale price rose from 264,000 dollars in January 2020 to 435,000 dollars in July 2026, with no pause during the rate run-up." data-fig-align="left">
+<div id="fig-pmms-price" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Dual-axis line chart of the 30-year fixed mortgage rate and the PHA region's monthly median home sale price, January 2020 through July 2026. The mortgage rate fell to a low of 2.68 percent in December 2020, rose to a peak of 7.62 percent in October 2023, and stands at 6.54 percent in July 2026. The median sale price rose from 264,000 dollars in January 2020 to 435,000 dollars in July 2026, with no pause during the rate run-up.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pmms-price-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="ownership_files/figure-html/fig-pmms-price-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Dual-axis line chart of the 30-year fixed mortgage rate and the PHA region's monthly median home sale price, January 2020 through July 2026. The mortgage rate fell to a low of 2.68 percent in December 2020, rose to a peak of 7.62 percent in October 2023, and stands at 6.54 percent in July 2026. The median sale price rose from 264,000 dollars in January 2020 to 435,000 dollars in July 2026, with no pause during the rate run-up.">
@@ -456,12 +437,8 @@ Figure&nbsp;2.7: Mortgage rates have more than doubled since their 2020-2021 low
 </div>
 </div>
 </div>
-<ul>
-<li><strong>The 30-year fixed rate fell to a low of 2.68% in December 2020, peaked at 7.62% in October 2023, and stands at 6.54% as of July 2026 — more than double the 2020-2021 low.</strong></li>
-<li>Home prices did not pause for the rate run-up: the median sale price rose from $264,000 in January 2020 to $435,000 by July 2026, the 65 percent gain covered above.</li>
-<li>Higher rates and higher prices are compounding rather than offsetting — a fixed monthly housing budget buys much less home today than it did when rates sat near 3 percent.</li>
-<li>The mortgage rate is Freddie Mac’s national PMMS survey, not Richmond-specific; both series here are nominal, unadjusted for inflation.</li>
-</ul>
+<p>The 30-year fixed mortgage rate fell to a low of 2.68% in December 2020, peaked at 7.62% in October 2023, and was 6.54% in July 2026. That is more than double the 2020-2021 low.</p>
+<p>Home prices did not pause during the rate increase. The median sale price rose from $264,000 in January 2020 to $435,000 by July 2026, the 65% gain described above. Higher rates and higher prices have compounded, so a fixed monthly housing budget buys much less home than it did when rates sat near 3%. The rate series is Freddie Mac’s national survey, not a Richmond-specific measure, and both series are nominal.</p>
 <!-- ::: {.callout-note title="To be added"} -->
 <!-- **Sales inventory and months of supply.** Active listings, new listings, and months-of-supply trends from the regional MLS. -->
 <!-- ::: -->

@@ -3,7 +3,8 @@
 <!-- Purpose: cost burden trends and housing instability — burden by tenure/race-ethnicity/
      income (ACS + CHAS + PUMS), wage affordability (OEWS), evictions, delinquency, and PIT
      homelessness counts. Theme-based takeaway H2s; static ggplot only; "Since 2022" callout
-     per section; fig-alt throughout. Built in Task 11. -->
+     per section; fig-alt throughout. Narrative rule: short narrative paragraphs (live numbers
+     via inline R) under each takeaway H2. Built in Task 11. -->
 
 ```{r}
 #| label: setup
@@ -26,7 +27,7 @@ burden_reg <- burden_raw |>
   summarise(estimate = sum(estimate), .by = c(year, tenure, burden)) |>
   mutate(share = estimate / sum(estimate), .by = c(year, tenure))
 
-# Inline scalars for bullets and the Since-2022 callout
+# Inline scalars for narrative text and the Since-2022 callout
 renter_burd_2024 <- burden_reg |>
   filter(year == 2024, tenure == "Renter", burden != "Not cost-burdened") |>
   summarise(share = sum(share)) |> pull(share)
@@ -52,6 +53,10 @@ owner_ct_2019  <- burd_counts |> filter(year == 2019, tenure == "Owner")  |> pul
 owner_ct_2024  <- burd_counts |> filter(year == 2024, tenure == "Owner")  |> pull(estimate)
 renter_sh_2019 <- burd_counts |> filter(year == 2019, tenure == "Renter") |> pull(share)
 owner_sh_2019  <- burd_counts |> filter(year == 2019, tenure == "Owner")  |> pull(share)
+owner_sh_2014  <- burd_counts |> filter(year == 2014, tenure == "Owner")  |> pull(share)
+renter_sev_2019 <- burden_reg |>
+  filter(year == 2019, tenure == "Renter", burden == "Severely cost-burdened") |>
+  pull(share)
 
 # 2022 framework baselines (Fig 10.1): change in cost-burdened households since 2015
 base_renter_chg <- baseline |>
@@ -81,6 +86,12 @@ chas_mid_renter <- chas_reg |> filter(tenure == "Renter", income_band == "50-80%
   summarise(share = sum(share)) |> pull(share)
 chas_mid_owner <- chas_reg |> filter(tenure == "Owner", income_band == "50-80% AMI",
                                       burden != "Not cost-burdened") |>
+  summarise(share = sum(share)) |> pull(share)
+chas_30_50_renter <- chas_reg |> filter(tenure == "Renter", income_band == "30-50% AMI",
+                                         burden != "Not cost-burdened") |>
+  summarise(share = sum(share)) |> pull(share)
+chas_30_50_owner <- chas_reg |> filter(tenure == "Owner", income_band == "30-50% AMI",
+                                        burden != "Not cost-burdened") |>
   summarise(share = sum(share)) |> pull(share)
 chas_high_renter <- chas_reg |> filter(tenure == "Renter", income_band == "100%+ AMI",
                                         burden != "Not cost-burdened") |>
@@ -172,10 +183,11 @@ ggplot(trend_df, aes(x = period, y = share, fill = burden, alpha = period_alpha)
   add_zero_line("y")
 ```
 
-- **Renter cost burden eased to `r label_percent(accuracy = 1)(renter_sh_2019)` by 2015–19 but has since climbed back to `r label_percent(accuracy = 1)(renter_burd_2024)` in 2020–24 — a `r label_percent(accuracy = 1)(renter_burd_2024 - renter_sh_2019)` increase in just five years.**
-- Severe burden drives the recent rise: severely cost-burdened renters grew from 24.5 percent of all renters in 2015–19 to `r label_percent(accuracy = 1)(renter_sev_2024)` in 2020–24.
-- Owners kept moving the opposite direction: the burdened owner share fell from `r label_percent(accuracy = 1)(owner_sh_2019)` in 2015–19 to `r label_percent(accuracy = 1)(owner_burd_2024)` in 2020–24, continuing a decade-long decline from 26 percent in 2010–14.
-- Because the renter population grew while the burdened share rose, the count of cost-burdened renter households climbed from `r label_comma()(renter_ct_2019)` in 2015–19 to `r label_comma()(renter_ct_2024)` in 2020–24 — a faster five-year rise than the change across the full prior decade.
+Renter cost burden eased to `r label_percent(accuracy = 1)(renter_sh_2019)` in 2015–19 but climbed back to `r label_percent(accuracy = 1)(renter_burd_2024)` in 2020–24, a rise of `r label_number(accuracy = 0.1)(100 * (renter_burd_2024 - renter_sh_2019))` percentage points in five years. Severe burden drives the recent rise. Severely cost-burdened renters grew from `r label_percent(accuracy = 1)(renter_sev_2019)` of all renters in 2015–19 to `r label_percent(accuracy = 1)(renter_sev_2024)` in 2020–24.
+
+Because the renter population grew while the burdened share rose, the count of cost-burdened renter households climbed from `r label_comma()(renter_ct_2019)` to `r label_comma()(renter_ct_2024)`. That is a faster five-year rise than the change across the full prior decade.
+
+Owners moved in the opposite direction. The burdened owner share fell from `r label_percent(accuracy = 1)(owner_sh_2019)` in 2015–19 to `r label_percent(accuracy = 1)(owner_burd_2024)` in 2020–24, continuing a decade-long decline from `r label_percent(accuracy = 1)(owner_sh_2014)` in 2010–14.
 
 ::: {.callout-important}
 ## Since 2022
@@ -217,10 +229,9 @@ ggplot(loc_df, aes(x = locality, y = share, fill = burden)) +
   add_zero_line("y")
 ```
 
-- **Total renter cost burden is nearly uniform across the three largest localities: 52 percent in Chesterfield, 52 percent in Richmond, and 52 percent in Henrico — this is a regional condition, not a city problem.**
-- Richmond has the largest severe tilt: 28 percent of city renters pay half or more of their income toward housing, against 24 percent in Henrico and 25 percent in Chesterfield.
-- Hanover is the outlier at 45 percent total renter burden, still well above the owner rate anywhere in the region.
-- The three largest localities all exceed the statewide renter burden rate of 49 percent; Hanover sits below it.
+Total renter cost burden is nearly uniform across the three largest localities, at 52% in Chesterfield, Richmond city, and Henrico. All three exceed the statewide renter burden rate of 49%. Renters in the city and the larger counties face the same burden.
+
+The severity differs. In Richmond city, 28% of renters pay half or more of their income toward housing, compared with 24% in Henrico and 25% in Chesterfield. Hanover is the exception, with 45% of renters cost-burdened and below the statewide rate. That is still well above the owner burden rate in any locality.
 
 ## Cost burden is nearly universal below 30 percent of area median income
 
@@ -252,17 +263,16 @@ ggplot(chas_plot, aes(x = income_band, y = share, fill = burden)) +
   add_zero_line("y")
 ```
 
-- **`r label_percent(accuracy = 0)(chas_low_renter)` of renters and `r label_percent(accuracy = 0)(chas_low_owner)` of owners below 30 percent of area median income are cost-burdened, and most of them severely: `r label_percent(accuracy = 0)(chas_low_renter_sev)` of renters and `r label_percent(accuracy = 0)(chas_low_owner_sev)` of owners in this band pay half or more of income toward housing.**
-- Burden falls sharply as income rises: by 50-80% AMI, `r label_percent(accuracy = 0)(chas_mid_renter)` of renters and `r label_percent(accuracy = 0)(chas_mid_owner)` of owners are burdened; above 100% AMI, fewer than `r label_percent(accuracy = 0)(chas_high_renter)` of renters and `r label_percent(accuracy = 0)(chas_high_owner)` of owners are.
-- Renters are more burdened than owners at every income band below 100% AMI, widest at the bottom of the scale.
-- These are regional totals for the four primary localities.
+Among households below 30% AMI, `r label_percent(accuracy = 1)(chas_low_renter)` of renters and `r label_percent(accuracy = 1)(chas_low_owner)` of owners are cost-burdened, and most of them severely. `r label_percent(accuracy = 1)(chas_low_renter_sev)` of renters and `r label_percent(accuracy = 1)(chas_low_owner_sev)` of owners in this band pay half or more of their income toward housing.
+
+Burden falls sharply as income rises. At 50-80% AMI, `r label_percent(accuracy = 1)(chas_mid_renter)` of renters and `r label_percent(accuracy = 1)(chas_mid_owner)` of owners are burdened. Above 100% AMI, only `r label_percent(accuracy = 1)(chas_high_renter)` of renters and `r label_percent(accuracy = 1)(chas_high_owner)` of owners are. Renters are more burdened than owners in every band below 80% AMI, and the difference is widest at 30-50% AMI (`r label_percent(accuracy = 1)(chas_30_50_renter)` of renters against `r label_percent(accuracy = 1)(chas_30_50_owner)` of owners). All figures pool the four primary localities.
 
 ## Severe burden is rising in the counties, easing in Richmond
 
 ```{r}
 #| label: fig-severe-trend
 #| fig-cap: "Severe burden is rising in the counties, easing in Richmond"
-#| fig-alt: "Line chart of the severely cost-burdened renter share for the four primary localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. All four localities dip in 2015-2019, then diverge: Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall."
+#| fig-alt: "Line chart of the severely cost-burdened renter share for the four primary localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. Chesterfield, Hanover, and Henrico dip in 2015-2019, then rise again, while Richmond edges up slightly and then declines. Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall."
 
 sev_df <- burden_raw |>
   filter(geoid %in% pha, tenure == "Renter", burden == "Severely cost-burdened") |>
@@ -308,10 +318,9 @@ ggplot(sev_df, aes(x = period, y = share, color = locality, group = locality)) +
   add_zero_line("y")
 ```
 
-- **Severe renter burden jumped in every primary locality except Richmond between 2015–19 and 2020–24: Chesterfield rose 4.2 points to 25 percent, Hanover rose 2.7 points to 22 percent, and Henrico rose 1.9 points to 24 percent.**
-- Richmond moved the other way, easing from 30 percent in 2015–19 to 28 percent in 2020–24 — even as it still carries the region's largest severe-burden caseload, about 15,800 renter households.
-- All four localities had dipped in 2015–19 before this recent runup, so the full-decade change looks smaller than the last five years alone.
-- Chesterfield added the most severely burdened renter households of any locality since 2015–19 — up about 1,600 (from 5,962 to 7,599), a 27 percent increase in five years.
+Severe renter burden rose in every primary locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose 4.2 points to 25%, Hanover rose 2.7 points to 22%, and Henrico rose 1.9 points to 24%. Richmond city moved the other way, easing from 30% to 28%, though it still has the region's largest severe-burden caseload at about 15,800 renter households.
+
+Chesterfield added the most severely burdened renter households of any locality, about 1,600 (from 5,962 to 7,599), a 27% increase in five years. The three counties had each dipped in 2015–19 before rising again, so their change across the full decade looks smaller than the last five years alone.
 
 ## Eviction filings have nearly recovered regionally, but Richmond still files fewer than before the pandemic
 
@@ -342,9 +351,9 @@ ggplot(evict_annual, aes(x = year, y = filings, color = locality, group = locali
   add_zero_line("y")
 ```
 
-- **Regional filings fell `r label_percent(accuracy = 1)(abs(evict_reg_2021 - evict_reg_2019) / evict_reg_2019)` from `r label_comma()(evict_reg_2019)` in 2019 to `r label_comma()(evict_reg_2021)` at the 2021 pandemic-era low, then rebounded to `r label_comma()(evict_reg_2025)` by 2025 — within `r label_percent(accuracy = 1)(abs(evict_reg_2025 - evict_reg_2019) / evict_reg_2019)` of the pre-pandemic total.**
-- The recovery is uneven by locality: Chesterfield filings now exceed 2019, up from `r label_comma()(evict_ches_2019)` to `r label_comma()(evict_ches_2025)`, while Richmond remains below 2019, down from `r label_comma()(evict_rich_2019)` to `r label_comma()(evict_rich_2025)`.
-- Henrico and Hanover filings are both within 1 percent of their 2019 totals.
+Regional eviction filings fell `r label_percent(accuracy = 1)(abs(evict_reg_2021 - evict_reg_2019) / evict_reg_2019)` from `r label_comma()(evict_reg_2019)` in 2019 to `r label_comma()(evict_reg_2021)` at the 2021 pandemic-era low. They then rebounded to `r label_comma()(evict_reg_2025)` by 2025, within `r label_percent(accuracy = 1)(abs(evict_reg_2025 - evict_reg_2019) / evict_reg_2019)` of the pre-pandemic total.
+
+The recovery is uneven by locality. Chesterfield filings now exceed 2019, up from `r label_comma()(evict_ches_2019)` to `r label_comma()(evict_ches_2025)`, while Richmond city remains below 2019, down from `r label_comma()(evict_rich_2019)` to `r label_comma()(evict_rich_2025)`. Henrico and Hanover filings are each within 1% of their 2019 totals.
 
 ::: {.callout-important}
 ## Since 2022
@@ -383,9 +392,9 @@ ggplot(pit_plot, aes(x = factor(year), y = persons, fill = status)) +
   add_zero_line("y")
 ```
 
-- **The point-in-time count fell to `r label_comma()(pit_2025)` in 2025, down `r label_percent(accuracy = 1)(abs(pit_2025 - pit_2021) / pit_2021)` from the 2021 peak of `r label_comma()(pit_2021)`, but still `r label_percent(accuracy = 1)((pit_2025 - base_pit_2019) / base_pit_2019)` above the 2019 count of `r label_comma()(base_pit_2019)`.**
-- Unsheltered homelessness trended upward even as the total eased, peaking at `r label_comma()(pit_unsh_2024)` persons in 2024.
-- Sheltered persons made up the large majority of the count in every year, ranging from about 70 to 88 percent of the total.
+The Greater Richmond point-in-time count fell to `r label_comma()(pit_2025)` persons in 2025, down `r label_percent(accuracy = 1)(abs(pit_2025 - pit_2021) / pit_2021)` from the 2021 peak of `r label_comma()(pit_2021)`. It remains `r label_percent(accuracy = 1)((pit_2025 - base_pit_2019) / base_pit_2019)` above the 2019 count of `r label_comma()(base_pit_2019)`.
+
+Unsheltered homelessness trended upward even as the total eased, peaking at `r label_comma()(pit_unsh_2024)` persons in 2024. Sheltered persons were still the large majority of the count in every year, between about 70% and 88% of the total.
 
 ::: {.callout-important}
 ## Since 2022
@@ -421,10 +430,9 @@ ggplot(vdoe_raw, aes(x = school_year, y = mv_count, color = locality, group = lo
   add_zero_line("y")
 ```
 
-- **Henrico's count more than doubled, from `r label_comma()(vdoe_henrico_2021)` in 2020-21 to `r label_comma()(vdoe_henrico_2025)` in 2024-25 (+`r label_percent(accuracy = 1)((vdoe_henrico_2025 - vdoe_henrico_2021) / vdoe_henrico_2021)`), the largest increase in the region.**
-- Richmond's count rose `r label_percent(accuracy = 1)((vdoe_rich_2025 - vdoe_rich_2021) / vdoe_rich_2021)` over the same span, from `r label_comma()(vdoe_rich_2021)` to `r label_comma()(vdoe_rich_2025)` students.
-- Regional totals rose from `r label_comma()(vdoe_reg_2021)` to `r label_comma()(vdoe_reg_2025)` identified homeless students — a `r label_percent(accuracy = 1)((vdoe_reg_2025 - vdoe_reg_2021) / vdoe_reg_2021)` increase in five school years.
-- Hanover remains the smallest count in the region at `r label_comma()(vdoe_hanover_2025)` students in 2024-25, though it grew at a similar rate to Chesterfield and Richmond.
+School divisions in the four primary localities identified `r label_comma()(vdoe_reg_2025)` students as homeless under the McKinney-Vento Act in 2024-25, up from `r label_comma()(vdoe_reg_2021)` in 2020-21. That is a `r label_percent(accuracy = 1)((vdoe_reg_2025 - vdoe_reg_2021) / vdoe_reg_2021)` increase over five school years.
+
+Henrico's count more than doubled, from `r label_comma()(vdoe_henrico_2021)` to `r label_comma()(vdoe_henrico_2025)` (+`r label_percent(accuracy = 1)((vdoe_henrico_2025 - vdoe_henrico_2021) / vdoe_henrico_2021)`), the largest increase in the region. Richmond city's count rose `r label_percent(accuracy = 1)((vdoe_rich_2025 - vdoe_rich_2021) / vdoe_rich_2021)`, from `r label_comma()(vdoe_rich_2021)` to `r label_comma()(vdoe_rich_2025)` students. Hanover has the smallest count at `r label_comma()(vdoe_hanover_2025)` in 2024-25, though it grew at a rate similar to Chesterfield and Richmond city.
 
 ::: {.callout-important}
 ## Since 2022

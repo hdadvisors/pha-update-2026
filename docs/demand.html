@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -41,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aeddc29676b851ba24e8d04ba852dc56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-09a5b69bad41a4c69bbd388170c791c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -304,7 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- Purpose: who lives in the region and how demand is changing — population, components
      of change, households by type/size/age, projections. Theme-based takeaway H2s; static
      ggplot only; "Since 2022" callout; fig-alt throughout. Narrative rule: takeaway titles
-     + bullet findings + callouts only — no drafted prose. Built in Task 7. -->
+     + short narrative paragraphs (live numbers via inline R) + callouts. Built in Task 7. -->
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -334,10 +337,7 @@ Figure&nbsp;1.1: Over 50,000 new residents since the 2020 census
 </div>
 </div>
 </div>
-<ul>
-<li><strong>The core region added about 58,000 residents between the 2020 census and the 2025 population estimate, growth of 5.6% in five years.</strong></li>
-<li>Every year from 2020 to 2025 added population, with the largest single-year gains in 2024 and 2025.</li>
-</ul>
+<p>The four primary localities added about 58,000 residents between the 2020 census and the 2025 population estimate, growth of 5.6% in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.</p>
 </section>
 <section id="most-growth-still-comes-from-people-moving-into-region" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="most-growth-still-comes-from-people-moving-into-region"><span class="header-section-number">1.2</span> Most growth still comes from people moving into region</h2>
@@ -355,12 +355,8 @@ Figure&nbsp;1.2: Migration, not births, drives the region’s population growth
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Net migration has delivered the large majority of the region’s growth every year since 2021, peaking at roughly 13,300 net movers in 2024.</strong></li>
-<li>Natural change (births minus deaths) has stayed small — under about 2,100 residents per year regionwide — reflecting an aging population.</li>
-<li>Overall, the region’s demand pressure is <em>primarily</em> driven by households arriving from elsewhere, who need housing upon arrival.</li>
-<li>The 2020 estimate period covers only April-June 2020 and is omitted from the chart.</li>
-</ul>
+<p>Net migration supplied the large majority of the region’s growth in every year since 2021. It peaked at roughly 13,300 net movers in 2024. Natural change, meaning births minus deaths, stayed at about 2,100 residents per year or fewer across the four localities.</p>
+<p>Most of the region’s demand pressure therefore comes from households that arrive from elsewhere and need a home on arrival. The chart omits 2020, because that estimate period covers only April through June.</p>
 </section>
 <section id="every-locality-is-projected-to-keep-growing" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="every-locality-is-projected-to-keep-growing"><span class="header-section-number">1.3</span> Every locality is projected to keep growing</h2>
@@ -378,10 +374,7 @@ Figure&nbsp;1.3: Chesterfield is projected to pass 500,000 residents by 2050
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Chesterfield is projected to grow 43% by 2050, reaching about 520,000 residents — up from the 38% growth projected in the 2022 Framework.</strong></li>
-<li>Henrico (+25%, to 416,000), Hanover (+27%, to 139,000), and Richmond city (+22%, to 276,000) all continue growing, with no primary locality projected to plateau.</li>
-</ul>
+<p>Weldon Cooper Center projections show all four primary localities gaining population through 2050, with none leveling off. Chesterfield grows fastest, rising 43% to about 520,000 residents, compared with the 38% growth projected in the 2022 Framework. Hanover (+27%, to 139,000), Henrico (+25%, to 416,000), and Richmond city (+22%, to 276,000) grow more slowly but continue to add residents through 2050.</p>
 </section>
 <section id="older-adults-becoming-larger-share-of-population" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="older-adults-becoming-larger-share-of-population"><span class="header-section-number">1.4</span> Older adults becoming larger share of population</h2>
@@ -399,12 +392,8 @@ Figure&nbsp;1.4: Nearly one in three residents is now 55 or older
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Residents 55 and older make up 30% of the region’s population, and residents 65 and older make up 17%.</strong></li>
-<li>The 25-34 age group is the region’s single largest — prime household-formation years, which converts directly into near-term housing demand.</li>
-<li>Seniors 65+ living alone represent a meaningful share of all households in the four primary localities — a group with distinct needs for smaller, accessible, and lower-maintenance homes.</li>
-<li>Women outnumber men in the 75+ group, so older single-person households are disproportionately older women.</li>
-</ul>
+<p>Residents 55 and older make up 30% of the region’s population, and residents 65 and older make up 17%. The 25-to-34 age group is the largest single cohort. These are prime household-formation years, so the group feeds near-term demand for homes.</p>
+<p>Older residents have different housing needs. About 50,300 households (12% of the total) are residents 65 and older living alone, a group that often needs smaller, more accessible, lower-maintenance homes. Women outnumber men by roughly three to two among residents 75 and older (40,200 to 26,900), so older single-person households are likely to be mostly women.</p>
 </section>
 <section id="median-household-incomes-continue-to-rise" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="median-household-incomes-continue-to-rise"><span class="header-section-number">1.5</span> Median household incomes continue to rise</h2>
@@ -422,13 +411,8 @@ Figure&nbsp;1.5: Households in every locality have seen incomes grow
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Every locality’s median household income rose at least 23 percent since 2019.</strong></li>
-<li>Richmond city’s median rose 37 percent since 2019 — from $47,250 to $64,587 — yet it remains the lowest among the four primary localities.</li>
-<li>The slowest income growth among the four primary localities since 2019 was in Chesterfield (+23%).</li>
-<li>Going back to 2014, every primary locality’s median has risen at least 40% in nominal terms — a full decade of income growth that predates this recent acceleration.</li>
-<li>Each vintage is expressed in its own survey-year dollars, so these changes are nominal; part of the increase reflects inflation.</li>
-</ul>
+<p>Median household income rose at least 23% in every primary locality between 2019 and 2024. Chesterfield had the slowest growth (+23%). Richmond city had the fastest (+37%, from $47,250 to $64,587), but its median is still the lowest of the four.</p>
+<p>The gains extend back further. Since 2014, every locality’s median has risen at least 40%. Each ACS vintage is reported in its own survey-year dollars, so these changes are nominal and partly reflect inflation.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

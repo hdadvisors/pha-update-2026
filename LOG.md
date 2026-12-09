@@ -5,6 +5,25 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-09 (regional chapters: bullets converted to narrative)
+
+**What changed.** The bullet findings in `demand.qmd`, `ownership.qmd`, `rental.qmd`, `gaps.qmd`, and `burden.qmd` are now one to three short paragraphs per figure or table, in the `hda-core:hda-style` report-narrative voice (no contractions, no first person). Callouts are unchanged. The CLAUDE.md narrative rule, the `/new-chapter` skill and its conventions, and PHA-E14 in `.claude/r-standards-audit.md` now describe prose, not bullets. The skill's donor exemplar chapter still has bullets.
+- Typed numbers became inline R where verifiable. Claims the data do not support were dropped: an aging-population cause for low natural change, new deliveries driving vacancy, funders prioritizing 2035 expirations, and buyers locked out by rates.
+- Two H2s were retitled to match the data: rental renter shares ("held steady since 2019 in every locality") and the ownership rates section ("Higher rates and higher prices have compounded since 2020").
+- `gaps.qmd` defines "the core three" (Richmond city, Henrico, Chesterfield) once in the intro. Hanover cannot be isolated in PUMS.
+
+**Defects found in the old bullets and alt text, fixed.**
+- Permits: typed figures were stale. Actual 2022 single-family is 3,028 (not 3,946), the 2022 total peak is 8,832 (not 9,750), and the 2009 low is 1,888 (not 2,186). Multifamily also exceeded single-family in 2019, so "first year in the record" was wrong. `fig-bps-permits` alt text corrected.
+- NHPD is 200 properties, 151 LIHTC, 17,429 LIHTC units (bullets said 201, 152, 17,465). `fig-nhpd-risk` and `fig-psh-mix` alt text corrected.
+- Richmond's severe renter burden did not dip in 2015-19 (29.3% to 29.7%); only the three counties did. Bullet and `fig-severe-trend` alt text corrected.
+- CHAS: renters are more burdened than owners below 80% AMI, not below 100% (owners are higher at 80-100%), and the gap is widest at 30-50% AMI, not at the bottom.
+- Home values: minimum growth since 2019 is 41%, not 33%.
+- `label_percent(accuracy = 0)` rendered "NA" in the rental and burden bullets. Changed to `accuracy = 1`.
+
+**Open.**
+- Rental CoStar figures cover the eight-locality region, while CLAUDE.md says regional chapters use the four primary localities. The prose says "eight-locality".
+- The gaps H2 "Most renters with very low incomes don't have an affordable home" still has a contraction.
+
 ## 2026-12-09 (correction: gaps.qmd sections 1-2 rebuilt on the fact-sheet decomposition)
 
 **Corrects the entry below.** The first build led with the NLIHC-style shortage at 30% and 50% AMI and read as if it contradicted the print fact sheets: Richmond showed a 10,163 shortage at 50% AMI where the sheet prints a 20,210 gap. They are different measures, and the sheets are the authoritative presentation (PHA is satisfied with them), so the chapter was rebuilt on them. The `fig-rental-gap`, `fig-occupancy`, `tbl-gap-locality`, and `tbl-competition` blocks and both callouts are gone.
