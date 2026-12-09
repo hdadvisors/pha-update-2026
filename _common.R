@@ -274,6 +274,74 @@ flag_reliability <- function(df, cv_col = cv) {
 # Apply str_wrap() to the levels of an (ordered) factor — for wrapping axis labels.
 fct_wrap <- function(f, width) fct_relabel(f, ~ str_wrap(., width = width))
 
+# gt table theme for the local summary pages (kbl() stays the style for regional chapters).
+# Apply to a gt object: Noto Sans, thin navy top/bottom rules, tabular numbers, quiet
+# row-group labels, and an optional markdown source note. Background and font color are
+# inherited so the table follows the page theme. `source` takes a _common.R caption helper
+# (e.g. acs_cap("B25003")).
+gt_pha <- function(gt_tbl, source = NULL) {
+  navy <- unname(pha_color("Navy"))
+  muted <- "#5b6b72"
+  out <- gt_tbl |>
+    gt::tab_options(
+      table.width = gt::pct(100),
+      table.font.names = c("Noto Sans", "Segoe UI", "system-ui", "sans-serif"),
+      table.font.size = gt::px(14),
+      table.font.color = "#383c3d",
+      table.background.color = "transparent",
+      table.border.top.style = "solid",
+      table.border.top.width = gt::px(2),
+      table.border.top.color = navy,
+      table.border.bottom.style = "solid",
+      table.border.bottom.width = gt::px(2),
+      table.border.bottom.color = navy,
+      column_labels.font.size = gt::px(12),
+      column_labels.font.weight = "600",
+      column_labels.background.color = "transparent",
+      column_labels.border.top.style = "none",
+      column_labels.border.bottom.width = gt::px(2),
+      column_labels.border.bottom.color = navy,
+      row_group.font.size = gt::px(11),
+      row_group.font.weight = "600",
+      row_group.background.color = "transparent",
+      row_group.border.top.style = "none",
+      row_group.border.bottom.style = "none",
+      table_body.hlines.color = "#dde5e8",
+      table_body.border.bottom.color = navy,
+      data_row.padding = gt::px(6),
+      source_notes.font.size = gt::px(12),
+      source_notes.padding = gt::px(6)
+    ) |>
+    gt::tab_style(
+      style = gt::cell_text(color = muted, transform = "uppercase"),
+      locations = gt::cells_row_groups()
+    ) |>
+    gt::tab_style(
+      style = gt::cell_text(color = muted),
+      locations = gt::cells_column_labels()
+    ) |>
+    gt::tab_style(
+      style = gt::cell_text(align = "left"),
+      locations = gt::cells_source_notes()
+    ) |>
+    gt::opt_css(
+      css = ".gt_table, .gt_table td, .gt_table th { font-variant-numeric: tabular-nums; }",
+      add = TRUE
+    )
+  if (!is.null(source)) out <- gt::tab_source_note(out, gt::md(source))
+  out
+}
+
+# Merge several caption-helper strings into one "**Sources:** a; b; c." line. One input stays
+# singular. `width` (characters) inserts <br> breaks for ggplot captions, which do not auto-wrap;
+# leave NULL for gt source notes, which wrap on their own.
+combine_sources <- function(..., width = NULL) {
+  x <- c(...) |> str_remove("^\\*\\*Sources?:\\*\\* ") |> str_remove("\\.$")
+  out <- paste0("**", if (length(x) > 1) "Sources" else "Source", ":** ", paste(x, collapse = "; "), ".")
+  if (!is.null(width)) out <- str_wrap(out, width) |> str_replace_all("\n", "<br>")
+  out
+}
+
 # CSV export helper (EXECUTION-PLAN §4, §5). Write a tidy CSV to data-out/ alongside every
 # write_rds(), so processed datasets are Azure/PowerBI-ready. Commit policy is enforced by
 # .gitignore via filename, NOT here: name public-source exports plainly (e.g. "acs_tenure");
