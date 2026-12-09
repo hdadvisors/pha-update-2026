@@ -8,6 +8,8 @@
 # Tables: B25070 (gross rent as a percentage of household income, renters),
 #         B25091 (mortgage status by selected monthly owner costs as a
 #         percentage of household income, owners).
+# Note:   Year 2022 (2018-2022 ACS) is pulled but burden.qmd drops it: it overlaps
+#         the 2020-2024 window, so the chapter trends 2014/2019/2024 only.
 # Output: data/acs_burden.rds  (+ data-out/acs_burden.csv)
 
 ## 1. Setup ----

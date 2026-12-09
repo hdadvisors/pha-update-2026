@@ -1,0 +1,337 @@
+geoid,name,tenure,race,race_group,burden,estimate,moe,cv
+51036,Charles City County,Owner,White,White,Not cost-burdened,960,66,4.179331306990881
+51036,Charles City County,Owner,White,White,Cost-burdened,100,38,23.10030395136778
+51036,Charles City County,Owner,White,White,Severely cost-burdened,90,35,23.64066193853428
+51036,Charles City County,Owner,Black,Black,Not cost-burdened,815,85,6.340089880097712
+51036,Charles City County,Owner,Black,Black,Cost-burdened,105,39,22.579244463742942
+51036,Charles City County,Owner,Black,Black,Severely cost-burdened,100,41,24.924012158054712
+51036,Charles City County,Owner,Asian,Asian,Not cost-burdened,4,4,60.790273556231
+51036,Charles City County,Owner,Asian,Asian,Cost-burdened,0,19,NA
+51036,Charles City County,Owner,Asian,Asian,Severely cost-burdened,0,19,NA
+51036,Charles City County,Owner,Hispanic,Hispanic,Not cost-burdened,4,12,182.370820668693
+51036,Charles City County,Owner,Hispanic,Hispanic,Cost-burdened,10,13,79.0273556231003
+51036,Charles City County,Owner,Hispanic,Hispanic,Severely cost-burdened,10,16,97.2644376899696
+51036,Charles City County,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,130,23,10.755202244563947
+51036,Charles City County,Owner,American Indian or Alaska Native,Another race,Cost-burdened,10,14,85.1063829787234
+51036,Charles City County,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,4,4,60.790273556231
+51036,Charles City County,Owner,Pacific Islander,Another race,Not cost-burdened,0,19,NA
+51036,Charles City County,Owner,Pacific Islander,Another race,Cost-burdened,0,19,NA
+51036,Charles City County,Owner,Pacific Islander,Another race,Severely cost-burdened,0,19,NA
+51036,Charles City County,Owner,Other or multiple races,Another race,Not cost-burdened,75,32,25.93718338399189
+51036,Charles City County,Owner,Other or multiple races,Another race,Cost-burdened,4,1,15.19756838905775
+51036,Charles City County,Owner,Other or multiple races,Another race,Severely cost-burdened,4,4,60.790273556231
+51036,Charles City County,Renter,White,White,Not cost-burdened,140,44,19.10551454624403
+51036,Charles City County,Renter,White,White,Cost-burdened,25,17,41.33738601823708
+51036,Charles City County,Renter,White,White,Severely cost-burdened,25,21,51.06382978723404
+51036,Charles City County,Renter,Black,Black,Not cost-burdened,115,40,21.144442976080345
+51036,Charles City County,Renter,Black,Black,Cost-burdened,15,26,105.36980749746706
+51036,Charles City County,Renter,Black,Black,Severely cost-burdened,75,42,34.04255319148936
+51036,Charles City County,Renter,Asian,Asian,Not cost-burdened,0,19,NA
+51036,Charles City County,Renter,Asian,Asian,Cost-burdened,0,19,NA
+51036,Charles City County,Renter,Asian,Asian,Severely cost-burdened,0,19,NA
+51036,Charles City County,Renter,Hispanic,Hispanic,Not cost-burdened,4,12,182.370820668693
+51036,Charles City County,Renter,Hispanic,Hispanic,Cost-burdened,0,19,NA
+51036,Charles City County,Renter,Hispanic,Hispanic,Severely cost-burdened,0,19,NA
+51036,Charles City County,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,10,10,60.790273556231
+51036,Charles City County,Renter,American Indian or Alaska Native,Another race,Cost-burdened,10,13,79.0273556231003
+51036,Charles City County,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,0,19,NA
+51036,Charles City County,Renter,Pacific Islander,Another race,Not cost-burdened,0,19,NA
+51036,Charles City County,Renter,Pacific Islander,Another race,Cost-burdened,0,19,NA
+51036,Charles City County,Renter,Pacific Islander,Another race,Severely cost-burdened,0,19,NA
+51036,Charles City County,Renter,Other or multiple races,Another race,Not cost-burdened,10,15,91.1854103343465
+51036,Charles City County,Renter,Other or multiple races,Another race,Cost-burdened,4,11,167.17325227963528
+51036,Charles City County,Renter,Other or multiple races,Another race,Severely cost-burdened,0,19,NA
+51041,Chesterfield County,Owner,White,White,Not cost-burdened,61525,1110,1.0967444721237938
+51041,Chesterfield County,Owner,White,White,Cost-burdened,6850,684,6.070152863133139
+51041,Chesterfield County,Owner,White,White,Severely cost-burdened,4190,520,7.544377625116974
+51041,Chesterfield County,Owner,Black,Black,Not cost-burdened,14595,836,3.4820602050708542
+51041,Chesterfield County,Owner,Black,Black,Cost-burdened,2805,555,12.028022040537685
+51041,Chesterfield County,Owner,Black,Black,Severely cost-burdened,1805,337,11.349762985290775
+51041,Chesterfield County,Owner,Asian,Asian,Not cost-burdened,2905,307,6.424307738988956
+51041,Chesterfield County,Owner,Asian,Asian,Cost-burdened,460,165,21.80520681908286
+51041,Chesterfield County,Owner,Asian,Asian,Severely cost-burdened,105,55,31.842524243740044
+51041,Chesterfield County,Owner,Hispanic,Hispanic,Not cost-burdened,3960,448,6.877283473028154
+51041,Chesterfield County,Owner,Hispanic,Hispanic,Cost-burdened,900,268,18.101992570077677
+51041,Chesterfield County,Owner,Hispanic,Hispanic,Severely cost-burdened,325,138,25.812485386953472
+51041,Chesterfield County,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,85,66,47.20185946719113
+51041,Chesterfield County,Owner,American Indian or Alaska Native,Another race,Cost-burdened,4,10,151.9756838905775
+51041,Chesterfield County,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,0,31,NA
+51041,Chesterfield County,Owner,Pacific Islander,Another race,Not cost-burdened,65,43,40.21510404489128
+51041,Chesterfield County,Owner,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51041,Chesterfield County,Owner,Pacific Islander,Another race,Severely cost-burdened,0,31,NA
+51041,Chesterfield County,Owner,Other or multiple races,Another race,Not cost-burdened,2335,395,10.28357946668576
+51041,Chesterfield County,Owner,Other or multiple races,Another race,Cost-burdened,200,96,29.17933130699088
+51041,Chesterfield County,Owner,Other or multiple races,Another race,Severely cost-burdened,210,113,32.710956723114776
+51041,Chesterfield County,Renter,White,White,Not cost-burdened,8370,712,5.171167834174011
+51041,Chesterfield County,Renter,White,White,Cost-burdened,3035,418,8.3724330630987
+51041,Chesterfield County,Renter,White,White,Severely cost-burdened,2655,381,8.723575979255747
+51041,Chesterfield County,Renter,Black,Black,Not cost-burdened,4935,604,7.440187482870016
+51041,Chesterfield County,Renter,Black,Black,Cost-burdened,2665,484,11.040334859743266
+51041,Chesterfield County,Renter,Black,Black,Severely cost-burdened,2460,456,11.268440951886722
+51041,Chesterfield County,Renter,Asian,Asian,Not cost-burdened,335,146,26.49367146032754
+51041,Chesterfield County,Renter,Asian,Asian,Cost-burdened,130,71,33.20084171148001
+51041,Chesterfield County,Renter,Asian,Asian,Severely cost-burdened,125,99,48.14589665653495
+51041,Chesterfield County,Renter,Hispanic,Hispanic,Not cost-burdened,2175,377,10.536980749746707
+51041,Chesterfield County,Renter,Hispanic,Hispanic,Cost-burdened,1020,261,15.55515823350617
+51041,Chesterfield County,Renter,Hispanic,Hispanic,Severely cost-burdened,960,241,15.260891590678824
+51041,Chesterfield County,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,30,37,74.97467071935158
+51041,Chesterfield County,Renter,American Indian or Alaska Native,Another race,Cost-burdened,4,10,151.9756838905775
+51041,Chesterfield County,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,0,31,NA
+51041,Chesterfield County,Renter,Pacific Islander,Another race,Not cost-burdened,0,31,NA
+51041,Chesterfield County,Renter,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51041,Chesterfield County,Renter,Pacific Islander,Another race,Severely cost-burdened,0,31,NA
+51041,Chesterfield County,Renter,Other or multiple races,Another race,Not cost-burdened,550,228,25.20033158331031
+51041,Chesterfield County,Renter,Other or multiple races,Another race,Cost-burdened,115,86,45.460552398572744
+51041,Chesterfield County,Renter,Other or multiple races,Another race,Severely cost-burdened,220,148,40.89527493782813
+51075,Goochland County,Owner,White,White,Not cost-burdened,5780,346,3.6390025346809565
+51075,Goochland County,Owner,White,White,Cost-burdened,740,232,19.058572250061612
+51075,Goochland County,Owner,White,White,Severely cost-burdened,410,150,22.24034398398695
+51075,Goochland County,Owner,Black,Black,Not cost-burdened,780,127,9.897903514924792
+51075,Goochland County,Owner,Black,Black,Cost-burdened,100,60,36.474164133738604
+51075,Goochland County,Owner,Black,Black,Severely cost-burdened,55,62,68.52721746338769
+51075,Goochland County,Owner,Asian,Asian,Not cost-burdened,55,61,67.42193976236528
+51075,Goochland County,Owner,Asian,Asian,Cost-burdened,45,53,71.59743329956095
+51075,Goochland County,Owner,Asian,Asian,Severely cost-burdened,0,25,NA
+51075,Goochland County,Owner,Hispanic,Hispanic,Not cost-burdened,195,99,30.862754267009585
+51075,Goochland County,Owner,Hispanic,Hispanic,Cost-burdened,0,25,NA
+51075,Goochland County,Owner,Hispanic,Hispanic,Severely cost-burdened,0,25,NA
+51075,Goochland County,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,4,6,91.1854103343465
+51075,Goochland County,Owner,American Indian or Alaska Native,Another race,Cost-burdened,0,25,NA
+51075,Goochland County,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,0,25,NA
+51075,Goochland County,Owner,Pacific Islander,Another race,Not cost-burdened,0,25,NA
+51075,Goochland County,Owner,Pacific Islander,Another race,Cost-burdened,0,25,NA
+51075,Goochland County,Owner,Pacific Islander,Another race,Severely cost-burdened,0,25,NA
+51075,Goochland County,Owner,Other or multiple races,Another race,Not cost-burdened,60,46,46.605876393110435
+51075,Goochland County,Owner,Other or multiple races,Another race,Cost-burdened,20,31,94.22492401215806
+51075,Goochland County,Owner,Other or multiple races,Another race,Severely cost-burdened,0,25,NA
+51075,Goochland County,Renter,White,White,Not cost-burdened,635,148,14.168441710743604
+51075,Goochland County,Renter,White,White,Cost-burdened,235,116,30.007113755416153
+51075,Goochland County,Renter,White,White,Severely cost-burdened,95,67,42.87314029755239
+51075,Goochland County,Renter,Black,Black,Not cost-burdened,210,114,33.00043421623969
+51075,Goochland County,Renter,Black,Black,Cost-burdened,60,48,48.632218844984806
+51075,Goochland County,Renter,Black,Black,Severely cost-burdened,60,64,64.84295845997974
+51075,Goochland County,Renter,Asian,Asian,Not cost-burdened,10,23,139.8176291793313
+51075,Goochland County,Renter,Asian,Asian,Cost-burdened,0,25,NA
+51075,Goochland County,Renter,Asian,Asian,Severely cost-burdened,20,37,112.46200607902736
+51075,Goochland County,Renter,Hispanic,Hispanic,Not cost-burdened,45,45,60.790273556231
+51075,Goochland County,Renter,Hispanic,Hispanic,Cost-burdened,10,16,97.2644376899696
+51075,Goochland County,Renter,Hispanic,Hispanic,Severely cost-burdened,0,25,NA
+51075,Goochland County,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,0,25,NA
+51075,Goochland County,Renter,American Indian or Alaska Native,Another race,Cost-burdened,0,25,NA
+51075,Goochland County,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,0,25,NA
+51075,Goochland County,Renter,Pacific Islander,Another race,Not cost-burdened,0,25,NA
+51075,Goochland County,Renter,Pacific Islander,Another race,Cost-burdened,0,25,NA
+51075,Goochland County,Renter,Pacific Islander,Another race,Severely cost-burdened,0,25,NA
+51075,Goochland County,Renter,Other or multiple races,Another race,Not cost-burdened,40,63,95.74468085106383
+51075,Goochland County,Renter,Other or multiple races,Another race,Cost-burdened,45,62,83.75548801080716
+51075,Goochland County,Renter,Other or multiple races,Another race,Severely cost-burdened,0,25,NA
+51085,Hanover County,Owner,White,White,Not cost-burdened,25530,646,1.5382106038905299
+51085,Hanover County,Owner,White,White,Cost-burdened,2530,353,8.481804966541322
+51085,Hanover County,Owner,White,White,Severely cost-burdened,1410,272,11.726918019358038
+51085,Hanover County,Owner,Black,Black,Not cost-burdened,2050,252,7.4727555786196165
+51085,Hanover County,Owner,Black,Black,Cost-burdened,435,176,24.595604933095764
+51085,Hanover County,Owner,Black,Black,Severely cost-burdened,250,132,32.097264437689965
+51085,Hanover County,Owner,Asian,Asian,Not cost-burdened,275,68,15.031776733904396
+51085,Hanover County,Owner,Asian,Asian,Cost-burdened,65,46,43.020808978255786
+51085,Hanover County,Owner,Asian,Asian,Severely cost-burdened,50,53,64.43768996960486
+51085,Hanover County,Owner,Hispanic,Hispanic,Not cost-burdened,725,237,19.872130803898962
+51085,Hanover County,Owner,Hispanic,Hispanic,Cost-burdened,30,33,66.8693009118541
+51085,Hanover County,Owner,Hispanic,Hispanic,Severely cost-burdened,30,38,77.00101317122594
+51085,Hanover County,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,40,33,50.15197568389057
+51085,Hanover County,Owner,American Indian or Alaska Native,Another race,Cost-burdened,20,31,94.22492401215806
+51085,Hanover County,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,10,16,97.2644376899696
+51085,Hanover County,Owner,Pacific Islander,Another race,Not cost-burdened,20,28,85.1063829787234
+51085,Hanover County,Owner,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51085,Hanover County,Owner,Pacific Islander,Another race,Severely cost-burdened,0,31,NA
+51085,Hanover County,Owner,Other or multiple races,Another race,Not cost-burdened,660,218,20.07921156857327
+51085,Hanover County,Owner,Other or multiple races,Another race,Cost-burdened,70,44,38.21102909248806
+51085,Hanover County,Owner,Other or multiple races,Another race,Severely cost-burdened,70,68,59.05340859748155
+51085,Hanover County,Renter,White,White,Not cost-burdened,3575,402,6.835717474015346
+51085,Hanover County,Renter,White,White,Cost-burdened,720,199,16.80175616345829
+51085,Hanover County,Renter,White,White,Severely cost-burdened,1050,247,14.300188160370531
+51085,Hanover County,Renter,Black,Black,Not cost-burdened,320,137,26.0258358662614
+51085,Hanover County,Renter,Black,Black,Cost-burdened,140,71,30.82935301780287
+51085,Hanover County,Renter,Black,Black,Severely cost-burdened,335,131,23.771718913033617
+51085,Hanover County,Renter,Asian,Asian,Not cost-burdened,30,39,79.0273556231003
+51085,Hanover County,Renter,Asian,Asian,Cost-burdened,65,61,57.04933364507833
+51085,Hanover County,Renter,Asian,Asian,Severely cost-burdened,0,31,NA
+51085,Hanover County,Renter,Hispanic,Hispanic,Not cost-burdened,85,53,37.904523511532275
+51085,Hanover County,Renter,Hispanic,Hispanic,Cost-burdened,215,146,41.280836926556866
+51085,Hanover County,Renter,Hispanic,Hispanic,Severely cost-burdened,115,105,55.50416281221092
+51085,Hanover County,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,0,31,NA
+51085,Hanover County,Renter,American Indian or Alaska Native,Another race,Cost-burdened,0,31,NA
+51085,Hanover County,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,30,45,91.1854103343465
+51085,Hanover County,Renter,Pacific Islander,Another race,Not cost-burdened,0,31,NA
+51085,Hanover County,Renter,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51085,Hanover County,Renter,Pacific Islander,Another race,Severely cost-burdened,0,31,NA
+51085,Hanover County,Renter,Other or multiple races,Another race,Not cost-burdened,185,145,47.64643062515403
+51085,Hanover County,Renter,Other or multiple races,Another race,Cost-burdened,70,63,54.71124620060791
+51085,Hanover County,Renter,Other or multiple races,Another race,Severely cost-burdened,15,28,113.47517730496455
+51087,Henrico County,Owner,White,White,Not cost-burdened,46560,1174,1.5328131691369242
+51087,Henrico County,Owner,White,White,Cost-burdened,4820,558,7.037546191779439
+51087,Henrico County,Owner,White,White,Severely cost-burdened,3005,385,7.788437710199313
+51087,Henrico County,Owner,Black,Black,Not cost-burdened,15215,827,3.304210071048507
+51087,Henrico County,Owner,Black,Black,Cost-burdened,2975,504,10.29858752011443
+51087,Henrico County,Owner,Black,Black,Severely cost-burdened,2395,607,15.406971210284851
+51087,Henrico County,Owner,Asian,Asian,Not cost-burdened,5335,463,5.2757069646738435
+51087,Henrico County,Owner,Asian,Asian,Cost-burdened,740,193,15.854760535611598
+51087,Henrico County,Owner,Asian,Asian,Severely cost-burdened,400,168,25.53191489361702
+51087,Henrico County,Owner,Hispanic,Hispanic,Not cost-burdened,2050,334,9.904366520868857
+51087,Henrico County,Owner,Hispanic,Hispanic,Cost-burdened,260,128,29.927519289221415
+51087,Henrico County,Owner,Hispanic,Hispanic,Severely cost-burdened,150,84,34.04255319148936
+51087,Henrico County,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,75,53,42.958459979736574
+51087,Henrico County,Owner,American Indian or Alaska Native,Another race,Cost-burdened,4,9,136.77811550151975
+51087,Henrico County,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,0,31,NA
+51087,Henrico County,Owner,Pacific Islander,Another race,Not cost-burdened,45,49,66.19385342789597
+51087,Henrico County,Owner,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51087,Henrico County,Owner,Pacific Islander,Another race,Severely cost-burdened,25,43,104.55927051671732
+51087,Henrico County,Owner,Other or multiple races,Another race,Not cost-burdened,1540,317,12.513322543717681
+51087,Henrico County,Owner,Other or multiple races,Another race,Cost-burdened,275,158,34.92677535230727
+51087,Henrico County,Owner,Other or multiple races,Another race,Severely cost-burdened,135,88,39.62625239220984
+51087,Henrico County,Renter,White,White,Not cost-burdened,10885,900,5.0262973082781714
+51087,Henrico County,Renter,White,White,Cost-burdened,4510,471,6.348607282701729
+51087,Henrico County,Renter,White,White,Severely cost-burdened,4465,560,7.624312024969622
+51087,Henrico County,Renter,Black,Black,Not cost-burdened,8660,951,6.675698631867862
+51087,Henrico County,Renter,Black,Black,Cost-burdened,5540,701,7.692054469840783
+51087,Henrico County,Renter,Black,Black,Severely cost-burdened,4210,622,8.981365831823203
+51087,Henrico County,Renter,Asian,Asian,Not cost-burdened,2825,410,8.822659170992818
+51087,Henrico County,Renter,Asian,Asian,Cost-burdened,410,157,23.278226703239678
+51087,Henrico County,Renter,Asian,Asian,Severely cost-burdened,255,111,26.46164848918291
+51087,Henrico County,Renter,Hispanic,Hispanic,Not cost-burdened,1490,368,15.013973603149669
+51087,Henrico County,Renter,Hispanic,Hispanic,Cost-burdened,940,260,16.814330983638364
+51087,Henrico County,Renter,Hispanic,Hispanic,Severely cost-burdened,1050,281,16.268635113619915
+51087,Henrico County,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,10,15,91.1854103343465
+51087,Henrico County,Renter,American Indian or Alaska Native,Another race,Cost-burdened,4,2,30.3951367781155
+51087,Henrico County,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,0,31,NA
+51087,Henrico County,Renter,Pacific Islander,Another race,Not cost-burdened,0,31,NA
+51087,Henrico County,Renter,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51087,Henrico County,Renter,Pacific Islander,Another race,Severely cost-burdened,0,31,NA
+51087,Henrico County,Renter,Other or multiple races,Another race,Not cost-burdened,920,268,17.708470992467294
+51087,Henrico County,Renter,Other or multiple races,Another race,Cost-burdened,520,254,29.693710544774376
+51087,Henrico County,Renter,Other or multiple races,Another race,Severely cost-burdened,340,141,25.210084033613445
+51127,New Kent County,Owner,White,White,Not cost-burdened,5110,337,4.009065007524431
+51127,New Kent County,Owner,White,White,Cost-burdened,645,191,18.00146085153507
+51127,New Kent County,Owner,White,White,Severely cost-burdened,455,166,22.178429473262298
+51127,New Kent County,Owner,Black,Black,Not cost-burdened,905,212,14.240373473945825
+51127,New Kent County,Owner,Black,Black,Cost-burdened,105,72,41.68475900998697
+51127,New Kent County,Owner,Black,Black,Severely cost-burdened,60,63,63.829787234042556
+51127,New Kent County,Owner,Asian,Asian,Not cost-burdened,30,34,68.89564336372848
+51127,New Kent County,Owner,Asian,Asian,Cost-burdened,0,25,NA
+51127,New Kent County,Owner,Asian,Asian,Severely cost-burdened,10,17,103.34346504559271
+51127,New Kent County,Owner,Hispanic,Hispanic,Not cost-burdened,145,98,41.08584005869405
+51127,New Kent County,Owner,Hispanic,Hispanic,Cost-burdened,75,108,87.53799392097264
+51127,New Kent County,Owner,Hispanic,Hispanic,Severely cost-burdened,40,63,95.74468085106383
+51127,New Kent County,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,30,30,60.790273556231014
+51127,New Kent County,Owner,American Indian or Alaska Native,Another race,Cost-burdened,25,44,106.99088145896658
+51127,New Kent County,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,4,5,75.98784194528875
+51127,New Kent County,Owner,Pacific Islander,Another race,Not cost-burdened,0,25,NA
+51127,New Kent County,Owner,Pacific Islander,Another race,Cost-burdened,0,25,NA
+51127,New Kent County,Owner,Pacific Islander,Another race,Severely cost-burdened,0,25,NA
+51127,New Kent County,Owner,Other or multiple races,Another race,Not cost-burdened,280,175,37.993920972644375
+51127,New Kent County,Owner,Other or multiple races,Another race,Cost-burdened,90,102,68.89564336372848
+51127,New Kent County,Owner,Other or multiple races,Another race,Severely cost-burdened,0,25,NA
+51127,New Kent County,Renter,White,White,Not cost-burdened,355,134,22.946187764887192
+51127,New Kent County,Renter,White,White,Cost-burdened,160,108,41.03343465045593
+51127,New Kent County,Renter,White,White,Severely cost-burdened,75,51,41.33738601823708
+51127,New Kent County,Renter,Black,Black,Not cost-burdened,25,28,68.08510638297872
+51127,New Kent County,Renter,Black,Black,Cost-burdened,0,25,NA
+51127,New Kent County,Renter,Black,Black,Severely cost-burdened,0,25,NA
+51127,New Kent County,Renter,Asian,Asian,Not cost-burdened,0,25,NA
+51127,New Kent County,Renter,Asian,Asian,Cost-burdened,0,25,NA
+51127,New Kent County,Renter,Asian,Asian,Severely cost-burdened,0,25,NA
+51127,New Kent County,Renter,Hispanic,Hispanic,Not cost-burdened,0,25,NA
+51127,New Kent County,Renter,Hispanic,Hispanic,Cost-burdened,10,28,170.2127659574468
+51127,New Kent County,Renter,Hispanic,Hispanic,Severely cost-burdened,35,124,215.37125488493268
+51127,New Kent County,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,0,25,NA
+51127,New Kent County,Renter,American Indian or Alaska Native,Another race,Cost-burdened,0,25,NA
+51127,New Kent County,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,0,25,NA
+51127,New Kent County,Renter,Pacific Islander,Another race,Not cost-burdened,0,25,NA
+51127,New Kent County,Renter,Pacific Islander,Another race,Cost-burdened,0,25,NA
+51127,New Kent County,Renter,Pacific Islander,Another race,Severely cost-burdened,0,25,NA
+51127,New Kent County,Renter,Other or multiple races,Another race,Not cost-burdened,0,25,NA
+51127,New Kent County,Renter,Other or multiple races,Another race,Cost-burdened,0,25,NA
+51127,New Kent County,Renter,Other or multiple races,Another race,Severely cost-burdened,0,25,NA
+51145,Powhatan County,Owner,White,White,Not cost-burdened,8165,451,3.3577971064127596
+51145,Powhatan County,Owner,White,White,Cost-burdened,525,196,22.69503546099291
+51145,Powhatan County,Owner,White,White,Severely cost-burdened,395,180,27.701896810434377
+51145,Powhatan County,Owner,Black,Black,Not cost-burdened,335,97,17.60195980583405
+51145,Powhatan County,Owner,Black,Black,Cost-burdened,130,87,40.68272153378537
+51145,Powhatan County,Owner,Black,Black,Severely cost-burdened,10,20,121.580547112462
+51145,Powhatan County,Owner,Asian,Asian,Not cost-burdened,15,28,113.47517730496455
+51145,Powhatan County,Owner,Asian,Asian,Cost-burdened,0,28,NA
+51145,Powhatan County,Owner,Asian,Asian,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Owner,Hispanic,Hispanic,Not cost-burdened,70,77,66.86930091185411
+51145,Powhatan County,Owner,Hispanic,Hispanic,Cost-burdened,30,50,101.31712259371832
+51145,Powhatan County,Owner,Hispanic,Hispanic,Severely cost-burdened,10,22,133.7386018237082
+51145,Powhatan County,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,10,19,115.50151975683892
+51145,Powhatan County,Owner,American Indian or Alaska Native,Another race,Cost-burdened,0,28,NA
+51145,Powhatan County,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Owner,Pacific Islander,Another race,Not cost-burdened,0,28,NA
+51145,Powhatan County,Owner,Pacific Islander,Another race,Cost-burdened,0,28,NA
+51145,Powhatan County,Owner,Pacific Islander,Another race,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Owner,Other or multiple races,Another race,Not cost-burdened,250,156,37.933130699088146
+51145,Powhatan County,Owner,Other or multiple races,Another race,Cost-burdened,80,85,64.58966565349544
+51145,Powhatan County,Owner,Other or multiple races,Another race,Severely cost-burdened,4,5,75.98784194528875
+51145,Powhatan County,Renter,White,White,Not cost-burdened,465,204,26.669281302088443
+51145,Powhatan County,Renter,White,White,Cost-burdened,75,59,47.82168186423505
+51145,Powhatan County,Renter,White,White,Severely cost-burdened,130,80,37.40939911152677
+51145,Powhatan County,Renter,Black,Black,Not cost-burdened,80,54,41.03343465045593
+51145,Powhatan County,Renter,Black,Black,Cost-burdened,110,94,51.94805194805194
+51145,Powhatan County,Renter,Black,Black,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Asian,Asian,Not cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Asian,Asian,Cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Asian,Asian,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Hispanic,Hispanic,Not cost-burdened,105,80,46.31639889998552
+51145,Powhatan County,Renter,Hispanic,Hispanic,Cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Hispanic,Hispanic,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,0,28,NA
+51145,Powhatan County,Renter,American Indian or Alaska Native,Another race,Cost-burdened,0,28,NA
+51145,Powhatan County,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Pacific Islander,Another race,Not cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Pacific Islander,Another race,Cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Pacific Islander,Another race,Severely cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Other or multiple races,Another race,Not cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Other or multiple races,Another race,Cost-burdened,0,28,NA
+51145,Powhatan County,Renter,Other or multiple races,Another race,Severely cost-burdened,0,28,NA
+51760,Richmond city,Owner,White,White,Not cost-burdened,21025,665,1.9227363574265692
+51760,Richmond city,Owner,White,White,Cost-burdened,2660,401,9.16424800603332
+51760,Richmond city,Owner,White,White,Severely cost-burdened,2050,384,11.38705611980132
+51760,Richmond city,Owner,Black,Black,Not cost-burdened,9400,664,4.294121451206104
+51760,Richmond city,Owner,Black,Black,Cost-burdened,2570,428,10.123827658391777
+51760,Richmond city,Owner,Black,Black,Severely cost-burdened,2440,493,12.282624943943395
+51760,Richmond city,Owner,Asian,Asian,Not cost-burdened,435,108,15.092757572581492
+51760,Richmond city,Owner,Asian,Asian,Cost-burdened,135,75,33.77237419790611
+51760,Richmond city,Owner,Asian,Asian,Severely cost-burdened,85,52,37.189343822635436
+51760,Richmond city,Owner,Hispanic,Hispanic,Not cost-burdened,880,253,17.477203647416413
+51760,Richmond city,Owner,Hispanic,Hispanic,Cost-burdened,165,82,30.21092382794511
+51760,Richmond city,Owner,Hispanic,Hispanic,Severely cost-burdened,155,76,29.80684380821649
+51760,Richmond city,Owner,American Indian or Alaska Native,Another race,Not cost-burdened,10,14,85.1063829787234
+51760,Richmond city,Owner,American Indian or Alaska Native,Another race,Cost-burdened,15,26,105.36980749746706
+51760,Richmond city,Owner,American Indian or Alaska Native,Another race,Severely cost-burdened,10,17,103.34346504559271
+51760,Richmond city,Owner,Pacific Islander,Another race,Not cost-burdened,0,31,NA
+51760,Richmond city,Owner,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51760,Richmond city,Owner,Pacific Islander,Another race,Severely cost-burdened,0,31,NA
+51760,Richmond city,Owner,Other or multiple races,Another race,Not cost-burdened,935,192,12.483136388017488
+51760,Richmond city,Owner,Other or multiple races,Another race,Cost-burdened,140,89,38.64524533217542
+51760,Richmond city,Owner,Other or multiple races,Another race,Severely cost-burdened,195,120,37.409399111526774
+51760,Richmond city,Renter,White,White,Not cost-burdened,12720,775,3.703809906138288
+51760,Richmond city,Renter,White,White,Cost-burdened,5025,561,6.78673501791952
+51760,Richmond city,Renter,White,White,Severely cost-burdened,4825,527,6.6396837645873035
+51760,Richmond city,Renter,Black,Black,Not cost-burdened,11040,898,4.944716091802124
+51760,Richmond city,Renter,Black,Black,Cost-burdened,6715,710,6.427564292617127
+51760,Richmond city,Renter,Black,Black,Severely cost-burdened,8115,836,6.262559296735566
+51760,Richmond city,Renter,Asian,Asian,Not cost-burdened,540,158,17.786783744230554
+51760,Richmond city,Renter,Asian,Asian,Cost-burdened,200,85,25.835866261398177
+51760,Richmond city,Renter,Asian,Asian,Severely cost-burdened,255,101,24.077716192860123
+51760,Richmond city,Renter,Hispanic,Hispanic,Not cost-burdened,2045,265,7.877468211443138
+51760,Richmond city,Renter,Hispanic,Hispanic,Cost-burdened,800,194,14.741641337386016
+51760,Richmond city,Renter,Hispanic,Hispanic,Severely cost-burdened,760,215,17.19724844024956
+51760,Richmond city,Renter,American Indian or Alaska Native,Another race,Not cost-burdened,45,38,51.334008780817285
+51760,Richmond city,Renter,American Indian or Alaska Native,Another race,Cost-burdened,0,31,NA
+51760,Richmond city,Renter,American Indian or Alaska Native,Another race,Severely cost-burdened,40,38,57.75075987841946
+51760,Richmond city,Renter,Pacific Islander,Another race,Not cost-burdened,25,38,92.401215805471125
+51760,Richmond city,Renter,Pacific Islander,Another race,Cost-burdened,0,31,NA
+51760,Richmond city,Renter,Pacific Islander,Another race,Severely cost-burdened,0,31,NA
+51760,Richmond city,Renter,Other or multiple races,Another race,Not cost-burdened,1215,289,14.4595794713998
+51760,Richmond city,Renter,Other or multiple races,Another race,Cost-burdened,880,252,17.40812379110252
+51760,Richmond city,Renter,Other or multiple races,Another race,Severely cost-burdened,650,201,18.798223053542205

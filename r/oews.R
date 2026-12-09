@@ -1,10 +1,10 @@
 # oews.R ----
-# What:   BLS OEWS 2024 wage data for the Richmond MSA. Annual median and
+# What:   BLS OEWS May 2025 wage data for the Richmond MSA. Annual median and
 #         percentile wages by occupation, cross-industry. The wage columns
 #         feed r/affordcalc.R's income_needed / max_affordable functions via
 #         downstream scripts (e.g. gaps.R) -- join on annual_wage_median as
 #         the annual household income input.
-# Source: BLS Occupational Employment and Wage Statistics (OEWS), May 2024
+# Source: BLS Occupational Employment and Wage Statistics (OEWS), May 2025
 #         release, MSA-level file (manual download).
 #         File: data/raw/oews/MSA_M2025_dl.xlsx
 #         All 621 rows in this file are Richmond MSA (area = "40060",

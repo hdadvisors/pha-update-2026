@@ -218,7 +218,7 @@ lihtc_cap <- function() {
 }
 
 # Wage affordability (OEWS only this cycle; QCEW omitted — EXECUTION-PLAN §7).
-oews_cap <- function(year = 2024) {
+oews_cap <- function(year = 2025) {
   paste0(
     "**Source:** U.S. Bureau of Labor Statistics, Occupational Employment and Wage ",
     "Statistics (OEWS), ",
