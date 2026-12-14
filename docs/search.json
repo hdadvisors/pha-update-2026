@@ -210,8 +210,8 @@
     "objectID": "rental.html#nearly-30-percent-of-the-regions-assisted-units-expire-within-a-decade",
     "href": "rental.html#nearly-30-percent-of-the-regions-assisted-units-expire-within-a-decade",
     "title": "3  Rental market",
-    "section": "3.4 Nearly 30 percent of the region’s assisted units expire within a decade",
-    "text": "3.4 Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\n\n\n\nFigure 3.4: Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\nAbout 6,491 of the region’s 22,745 active assisted units (29%) carry subsidies that expire by 2035. Richmond city and Henrico hold most of the tracked properties in the four primary localities, and Chesterfield and Hanover have smaller inventories.\nThree-quarters of tracked properties (151 of 200) are LIHTC-financed, holding 17,429 units. The LIHTC affordability period can lapse independently of the subsidy end date tracked here, a second layer of risk that the figure does not capture. Another 3,336 units carry no listed subsidy end date. These are mostly public housing and HOME-assisted properties, whose affordability commitments do not lapse the same way project-based subsidies do.",
+    "section": "3.6 Nearly 30 percent of the region’s assisted units expire within a decade",
+    "text": "3.6 Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\n\n\n\nFigure 3.6: Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\nAbout 6,491 of the region’s 22,745 active assisted units (29%) carry subsidies that expire by 2035. Richmond city and Henrico hold most of the tracked properties in the four primary localities, and Chesterfield and Hanover have smaller inventories.\nThree-quarters of tracked properties (151 of 200) are LIHTC-financed, holding 17,429 units. The LIHTC affordability period can lapse independently of the subsidy end date tracked here, a second layer of risk that the figure does not capture. Another 3,336 units carry no listed subsidy end date. These are mostly public housing and HOME-assisted properties, whose affordability commitments do not lapse the same way project-based subsidies do.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
@@ -221,8 +221,8 @@
     "objectID": "rental.html#housing-choice-vouchers-grew-as-public-housing-kept-shrinking",
     "href": "rental.html#housing-choice-vouchers-grew-as-public-housing-kept-shrinking",
     "title": "3  Rental market",
-    "section": "3.5 Housing Choice Vouchers grew as public housing kept shrinking",
-    "text": "3.5 Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\n\n\n\nFigure 3.5: Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\nHousing Choice Vouchers grew 16% since 2020, from 5,879 to 6,795 units, while public housing fell 13%, from 3,706 to 3,226. Assistance is shifting from public housing toward tenant-based vouchers. Voucher utilization slipped from 91% in 2020 to 87% in 2024, so the supply grew but a slightly larger share sat unused at any given time.\nProject-based Section 8 (5,763 units in 2024) and the small senior-designated 202/PRAC and disability-designated 811/PRAC programs (222 and 69 units) have stayed essentially flat since 2020. Richmond city and Henrico hold most of the assisted units in the four primary localities.\n\n\n\n\n\n\nNoteTo be added\n\n\n\nSubmarket rents and vacancy. Submarket-level asking rent, vacancy, and new-construction rent detail, extending the regional trend above.",
+    "section": "3.7 Housing Choice Vouchers grew as public housing kept shrinking",
+    "text": "3.7 Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\n\n\n\nFigure 3.7: Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\nHousing Choice Vouchers grew 16% since 2020, from 5,879 to 6,795 units, while public housing fell 13%, from 3,706 to 3,226. Assistance is shifting from public housing toward tenant-based vouchers. Voucher utilization slipped from 91% in 2020 to 87% in 2024, so the supply grew but a slightly larger share sat unused at any given time.\nProject-based Section 8 (5,763 units in 2024) and the small senior-designated 202/PRAC and disability-designated 811/PRAC programs (222 and 69 units) have stayed essentially flat since 2020. Richmond city and Henrico hold most of the assisted units in the four primary localities.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
@@ -743,6 +743,28 @@
     "crumbs": [
       "Local Summaries",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>City of Richmond</span>"
+    ]
+  },
+  {
+    "objectID": "rental.html#asking-rents-rose-in-every-submarket-with-the-largest-dollar-gains-outside-richmond-city",
+    "href": "rental.html#asking-rents-rose-in-every-submarket-with-the-largest-dollar-gains-outside-richmond-city",
+    "title": "3  Rental market",
+    "section": "3.4 Asking rents rose in every submarket, with the largest dollar gains outside Richmond city",
+    "text": "3.4 Asking rents rose in every submarket, with the largest dollar gains outside Richmond city\n\n\n\n\n\n\n\n\nFigure 3.4: Asking rents rose in every submarket, with the largest dollar gains outside Richmond city\n\n\n\n\n\nAsking rent rose in all ten submarkets between 2016 and 2026 Q2. The gains ran from $263 a unit in the East End to $637 in Midlothian. The five submarkets outside Richmond city gained $476 to $637, while the five Richmond city submarkets gained $263 to $433.\nIn 2026 Q2, asking rents ranged from $1,256 in Northside to $1,863 in the West End. The West End and Midlothian were the two highest-rent submarkets of the ten.",
+    "crumbs": [
+      "Regional Findings",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
+    ]
+  },
+  {
+    "objectID": "rental.html#since-2022-asking-rents-grew-fastest-in-hanover-and-eastern-henrico",
+    "href": "rental.html#since-2022-asking-rents-grew-fastest-in-hanover-and-eastern-henrico",
+    "title": "3  Rental market",
+    "section": "3.5 Since 2022, asking rents grew fastest in Hanover and Eastern Henrico",
+    "text": "3.5 Since 2022, asking rents grew fastest in Hanover and Eastern Henrico\n\n\n\n\n\n\n\n\nFigure 3.5: Since 2022, asking rents grew fastest in Hanover and Eastern Henrico\n\n\n\n\n\nHanover County (21.7%) and Eastern Henrico (19.6%) grew fastest from 2022 Q1 to 2026 Q2. Western Henrico (8.5%) grew slowest of the ten. For comparison, the eight-locality regional average rose 11.3% over the same period.\nWithin Richmond city, the West End (14.0%) and South Richmond (13.1%) grew fastest, while Northside, Downtown, and the East End grew 8.7% to 9.7%. In Chesterfield, the Chesterfield County submarket (13.9%) outpaced Midlothian (11.0%).\n\n\n\n\n\n\nNoteAbout the submarkets\n\n\n\nCoStar submarkets do not follow locality lines. Richmond city is split into five submarkets, Henrico into two, and Hanover County is a single submarket. The Chesterfield County submarket excludes the Matoaca and Ettrick areas, which CoStar places in the Petersburg submarket, so the Chesterfield County and Midlothian submarkets together do not cover all of Chesterfield County. Submarkets outside the four primary localities are not shown.",
+    "crumbs": [
+      "Regional Findings",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
     ]
   }
 ]

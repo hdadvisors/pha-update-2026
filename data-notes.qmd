@@ -27,7 +27,7 @@ The table below lists each source, the vintage used this cycle, and its current 
 | HUD Income Limits | FY2026 | huduser.gov download | Loaded — household-size income limits at 30/50/80% for the region's HUD area, extended to 100/120% (`r/hud_ami.R`) |
 | BLS OEWS wages | Latest release (May 2025 files), Richmond MSA | Manual download | Processed (`r/oews.R`); used in the cost burden chapter |
 | Bright MLS for-sale market | Monthly summary exports, nominal dollars | Manual export by HDAdvisors | Monthly median price series loaded; transaction-level detail pending |
-| CoStar multifamily market | Quarterly, Richmond market | Manual export by HDAdvisors | Regional asking rent and vacancy loaded; submarket detail pending |
+| CoStar multifamily market | Quarterly, Richmond market | Manual export by HDAdvisors | Regional and submarket asking rent loaded (10 submarkets in the four primary localities); submarket vacancy and new-construction detail pending |
 | Building Permits Survey (BPS) | 2000–2025 annual | census.gov file server | Loaded |
 | FRED 30-year mortgage rate (PMMS) | Weekly, resampled to monthly, 2000–present | FRED API (`fredr`) | Loaded |
 | National Housing Preservation Database (NHPD) | Latest Virginia extract | NHPD account download | Loaded |

@@ -32,7 +32,8 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 - [x] `gaps.qmd` sections 1-2 — built 2026-12-09 on the fact-sheet decomposition (`r/pums/pums_gap_sheet.R` → `data/pums_gap_sheet.rds`; matches all 24 printed components for Richmond, Henrico, Chesterfield). Rendered and checked with `quarto render gaps.qmd`. Sections 3-4 still carry the old kbl/preliminary draft.
 - [ ] Confirm the fact sheets' residual-identity assumption (every not-burdened renter at or below 50% AMI sits inside the available set) before reusing the wording for other localities — see LOG.md 2026-12-09.
 - [ ] `ownership.qmd` — "Sales inventory and months of supply" callout, depends on an active-listings source.
-- [ ] `rental.qmd` — "Submarket rents and vacancy" callout, needs CoStar submarket-level detail.
+- [x] `rental.qmd` — submarket asking-rent figures built 2026-12-14 (`r/costar_submarkets.R` → `data/costar_submarkets.rds`): rent levels by locality panel, and change since 2022 Q1. Not yet rendered in the book.
+- [ ] CLAUDE.md says `costar_*`/`mls_*` exports stay private per `.gitignore`, but `.gitignore` now commits all of `data/` and `data-out/` (commit a9b4bb5). The repo is public, so `data-out/costar_*.csv` would publish CoStar data on push. Decide before pushing: restore the ignore rule or accept the exposure.
 - [x] `burden.qmd` — finished 2026-12-09: NA period labels fixed, CHAS Table 9 race section (`r/chas_race.R`), OEWS rent-by-wage section, typed numbers moved to inline R, closing summary. No "Since 2022" callout on the locality, AMI, race, or wage sections (no comparable 2022 baseline). Mortgage delinquency dropped as out of scope.
 - [ ] `r/affordcalc.R`'s ownership assumptions (10% down, 30-year term, 1.0% property tax, \$1,500/year insurance, no PMI) are explicit placeholders — need PHA review before treating as final.
 
