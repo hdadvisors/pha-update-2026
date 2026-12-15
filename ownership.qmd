@@ -106,37 +106,71 @@ The four core localities are `r label_percent(accuracy = 0.1)(owner_share_24)` o
 
 Richmond city (43.5%) remains the region's only majority-renter locality. Hanover (82.1%) has the highest owner share of the four.
 
-## Racial homeownership gap remains high across region
+## Racial homeownership gaps persist, narrowing for some groups
 
 ```{r}
 #| label: fig-owner-race
-#| fig-cap: "Racial homeownership gap remains high across region"
-#| fig-alt: "Horizontal bar chart of the 2024 homeownership rate by race and ethnicity of householder for the four core Richmond region localities combined, ordered from highest to lowest. White, non-Hispanic households are highest at 74.6 percent and Asian households at 70.7 percent, both above the region-wide rate of 65.1 percent. Multiracial households are at 54.9 percent, Black at 49.8 percent, Hispanic or Latino at 48.3 percent, and another race lowest at 41.7 percent."
+#| fig-cap: "Racial homeownership gaps persist, narrowing for some groups"
+#| fig-alt: "Six small line charts, one per race and ethnicity group, of the homeownership rate in the four core Richmond region localities combined at 2014, 2019, and 2024, each with a dashed grey reference line for White, non-Hispanic households. White, non-Hispanic households stay near 74 percent throughout. Asian households rise from 57.2 to 70.7 percent, narrowing the gap. Multiracial households rise from 42.1 to 54.9 percent and Hispanic or Latino households from 42.1 to 48.3 percent. Black households hold near 49 percent, and households of another race fall from 46.6 to 41.7 percent."
 
-race_plot <- race_rate_24 |>
-  filter(rate_reliability != "Low") |>
-  mutate(race_group = fct_reorder(as.character(race_group), owner_rate))
+race_trend <- race_region |>
+  filter(tenure == "Owner", rate_reliability != "Low")
 
-ggplot(race_plot, aes(x = owner_rate, y = race_group)) +
-  geom_col(fill = dblue, width = 0.7) +
-  #geom_vline(xintercept = region_rate_24, color = "grey40", linetype = "22") +
-  geom_text(aes(label = label_percent(accuracy = 0.1)(owner_rate)),
-            hjust = -0.15, size = 3.2, color = "grey20") +
-  scale_x_continuous(labels = label_percent(accuracy = 1),
-                     expand = expansion(mult = c(0, 0.12))) +
+# White, non-Hispanic rate repeated in every other panel as the benchmark.
+white_ref <- race_trend |>
+  filter(race_group == "White, non-Hispanic") |>
+  select(year, white_rate = owner_rate) |>
+  cross_join(
+    tibble(race_group = factor(
+      setdiff(levels(race_trend$race_group), "White, non-Hispanic"),
+      levels = levels(race_trend$race_group)
+    ))
+  )
+
+ggplot(race_trend, aes(x = year, y = owner_rate)) +
+  geom_line(data = white_ref, aes(y = white_rate), color = "grey60",
+            linetype = "22", linewidth = 0.7) +
+  geom_line(color = dblue, linewidth = 1.1) +
+  geom_point(color = dblue, size = 2.2) +
+  geom_text(aes(label = label_percent(accuracy = 1)(owner_rate),
+                vjust = if_else(race_group == "White, non-Hispanic", -1, 2)),
+            size = 3, color = "grey20") +
+  facet_wrap(~ race_group, nrow = 2) +
+  scale_x_continuous(breaks = c(2014, 2019, 2024), expand = expansion(mult = 0.12)) +
+  scale_y_continuous(labels = label_percent(accuracy = 1), limits = c(0.3, 0.85)) +
   labs(
-    title = "Racial homeownership gap remains high across region",
-    subtitle = "Owner-occupied share of households by race and ethnicity of householder", 
-    caption = acs_cap("B25003B-I"),
+    title = "Racial homeownership gaps persist, narrowing for some groups",
+    subtitle = paste0(
+      "Owner share of households, core localities<br>",
+      "<span style='color:grey40'>**Dashed**</span> = White, non-Hispanic rate"
+    ),
+    caption = acs_cap("B25003B-I", year = "2010-2014, 2015-2019, and 2020-2024"),
     x = NULL, y = NULL
   ) +
-  theme_pha() +
-  add_zero_line("x")
+  theme_pha()
 ```
 
-White, non-Hispanic households own at `r label_percent(accuracy = 0.1)(race_rate("White, non-Hispanic"))`, which is `r label_number(accuracy = 0.1)(100 * (race_rate("White, non-Hispanic") - race_rate("Black")))` percentage points above Black households (`r label_percent(accuracy = 0.1)(race_rate("Black"))`) and `r label_number(accuracy = 0.1)(100 * (race_rate("White, non-Hispanic") - race_rate("Hispanic or Latino")))` points above Hispanic or Latino households (`r label_percent(accuracy = 0.1)(race_rate("Hispanic or Latino"))`). Only two groups exceed the region-wide rate of `r label_percent(accuracy = 0.1)(region_rate_24)`: White, non-Hispanic households and Asian households (`r label_percent(accuracy = 0.1)(race_rate("Asian"))`). Multiracial households fall in between at `r label_percent(accuracy = 0.1)(race_rate("Multiracial"))`, and households of another race have the lowest rate at `r label_percent(accuracy = 0.1)(race_rate("Another race"))`.
+```{r}
+#| label: race-trend-scalars
+#| include: false
+rt <- function(r, yr) race_region |>
+  filter(tenure == "Owner", race_group == r, year == yr) |> pull(owner_rate)
+pts <- function(a, b) label_number(accuracy = 0.1)(100 * abs(a - b))
+multi_hh <- \(yr) race_region |>
+  filter(tenure == "Total", race_group == "Multiracial", year == yr) |> pull(estimate)
+```
 
-Black and Hispanic or Latino households are the region's two largest groups after White, non-Hispanic households, with `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Black"])` and `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Hispanic or Latino"])` households. Together they account for about `r label_percent(accuracy = 1)((race_rate_24$total_hh[race_rate_24$race_group == "Black"] + race_rate_24$total_hh[race_rate_24$race_group == "Hispanic or Latino"]) / hh_total_24)` of all households in the four localities, so the lowest rates among the large groups apply to a substantial part of the region. The groups overlap slightly, because the Census Bureau counts Hispanic or Latino origin separately from race.
+White, non-Hispanic households own at `r label_percent(accuracy = 0.1)(race_rate("White, non-Hispanic"))` in 2024, essentially unchanged from `r label_percent(accuracy = 0.1)(rt("White, non-Hispanic", 2014))` in 2014. The gap with Black households is `r pts(rt("White, non-Hispanic", 2024), rt("Black", 2024))` percentage points (Black ownership at `r label_percent(accuracy = 0.1)(race_rate("Black"))`), compared with `r pts(rt("White, non-Hispanic", 2014), rt("Black", 2014))` points in 2014. The gap with Hispanic or Latino households narrowed from `r pts(rt("White, non-Hispanic", 2014), rt("Hispanic or Latino", 2014))` to `r pts(rt("White, non-Hispanic", 2024), rt("Hispanic or Latino", 2024))` points as their rate rose to `r label_percent(accuracy = 0.1)(race_rate("Hispanic or Latino"))`.
+
+Asian households gained the most, from `r label_percent(accuracy = 0.1)(rt("Asian", 2014))` to `r label_percent(accuracy = 0.1)(race_rate("Asian"))`, and the gap with White, non-Hispanic households shrank to `r pts(rt("White, non-Hispanic", 2024), rt("Asian", 2024))` points. Households of another race are the only group below their 2014 rate, at `r label_percent(accuracy = 0.1)(race_rate("Another race"))` against `r label_percent(accuracy = 0.1)(rt("Another race", 2014))`. Only White, non-Hispanic and Asian households exceed the four-locality rate of `r label_percent(accuracy = 0.1)(region_rate_24)`.
+
+::: {.callout-note}
+## Multiracial households
+
+The number of Multiracial households rose from `r label_comma()(multi_hh(2019))` in 2019 to `r label_comma()(multi_hh(2024))` in 2024. The Census Bureau changed how it codes race in 2020, so the Multiracial rates for 2014 and 2019 are not directly comparable with 2024.
+:::
+
+Black and Hispanic or Latino households are the region's two largest groups after White, non-Hispanic households, with `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Black"])` and `r label_comma()(race_rate_24$total_hh[race_rate_24$race_group == "Hispanic or Latino"])` households. Together they account for about `r label_percent(accuracy = 1)((race_rate_24$total_hh[race_rate_24$race_group == "Black"] + race_rate_24$total_hh[race_rate_24$race_group == "Hispanic or Latino"]) / hh_total_24)` of all households in the four localities. The groups overlap slightly, because the Census Bureau counts Hispanic or Latino origin separately from race.
 
 ```{r}
 #| label: fig-owner-race-local
@@ -252,18 +286,17 @@ Median home values rose at least 41% in every core locality between 2019 and 202
 
 Hanover is the only core locality above the statewide median home value of $383,700. Chesterfield and Henrico fall between $350,000 and the statewide median. These are locality-level ACS medians, so they do not sum or average to a regional figure. All plotted values have high reliability.
 
-## Multifamily permits beginning to outpace single-family
+## Single-family permits are down since 2020, led by Chesterfield and Hanover
 
 ```{r}
 #| label: fig-bps-permits
-#| fig-cap: "New residential permits shifting away from single-family"
-#| fig-alt: "Overlapping line chart of annual building permits by structure type (single-family and multifamily) for the Richmond region, 2000 through 2025, with 2000-2019 shown in muted grey and 2020-2025 shown in color. Single-family permits fell from about 3,980 units in 2020 to 3,032 in 2025. Multifamily permits rose from about 2,760 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025."
+#| fig-cap: "Single-family permits are down since 2020 while multifamily has grown"
+#| fig-alt: "Line chart of annual building permits by structure type for the four core Richmond region localities, 2000 through 2025. Single-family permits, the emphasized line, fell from about 3,980 units in 2020 to 3,032 in 2025. Multifamily permits rose from about 2,760 units in 2020 to 4,677 in 2025, exceeding single-family in 2022, 2023, and 2025."
 
 bps_reg <- bps |>
   filter(geoid %in% pha) |>
-  summarise(units = sum(units), .by = c(year, structure))
-
-bps_recent <- bps_reg |> filter(year >= 2020)
+  summarise(units = sum(units), .by = c(year, structure)) |>
+  mutate(structure = factor(structure, levels = c("Single-family", "Multifamily")))
 
 sf_2020 <- bps_reg |> filter(structure == "Single-family", year == 2020) |> pull(units)
 sf_2025 <- bps_reg |> filter(structure == "Single-family", year == max(year)) |> pull(units)
@@ -276,18 +309,17 @@ bps_peak <- bps_tot |> slice_max(units, n = 1)
 bps_low  <- bps_tot |> filter(year == 2009)
 bps_2022 <- bps_reg |> filter(year == 2022) |> select(structure, units) |> deframe()
 
-ggplot(bps_reg, aes(x = year, y = units, group = structure)) +
-  geom_line(color = "grey70", linewidth = 0.7) +
-  geom_line(data = bps_recent, aes(color = structure), linewidth = 1.1) +
+ggplot(bps_reg, aes(x = year, y = units, color = structure, linewidth = structure)) +
+  geom_line() +
   scale_color_manual(values = c("Single-family" = dblue, "Multifamily" = orange), guide = "none") +
+  scale_linewidth_manual(values = c("Single-family" = 1.4, "Multifamily" = 0.8), guide = "none") +
   scale_y_continuous(labels = label_comma()) +
   labs(
-    title = "New residential permits shifting away from single-family",
+    title = "Single-family permits are down since 2020",
     subtitle = paste0(
-      "Annual building permits, four core localities<br>",
-      "2000-2019 shown muted for context · ",
-      "<span style='color:", dblue, "'>**single-family**</span> and ",
-      "<span style='color:", orange, "'>**multifamily**</span> emphasized since 2020"
+      "Annual building permits, core localities<br>",
+      "<span style='color:", dblue, "'>**Single-family**</span> and ",
+      "<span style='color:", orange, "'>**multifamily**</span>"
     ),
     caption = bps_cap("2000-2025"),
     x = NULL, y = NULL
@@ -296,9 +328,52 @@ ggplot(bps_reg, aes(x = year, y = units, group = structure)) +
   add_zero_line("y")
 ```
 
-Since 2020, multifamily permits are up `r label_percent(accuracy = 1)(mf_2025/mf_2020 - 1)`, from `r label_comma()(mf_2020)` to `r label_comma()(mf_2025)` units, while single-family permits fell `r label_percent(accuracy = 1)(1 - sf_2025/sf_2020)`, from `r label_comma()(sf_2020)` to `r label_comma()(sf_2025)`. Multifamily permits exceeded single-family permits in 2022 (`r label_comma()(bps_2022[["Multifamily"]])` vs. `r label_comma()(bps_2022[["Single-family"]])` units), again in 2023, and again in `r bps_latest_yr`.
+Single-family permits fell `r label_percent(accuracy = 1)(1 - sf_2025/sf_2020)` since 2020, from `r label_comma()(sf_2020)` to `r label_comma()(sf_2025)` units, while multifamily permits rose `r label_percent(accuracy = 1)(mf_2025/mf_2020 - 1)`, from `r label_comma()(mf_2020)` to `r label_comma()(mf_2025)`. Multifamily permits exceeded single-family permits in 2022 (`r label_comma()(bps_2022[["Multifamily"]])` vs. `r label_comma()(bps_2022[["Single-family"]])` units), again in 2023, and again in `r bps_latest_yr`.
 
 Total regional permitting peaked in `r bps_peak$year` at `r label_comma()(bps_peak$units)` units, more than `r label_number(accuracy = 1)(floor(bps_peak$units / bps_low$units))` times the post-recession low of `r label_comma()(bps_low$units)` in 2009. It totaled `r label_comma()(mf_2025 + sf_2025)` in `r bps_latest_yr`.
+
+```{r}
+#| label: fig-bps-local
+#| fig-cap: "Single-family permits fell in Chesterfield and Hanover; multifamily growth is in Richmond city and Henrico"
+#| fig-alt: "Four small line charts, one per core locality, of annual building permits by structure type, 2000 through 2025, on a shared scale. Single-family permits, shown in blue, fell in Chesterfield from 2,202 units in 2020 to 1,576 in 2025 and in Hanover from 690 to 279, held near 800 in Henrico, and rose slightly in Richmond city from 294 to 368. Multifamily permits, shown in orange, climbed in Richmond city from 729 to 2,313 and in Henrico from 1,121 to 1,514, and are small or absent in Hanover."
+
+bps_loc <- bps |>
+  filter(geoid %in% pha) |>
+  mutate(
+    locality  = if_else(str_detect(name, "Richmond"), "Richmond city", str_remove(name, " County")),
+    structure = factor(structure, levels = c("Single-family", "Multifamily"))
+  )
+
+sf_loc <- bps_loc |>
+  filter(structure == "Single-family", year %in% c(2020, bps_latest_yr)) |>
+  select(locality, year, units) |>
+  pivot_wider(names_from = year, values_from = units, names_prefix = "y")
+sf_chg <- \(loc) label_percent(accuracy = 1)(
+  abs(sf_loc$y2025[sf_loc$locality == loc] / sf_loc$y2020[sf_loc$locality == loc] - 1))
+
+ggplot(bps_loc, aes(x = year, y = units, color = structure, linewidth = structure)) +
+  geom_line() +
+  facet_wrap(~ locality, nrow = 2) +
+  scale_color_manual(values = c("Single-family" = dblue, "Multifamily" = orange), guide = "none") +
+  scale_linewidth_manual(values = c("Single-family" = 1.2, "Multifamily" = 0.8), guide = "none") +
+  scale_y_continuous(labels = label_comma()) +
+  labs(
+    title = "Single-family permits fell in two of four localities",
+    subtitle = paste0(
+      "Annual building permits by locality<br>",
+      "<span style='color:", dblue, "'>**Single-family**</span> and ",
+      "<span style='color:", orange, "'>**multifamily**</span>"
+    ),
+    caption = bps_cap("2000-2025"),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  add_zero_line("y")
+```
+
+Single-family permits fell `r sf_chg("Chesterfield")` in Chesterfield and `r sf_chg("Hanover")` in Hanover between 2020 and `r bps_latest_yr`. They were roughly flat in Henrico (`r label_comma()(sf_loc$y2020[sf_loc$locality == "Henrico"])` to `r label_comma()(sf_loc$y2025[sf_loc$locality == "Henrico"])`) and rose in Richmond city (`r label_comma()(sf_loc$y2020[sf_loc$locality == "Richmond city"])` to `r label_comma()(sf_loc$y2025[sf_loc$locality == "Richmond city"])`) from a small base.
+
+Multifamily permitting is concentrated in Richmond city, Henrico, and Chesterfield. Richmond city's `r label_comma()(bps_loc$units[bps_loc$locality == "Richmond city" & bps_loc$structure == "Multifamily" & bps_loc$year == bps_latest_yr])` multifamily units in `r bps_latest_yr` is more than any other locality. Single-family permits are a rough guide to ownership supply: they include some rental homes, and multifamily permits include condominiums.
 
 ## Higher rates and higher prices have compounded since 2020
 

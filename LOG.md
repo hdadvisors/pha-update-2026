@@ -5,6 +5,16 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-15 (ownership.qmd: racial homeownership trend and single-family-led permits)
+
+**What changed.** `fig-owner-race` now shows the four-locality owner rate for each race and ethnicity group at 2014, 2019, and 2024 as faceted lines, with White, non-Hispanic as a dashed reference in every panel; the 2024 bar chart is gone. `fig-owner-race-local` is unchanged. The permits section now leads with single-family: `fig-bps-permits` emphasizes the single-family line, and new `fig-bps-local` facets both structure types by core locality. No new data pulls; both read existing `.rds` files.
+
+**Results.** White, non-Hispanic 74.3% to 74.6% (2014 to 2024); Black 49.0% to 49.8%; Hispanic or Latino 42.1% to 48.3%; Asian 57.2% to 70.7%; Multiracial 42.1% to 54.9%; Another race 46.6% to 41.7%. Single-family permits 2020 to 2025: Chesterfield -28%, Hanover -60%, Henrico flat (794 to 809), Richmond city 294 to 368.
+
+**Data surprise.** Multiracial households jump from 3,744 (2019) to 13,342 (2024), which the new callout attributes to the 2020 change in Census race coding. The 2014 and 2019 Multiracial rates are not comparable with 2024.
+
+**Left open.** Chapter not rendered; figures were checked from a purled script. The "Since 2022" callout and closing summary were not revisited for the new race and permit framing.
+
 ## 2026-12-15 (demand.qmd: regional population trend and older-adult trend)
 
 **What changed.** `fig-pop-trend` now sums all eight localities (2000-2020 census counts, 2020-2025 PEP). New `fig-pop-growth` shows percent change since the 2020 census for each locality, faceted core and outer. `fig-age` replaces the sex pyramid with residents 55-64, 65-74, and 75+ in the four core localities at ACS 2014, 2019, and 2024. New `r/acs_age.R` writes `data/acs_age.rds` and `data-out/acs_age.csv` (48 rows); it is separate from `r/acs_demographics.R` so the profile pages never see three vintages of B01001. The "women outnumber men" sentence and the 25-34 cohort sentence are gone with the pyramid. CLAUDE.md's regional-chapter geography rule now records the population-trend exception.
