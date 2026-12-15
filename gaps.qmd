@@ -49,13 +49,17 @@ higher_share <- sheet |> transmute(short_name, higher_share = occupied_higher / 
 
 This section quantifies the region's housing shortfall three ways: the rental homes very low-income renters need, renters positioned to become owners, and the income required to buy at today's prices.
 
+::: {.callout-note}
+## Data caveat
+
 The first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the three-locality group. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four core localities.
+:::
 
 ## Most renters with very low incomes don't have an affordable home
 
 ```{r}
 #| label: fig-need-split
-#| fig-cap: "Across the three localities, only about half of the homes very low-income renters need are occupied by renters at that income"
+#| fig-cap: "Across the three localities, only about half of the homes very low-income renters need are occupied by very low-income renters"
 #| fig-alt: "Horizontal bars for Richmond city, Henrico, Chesterfield, and the three-locality total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the three localities, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built."
 
 comp_lv <- c("Occupied by renters below 50% AMI", "Occupied by higher-income earners", "Needed but not built")
@@ -87,7 +91,7 @@ ggplot() +
   scale_y_continuous(breaks = 4:1, labels = loc_order, expand = expansion(add = 0.4)) +
   scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.01))) +
   labs(
-    title = "Only about half of the homes needed are occupied by renters at that income",
+    title = "Only about half of the homes needed are occupied by very low-income renters",
     subtitle = paste0(
       "Homes needed by renters at or below 50% AMI<br>",
       "<span style='color:", green, "'>**Renters below 50% AMI**</span>, <span style='color:", orange,
@@ -100,9 +104,9 @@ ggplot() +
   add_zero_line("x")
 ```
 
-The three localities need `r label_comma()(sp(core, "need"))` affordable homes for renters earning 50% AMI or below. Of those renters, `r label_comma()(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) need an affordable home or help affording the one they are in. In each of the three localities, between `r label_percent(accuracy = 1)(min(gap_share$burden_share[gap_share$short_name %in% locs3]))` and `r label_percent(accuracy = 1)(max(gap_share$burden_share[gap_share$short_name %in% locs3]))` of very low-income renters are cost-burdened.
+The three localities need `r label_comma()(sp(core, "need"))` affordable homes for renters earning 50% AMI or below. Of those renters, `r label_comma()(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) need an affordable home or help affording the one they are in, which also makes them housing cost-burdened. In each of the three localities, between `r label_percent(accuracy = 1)(min(gap_share$burden_share[gap_share$short_name %in% locs3]))` and `r label_percent(accuracy = 1)(max(gap_share$burden_share[gap_share$short_name %in% locs3]))` of very low-income renters are cost-burdened.
 
-Supply falls short in two ways. Only `r label_comma()(sp(core, "occupied_below"))` of the homes needed are occupied by renters below 50% AMI. Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))`, and `r label_comma()(sp(core, "not_built"))` more units are needed but not built.
+Supply falls short in two ways. Only `r label_comma()(sp(core, "occupied_below"))` of the homes needed are occupied by renters below 50% AMI. Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))` units that would be affordable to renters below 50% AMI, and `r label_comma()(sp(core, "not_built"))` more units are needed but not built.
 
 ```{r}
 #| label: tbl-gap-sheet
@@ -198,7 +202,8 @@ bands_plot <- bands |>
 
 ggplot(bands_plot, aes(x = income_band, y = households, fill = status)) +
   geom_col(width = 0.7) +
-  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.05))) +
+  geom_text(aes(label = label_comma()(households)), vjust = -0.5, size = 3.4, color = "grey20") +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.1))) +
   scale_fill_manual(values = c(
     "Below the entry-level threshold" = red,
     "Straddles the entry-level threshold" = orange,
@@ -221,7 +226,7 @@ ggplot(bands_plot, aes(x = income_band, y = households, fill = status)) +
 
 *Below the entry-level threshold: household income under 80 percent of the region's AMI (the 0-30, 30-50, and 50-80 percent bands) — too low to reach the price a starter home requires. Straddles the threshold: the 80-100 percent AMI band, which contains the actual entry-level income threshold (about `r round(st$ami_pct)` percent of AMI) — some households in this band clear it, others don't. At or above the threshold: the 100 percent and higher AMI band, which fully clears it.*
 
-Only about `r label_percent(accuracy = 1)(st$renter_pct_qualifying)` of the region's `r label_comma()(round(st$renter_total_pha))` renter households, roughly `r label_comma()(round(st$renter_qualifying))`, had income at or above the `r label_dollar()(round(st$income_needed, -2))` needed to buy the region's entry-level home over the past 12 months. That leaves roughly `r label_comma()(round(st$renter_total_pha - st$renter_qualifying))` renter households priced out of even the least expensive quarter of homes sold regionally. They are concentrated among the `r label_comma()(bands$households[bands$income_band == "0-30% AMI"])` households below 30% AMI and `r label_comma()(bands$households[bands$income_band == "30-50% AMI"])` more in the 30-50% band.
+Only about `r label_percent(accuracy = 1)(st$renter_pct_qualifying)` of the region's `r label_comma()(round(st$renter_total_pha))` renter households, roughly `r label_comma()(round(st$renter_qualifying))`, had income at or above the `r label_dollar()(round(st$income_needed, -2))` needed to buy the region's entry-level home, defined as the 25th-percentile sale price of `r label_dollar()(round(entry_all$price, -3))` over the past 12 months. That leaves roughly `r label_comma()(round(st$renter_total_pha - st$renter_qualifying))` renter households priced out of even the least expensive quarter of homes sold regionally. They are concentrated among the `r label_comma()(bands$households[bands$income_band == "0-30% AMI"])` households below 30% AMI and `r label_comma()(bands$households[bands$income_band == "30-50% AMI"])` more in the 30-50% band.
 
 The entry-level threshold (`r round(st$ami_pct)`% of the region's four-person area median income) falls inside the 80-100% AMI band, so even moderate-income renter households only partially clear it.
 
@@ -229,19 +234,25 @@ The entry-level threshold (`r round(st$ami_pct)`% of the region's four-person ar
 
 ```{r}
 #| label: fig-min-income
-#| fig-cap: "Even entry-level homes now require six-figure household income across the board"
+#| fig-cap: "Even entry-level homes now require six-figure household incomes across the board"
 #| fig-alt: "Column chart showing the share of four-core-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify."
+
+tier_lv <- c("Entry-level (25th pct.)", "Typical (median)", "Upper (75th pct.)")
+tier_nm <- c("Entry-level", "Typical", "Upper quartile")
 
 income_table |>
   filter(structure_type == "All types") |>
-  mutate(price_tier = factor(price_tier, levels = c(
-    "Entry-level (25th pct.)", "Typical (median)", "Upper (75th pct.)"
-  ))) |>
-  ggplot(aes(x = price_tier, y = pct_hh_at_or_above)) +
+  mutate(
+    price_tier = factor(price_tier, levels = tier_lv),
+    tier_label = paste0(tier_nm[as.integer(price_tier)], "\n(", label_dollar(scale = 1 / 1000, suffix = "k")(round(price, -3)), ")")
+  ) |>
+  ggplot(aes(x = fct_reorder(tier_label, as.integer(price_tier)), y = pct_hh_at_or_above)) +
   geom_col(fill = dblue, width = 0.6) +
-  scale_y_continuous(labels = label_percent(accuracy = 1), expand = expansion(mult = c(0, 0.05))) +
+  geom_text(aes(label = label_percent(accuracy = 1)(pct_hh_at_or_above)), vjust = -0.5,
+            size = 3.6, fontface = "bold", color = "grey20") +
+  scale_y_continuous(labels = label_percent(accuracy = 1), expand = expansion(mult = c(0, 0.1))) +
   labs(
-    title = "Buying even an entry-level home now takes six-figure income",
+    title = "Buying even an entry-level home now takes a six-figure income",
     subtitle = paste0(
       "Share of households in the four core localities earning enough to buy<br>",
       "By price point, trailing 12 months of MLS sales at the current mortgage rate"

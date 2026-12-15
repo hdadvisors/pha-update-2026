@@ -87,6 +87,8 @@ ggplot(own, aes(x = share, y = locality)) +
     color = "grey70", linewidth = 1
   ) +
   geom_point(aes(color = factor(year)), size = 3) +
+  geom_text(data = filter(own, year == 2024), aes(label = label_percent(accuracy = 1)(share)),
+            vjust = -1.2, size = 3.2, color = dblue, fontface = "bold") +
   scale_color_manual(values = c("2019" = lblue, "2024" = dblue), guide = "none") +
   scale_x_continuous(labels = label_percent(accuracy = 1)) +
   labs(
@@ -222,6 +224,8 @@ sale_recent <- sale |> filter(month >= as.Date("2020-01-01"))
 since_2022  <- sale_recent |> filter(month == as.Date("2022-01-01"))
 mls_2020    <- sale_recent |> slice_min(month, n = 1)
 mls_latest_r <- sale_recent |> slice_max(month, n = 1)
+# 12-month average at each December and at the latest month, for the labels
+roll_pts <- sale_recent |> filter(format(month, "%m") == "12" | month == max(month))
 
 ggplot(sale_recent, aes(x = month)) +
   annotate("rect", xmin = as.Date("2022-01-01"), xmax = max(sale_recent$month),
@@ -230,6 +234,15 @@ ggplot(sale_recent, aes(x = month)) +
            color = green, fontface = "bold", hjust = 0, size = 3.2) +
   geom_line(aes(y = price), color = lblue, linewidth = 0.4, alpha = 0.8) +
   geom_line(aes(y = roll12), color = green, linewidth = 1.1, na.rm = TRUE) +
+  geom_point(data = roll_pts, aes(y = roll12), color = green, size = 2) +
+  geom_label(data = filter(roll_pts, month < max(month)),
+             aes(y = roll12, label = label_dollar()(round(roll12, -3))),
+             color = green, fill = "white", label.size = 0, fontface = "bold",
+             vjust = 1.4, size = 3) +
+  geom_label(data = filter(roll_pts, month == max(month)),
+             aes(y = roll12, label = label_dollar()(round(roll12, -3))),
+             color = green, fill = "white", label.size = 0, fontface = "bold",
+             vjust = -0.5, size = 3) +
   scale_y_continuous(labels = label_dollar(), limits = c(0, NA)) +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   labs(
@@ -266,14 +279,18 @@ val <- value_rent |>
 
 ggplot(val, aes(x = estimate, y = locality, fill = factor(year))) +
   geom_col(position = position_dodge2(reverse = TRUE), width = 0.7) +
+  geom_text(aes(label = label_dollar(accuracy = 1, scale = 1 / 1000, suffix = "k")(estimate)),
+            position = position_dodge2(width = 0.7, reverse = TRUE), hjust = -0.15,
+            size = 3, color = "grey20") +
   scale_fill_manual(values = c("2019" = lblue, "2024" = dblue), guide = "none") +
-  scale_x_continuous(labels = label_dollar(), expand = expansion(mult = c(0, 0.05))) +
+  scale_x_continuous(labels = label_dollar(), expand = expansion(mult = c(0, 0.12))) +
   labs(
     title = "Home values are up at least a third in every locality since 2019",
     subtitle = paste0(
-      "Median value of owner-occupied homes, four core localities and Virginia, ",
+      "Median value of owner-occupied homes, nominal dollars<br>",
+      "Four core localities and Virginia, ",
       "<span style='color:", lblue, "'>**2019**</span> vs ",
-      "<span style='color:", dblue, "'>**2024**</span>, nominal dollars"
+      "<span style='color:", dblue, "'>**2024**</span>"
     ),
     caption = acs_cap("B25077", year = "2015-2019 & 2020-2024"),
     x = NULL, y = NULL
@@ -304,6 +321,15 @@ mf_2020 <- bps_reg |> filter(structure == "Multifamily", year == 2020) |> pull(u
 mf_2025 <- bps_reg |> filter(structure == "Multifamily", year == max(year)) |> pull(units)
 bps_latest_yr <- max(bps_reg$year)
 
+# 2020 and latest-year labels: single-family above its point, multifamily below at 2020;
+# both to the right of the point at the latest year
+bps_pts <- bps_reg |>
+  filter(year %in% c(2020, bps_latest_yr)) |>
+  mutate(
+    hj = if_else(year == 2020, 0.5, -0.25),
+    vj = case_when(year != 2020 ~ 0.5, structure == "Single-family" ~ -0.6, .default = 1.6)
+  )
+
 bps_tot  <- bps_reg |> summarise(units = sum(units), .by = year)
 bps_peak <- bps_tot |> slice_max(units, n = 1)
 bps_low  <- bps_tot |> filter(year == 2009)
@@ -311,9 +337,13 @@ bps_2022 <- bps_reg |> filter(year == 2022) |> select(structure, units) |> defra
 
 ggplot(bps_reg, aes(x = year, y = units, color = structure, linewidth = structure)) +
   geom_line() +
+  geom_point(data = bps_pts, size = 2) +
+  geom_label(data = bps_pts, aes(label = label_comma()(units), hjust = hj, vjust = vj),
+             fill = "white", label.size = 0, size = 3, fontface = "bold", show.legend = FALSE) +
   scale_color_manual(values = c("Single-family" = dblue, "Multifamily" = orange), guide = "none") +
   scale_linewidth_manual(values = c("Single-family" = 1.4, "Multifamily" = 0.8), guide = "none") +
-  scale_y_continuous(labels = label_comma()) +
+  scale_x_continuous(expand = expansion(mult = c(0.02, 0.08))) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0.02, 0.1))) +
   labs(
     title = "Single-family permits are down since 2020",
     subtitle = paste0(
@@ -416,8 +446,7 @@ ggplot(rate_price, aes(x = month)) +
 
 The 30-year fixed mortgage rate fell to a low of `r label_percent(accuracy = 0.01, scale = 1)(rate_lo$rate)` in `r format(rate_lo$month, "%B %Y")`, peaked at `r label_percent(accuracy = 0.01, scale = 1)(rate_hi$rate)` in `r format(rate_hi$month, "%B %Y")`, and was `r label_percent(accuracy = 0.01, scale = 1)(rate_latest$rate)` in `r format(rate_latest$month, "%B %Y")`. That is more than double the 2020-2021 low.
 
-Home prices did not pause during the rate increase. The median sale price rose from `r label_dollar()(mls_2020$price)` in January 2020 to `r label_dollar()(mls_latest_r$price)` by July 2026, the 65% gain described above. Higher rates and higher prices have compounded, so a fixed monthly housing budget buys much less home than it did when rates sat near 3%. The rate series is Freddie Mac's national survey, not a Richmond-specific measure, and both series are nominal.
-
+Home prices did not pause during the rate increase. The median sale price rose from `r label_dollar()(mls_2020$price)` in January 2020 to `r label_dollar()(mls_latest_r$price)` by July 2026, the 65% gain described above. Higher rates and higher prices have compounded, so a fixed monthly housing budget buys much less home than it did when rates sat near 3%.
 <!-- ::: {.callout-note title="To be added"} -->
 <!-- **Sales inventory and months of supply.** Active listings, new listings, and months-of-supply trends from the regional MLS. -->
 <!-- ::: -->

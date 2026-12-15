@@ -38,6 +38,16 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 - [x] `burden.qmd` — finished 2026-12-09: NA period labels fixed, CHAS Table 9 race section (`r/chas_race.R`), OEWS rent-by-wage section, typed numbers moved to inline R, closing summary. No "Since 2022" callout on the locality, AMI, race, or wage sections (no comparable 2022 baseline). Mortgage delinquency dropped as out of scope.
 - [ ] `r/affordcalc.R`'s ownership assumptions (10% down, 30-year term, 1.0% property tax, \$1,500/year insurance, no PMI) are explicit placeholders — need PHA review before treating as final.
 
+## PHA review (Hypothesis, 2026-12-09/10) — still open
+
+Label, wording, and caveat fixes landed 2026-12-15 (see LOG.md). What remains needs a decision or new content:
+
+- [ ] Ownership: income needed to buy a regional figure (link to fact sheets); sentence on property-tax and wealth effects of home values; confirm which localities the MLS "regional median sale price" covers (PHA summary file) and say so in the text.
+- [ ] Rental: assisted units by locality graphic; decide whether to keep or cut the LIHTC affordability-lapse sentence.
+- [ ] Gaps: Table 4.1 as a fact-sheet-style graphic; reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); decide whether the italic note under `fig-starter-gap` stays.
+- [ ] Burden: explain why FMR rather than CoStar rent in the wage chart; update the PIT count to 2026 if available; add a Summary callout to every regional chapter.
+- [ ] Local Richmond: say whether the assisted-unit count includes LIHTC; add 2-year asking-rent change to Table 14.3.
+
 ## Not started
 
 - [x] `local-richmond.qmd` — first full draft on the shared `_local-template.qmd` (2026-12-09). Data: `r/acs_local_extra.R`, `r/local_summary.R`, `acs_stock.rds` re-run. Rendered with `quarto render local-richmond.qmd`; numbers checked against the PDF and the mock-up.

@@ -5,6 +5,12 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-15 (PHA Hypothesis review: straightforward fixes)
+
+**What changed.** Applied the label and wording fixes from the 43 PHA reviewer annotations of 2026-12-09/10 (public Hypothesis group, read through the search API). Labels added: `fig-pop-trend` (2020), `fig-components`, `fig-projections` (2020), `fig-income` (2019 and 2024); `fig-owner-share` (2024), `fig-mls-price` (December 12-month averages), `fig-home-value`, `fig-bps-permits` (2020 and 2025); `fig-starter-gap`, `fig-min-income`; `fig-burden-trend`, `fig-burden-locality`, `fig-chas-ami`, `fig-chas-race`, `fig-eviction-trend` (2019 and 2025), `fig-pit-trend`. Wording: core-locality names in the demand callout, `fig-need-split` title, a "Data caveat" callout on the gaps PUMS note, `fig-min-income` title and price-point axis, the entry-level price definition ($335k), the eviction headline, the 2022-vs-2020-2024 ACS caveat, the 2014 span in `fig-median-rent`'s subtitle, and the Freddie Mac sentence removed. Rendered demand, ownership, gaps, burden, and rental; label placement checked on the images.
+
+**Left open.** Reviewer items needing a decision or new content are listed in TODO.md under "PHA review". Full-book render not run.
+
 ## 2026-12-15 (ownership.qmd: racial homeownership trend and single-family-led permits)
 
 **What changed.** `fig-owner-race` now shows the four-locality owner rate for each race and ethnicity group at 2014, 2019, and 2024 as faceted lines, with White, non-Hispanic as a dashed reference in every panel; the 2024 bar chart is gone. `fig-owner-race-local` is unchanged. The permits section now leads with single-family: `fig-bps-permits` emphasizes the single-family line, and new `fig-bps-local` facets both structure types by core locality. No new data pulls; both read existing `.rds` files.

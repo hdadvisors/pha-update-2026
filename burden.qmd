@@ -24,6 +24,12 @@ red    <- cb_pal[["Severely cost-burdened"]]
 orange <- cb_pal[["Cost-burdened"]]
 grey   <- cb_pal[["Not cost-burdened"]]
 
+# Segment labels for the stacked burden charts: cost-burdened and severely cost-burdened
+# only, skipping slivers under 3%. Text is white on the dark severe fill.
+seg_label <- \(burden, share) if_else(burden == "Not cost-burdened" | share < 0.03, "",
+                                       label_percent(accuracy = 1)(share))
+seg_txt   <- c("Severely cost-burdened" = "white", "Cost-burdened" = "grey10", "Not cost-burdened" = "grey10")
+
 # Regional shares: sum estimates across the 8 rr localities (never average locality
 # shares), excluding Virginia and the "Not computed" households from the denominator.
 burden_reg <- burden_raw |>
@@ -232,8 +238,11 @@ trend_df <- burden_reg |>
 
 ggplot(trend_df, aes(x = period, y = share, fill = burden, alpha = period_alpha)) +
   geom_col() +
+  geom_text(aes(label = seg_label(burden, share), color = burden), alpha = 1,
+            position = position_stack(vjust = 0.5), size = 3.2) +
   facet_wrap(~tenure) +
   scale_fill_manual(values = cb_pal) +
+  scale_color_manual(values = seg_txt, guide = "none") +
   scale_alpha_identity(guide = "none") +
   scale_y_continuous(labels = label_percent(accuracy = 1)) +
   labs(
@@ -261,7 +270,7 @@ Owners moved in the opposite direction. The burdened owner share fell from `r la
 
 ::: {.callout-important}
 ## Since 2022
-The 2022 Framework reported cost-burdened renters up by almost `r label_comma()(base_renter_chg)` households and cost-burdened owners down by more than `r label_comma()(abs(base_owner_chg))` since 2015 (Fig 10.1). This update finds the same split, larger on the renter side: burdened renter households up `r label_comma()(renter_ct_2024 - renter_ct_2014)` (+`r label_percent(accuracy = 0.1)((renter_ct_2024 - renter_ct_2014) / renter_ct_2014)`) and burdened owner households down `r label_comma()(abs(owner_ct_2024 - owner_ct_2014))` (`r label_percent(accuracy = 0.1)((owner_ct_2024 - owner_ct_2014) / owner_ct_2014)`) from 2010–2014 to 2020–2024. **Caveat:** the 2022 figures rode on the 2016–2020 ACS with a 2015 base year; this update compares non-overlapping 2010–2014 and 2020–2024 windows, so the magnitudes are directionally comparable but not measured on the same yardstick.
+The 2022 Framework reported cost-burdened renters up by almost `r label_comma()(base_renter_chg)` households and cost-burdened owners down by more than `r label_comma()(abs(base_owner_chg))` since 2015 (Fig 10.1). This update finds the same split, larger on the renter side: burdened renter households up `r label_comma()(renter_ct_2024 - renter_ct_2014)` (+`r label_percent(accuracy = 0.1)((renter_ct_2024 - renter_ct_2014) / renter_ct_2014)`) and burdened owner households down `r label_comma()(abs(owner_ct_2024 - owner_ct_2014))` (`r label_percent(accuracy = 0.1)((owner_ct_2024 - owner_ct_2014) / owner_ct_2014)`) from 2010–2014 to 2020–2024. **Caveat:** the 2022 Framework measured change since 2015 using the 2016–2020 ACS, while this update compares the 2010–2014 and 2020–2024 ACS, two five-year periods that do not overlap. The direction of change matches, but the two sets of numbers cover different time spans and should not be compared directly.
 :::
 
 ## Renter cost burden tops 50 percent in Richmond, Henrico, and Chesterfield alike
@@ -281,9 +290,12 @@ loc_df <- burden_raw |>
 
 ggplot(loc_df, aes(x = locality, y = share, fill = burden)) +
   geom_col(position = position_dodge2(reverse = TRUE)) +
+  geom_text(aes(label = label_percent(accuracy = 1)(share)),
+            position = position_dodge2(width = 0.9, reverse = TRUE), hjust = -0.2,
+            size = 3.2, color = "grey20") +
   coord_flip() +
   scale_fill_manual(values = cb_pal) +
-  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_y_continuous(labels = label_percent(accuracy = 1), expand = expansion(mult = c(0, 0.1))) +
   labs(
     title = "Renter cost burden tops 50 percent<br>in Richmond, Henrico, and Chesterfield alike",
     subtitle = paste0(
@@ -315,8 +327,11 @@ chas_plot <- chas_reg |>
 
 ggplot(chas_plot, aes(x = income_band, y = share, fill = burden)) +
   geom_col() +
+  geom_text(aes(label = seg_label(burden, share), color = burden),
+            position = position_stack(vjust = 0.5), size = 3) +
   facet_wrap(~tenure) +
   scale_fill_manual(values = cb_pal) +
+  scale_color_manual(values = seg_txt, guide = "none") +
   scale_y_continuous(labels = label_percent(accuracy = 1)) +
   labs(
     title = "Cost burden is nearly universal below 30 percent of area median income",
@@ -357,8 +372,11 @@ race_plot <- race_reg |>
 
 ggplot(race_plot, aes(x = race_group, y = share, fill = burden)) +
   geom_col() +
+  geom_text(aes(label = seg_label(burden, share), color = burden),
+            position = position_stack(vjust = 0.5), size = 3) +
   facet_wrap(~tenure) +
   scale_fill_manual(values = cb_pal) +
+  scale_color_manual(values = seg_txt, guide = "none") +
   scale_y_continuous(labels = label_percent(accuracy = 1)) +
   labs(
     title = "Black and Hispanic households are cost-burdened<br>at higher rates than White households",
@@ -480,27 +498,31 @@ The FY2026 Fair Market Rent for a two-bedroom unit in the Richmond area is `r la
 
 The lowest median among them is `r label_dollar()(occ_low$annual_wage_median)` for `r str_to_lower(occ_low$occ_title)`, and the highest is `r label_dollar()(occ_high$annual_wage_median)` for `r str_to_lower(occ_high$occ_title)`. Wages are individual earnings for one worker, and many renter households have more than one earner, so the chart is a benchmark for a single full-time income rather than a measure of household burden. The wage data cover the full Richmond metro area, which is broader than the four core localities.
 
-## Eviction filings have nearly recovered regionally, but Richmond still files fewer than before the pandemic
+## Eviction filings have nearly returned to pre-pandemic levels regionally, but Richmond files fewer than before
 
 ```{r}
 #| label: fig-eviction-trend
-#| fig-cap: "Eviction filings have nearly recovered regionally, but Richmond still files fewer than before the pandemic"
+#| fig-cap: "Eviction filings have nearly returned to pre-pandemic levels regionally, but Richmond files fewer than before"
 #| fig-alt: "Line chart of annual eviction filings for the four core localities, 2016 through 2025. All four localities drop sharply in 2020-2021, then recover. By 2025 Chesterfield filings exceed their 2019 level, Henrico and Hanover are near their 2019 level, and Richmond remains below its 2019 level."
 
 ggplot(evict_annual, aes(x = year, y = filings, color = locality, group = locality)) +
   geom_line(linewidth = 1) +
-  geom_point(data = filter(evict_annual, year == 2025), size = 2.5) +
+  geom_point(data = filter(evict_annual, year %in% c(2019, 2025)), size = 2.5) +
+  geom_text(
+    data = filter(evict_annual, year == 2019), aes(label = label_comma()(filings)),
+    vjust = -1, size = 3, fontface = "bold", show.legend = FALSE
+  ) +
   ggtext::geom_richtext(
     data = filter(evict_annual, year == 2025),
-    aes(label = paste0("**", locality, "**")),
+    aes(label = paste0("**", locality, "** ", label_comma()(filings))),
     hjust = 0, nudge_x = 0.2, size = 3.2, label.color = NA, fill = NA
   ) +
   scale_color_manual(values = loc_pal) +
-  scale_x_continuous(breaks = seq(2016, 2025, 3), expand = expansion(mult = c(0.02, 0.2))) +
+  scale_x_continuous(breaks = c(2016, 2019, 2022, 2025), expand = expansion(mult = c(0.02, 0.3))) +
   scale_y_continuous(labels = label_comma()) +
   labs(
-    title = "Eviction filings have nearly recovered regionally,<br>but Richmond still files fewer than before the pandemic",
-    subtitle = "Annual eviction filings, four core localities, 2016–2025",
+    title = "Eviction filings have nearly returned to pre-pandemic levels<br>regionally, but Richmond files fewer than before",
+    subtitle = "Annual eviction filings, four core localities, 2016–2025<br>2019 and 2025 counts labeled",
     caption = eviction_cap(),
     x = NULL, y = NULL
   ) +
@@ -533,6 +555,8 @@ pit_plot <- pit_raw |>
 
 ggplot(pit_plot, aes(x = factor(year), y = persons, fill = status)) +
   geom_col() +
+  geom_text(aes(label = label_comma()(persons)), position = position_stack(vjust = 0.5),
+            color = "white", fontface = "bold", size = 3.2) +
   scale_fill_manual(values = pit_pal) +
   scale_y_continuous(labels = label_comma()) +
   labs(

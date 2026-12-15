@@ -91,7 +91,7 @@ rents |>
     title = "Median rent has climbed fastest since 2019, in every locality",
     subtitle = paste0(
       "Median gross rent in nominal dollars, four core localities and Virginia<br>",
-      "2014 shown muted for context · ",
+      "<span style='color:grey55'>**2014**</span> for context · ",
       "<span style='color:", dblue, "'>**2019**</span> to ",
       "<span style='color:", orange, "'>**2024**</span> change is the focus"
     ),
