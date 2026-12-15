@@ -27,7 +27,7 @@ The table below lists each source, the vintage used this cycle, and its current 
 | HUD Income Limits | FY2026 | huduser.gov download | Loaded — household-size income limits at 30/50/80% for the region's HUD area, extended to 100/120% (`r/hud_ami.R`) |
 | BLS OEWS wages | Latest release (May 2025 files), Richmond MSA | Manual download | Processed (`r/oews.R`); used in the cost burden chapter |
 | Bright MLS for-sale market | Monthly summary exports, nominal dollars | Manual export by HDAdvisors | Monthly median price series loaded; transaction-level detail pending |
-| CoStar multifamily market | Quarterly, Richmond market | Manual export by HDAdvisors | Regional and submarket asking rent loaded (10 submarkets in the four primary localities); submarket vacancy and new-construction detail pending |
+| CoStar multifamily market | Quarterly, Richmond market | Manual export by HDAdvisors | Regional and submarket asking rent loaded (10 submarkets in the four core localities); submarket vacancy and new-construction detail pending |
 | Building Permits Survey (BPS) | 2000–2025 annual | census.gov file server | Loaded |
 | FRED 30-year mortgage rate (PMMS) | Weekly, resampled to monthly, 2000–present | FRED API (`fredr`) | Loaded |
 | National Housing Preservation Database (NHPD) | Latest Virginia extract | NHPD account download | Loaded |
@@ -44,19 +44,19 @@ Notes on status:
 
 The study area is the PlanRVA region, held constant across every source through vectors defined once in the project's shared setup file.
 
-- **Region (8 localities):** Charles City, Chesterfield, Goochland, Hanover, Henrico, New Kent, and Powhatan counties, plus Richmond city. This is the full regional analysis universe.
-- **Primary localities (4):** Chesterfield, Hanover, Henrico, and Richmond city carry the core regional narrative.
-- **Secondary localities (4):** Charles City, Goochland, New Kent, and Powhatan appear in local summaries only, always with reliability flags (see below).
-- **Town of Ashland:** a Census place (not a county) inside Hanover County, so it is pulled at the place level (summary level 160) in ACS and CHAS scripts and treated as a ninth local-summary geography.
+- **Richmond region:** Charles City, Chesterfield, Goochland, Hanover, Henrico, New Kent, and Powhatan counties, plus Richmond city and the Town of Ashland. This is the full regional analysis universe.
+- **Core localities (4):** Chesterfield, Hanover, Henrico, and Richmond city carry the core regional narrative.
+- **Outer localities (4):** Charles City, Goochland, New Kent, and Powhatan appear in local summaries only, always with reliability flags (see below).
+- **Town of Ashland:** a Census place (not a county) inside Hanover County, so it is pulled at the place level (summary level 160) in ACS and CHAS scripts and treated as a ninth local-summary geography. Unless otherwise noted, its data is included in Hanover County.
 - **Virginia** serves as the statewide benchmark.
 
 ### PUMS geography
 
 Microdata estimates use 2020-vintage PUMAs, which do not follow county lines everywhere.
 
-- **Core-3 (the regional PUMS default):** Chesterfield (3 PUMAs), Henrico (2), and Richmond city (2) — the three localities that tile cleanly into whole PUMAs.
+- **Regional PUMS default:** Chesterfield (3 PUMAs), Henrico (2), and Richmond city (2) — the three localities that tile cleanly into whole PUMAs.
 - **Hanover cannot be isolated in PUMS.** It is split across two multi-county PUMAs — one covering eastern Hanover with King William, New Kent, and Charles City; the other covering western Hanover with Goochland and Powhatan — so no PUMA combination yields Hanover alone. Hanover enters the analysis only through county-level ACS tables.
-- A **full-region PUMA set** (core-3 plus the two mixed outer PUMAs) exists for region-wide totals where the extra counties are acceptable; it is used sparingly and labeled when it appears.
+- A **full-region PUMA set** (the three localities above plus the two multi-county PUMAs) exists for region-wide totals where the extra counties are acceptable; it is used sparingly and labeled when it appears.
 
 ## Estimate reliability
 
@@ -65,7 +65,7 @@ ACS estimates for small geographies carry sampling error, flagged consistently f
 - **High reliability:** CV at or below 15 — reported without qualification.
 - **Medium reliability:** CV above 15 and at or below 30 — reported with a footnote identifying the cell as medium-reliability.
 - **Low reliability:** CV above 30 — the cell is suppressed rather than reported.
-- Reliability treatment applies to every secondary-locality and Ashland ACS estimate in the report.
+- Reliability treatment applies to every outer-locality and Ashland ACS estimate in the report.
 - Small PIT and eviction counts are reported as counts with a volatility caveat, never converted to rates.
 
 ### Race and ethnicity crosswalk
@@ -84,7 +84,7 @@ Homeownership by race and ethnicity comes from the nine letter-suffix versions o
 - **Another race combines three published categories** — American Indian and Alaska Native alone, Native Hawaiian and Other Pacific Islander alone, and some other race alone. Each is too small to report on its own: Native Hawaiian and Other Pacific Islander alone is under 200 households region-wide, with a CV above 40 at every grain and in every year. Combined counts add and their margins of error combine in quadrature.
 - **B25003A (White alone) is not used.** The report's White group is B25003H, which excludes Hispanic or Latino householders. B25003A remains in the row-level export for anyone who needs it.
 - **The six groups overlap, and do not sum to the household total.** Only the White group excludes Hispanic or Latino householders, so a Hispanic Black household is counted in both Black and Hispanic or Latino. B25003 publishes no race-alone-not-Hispanic tables, so the overlap cannot be removed at this table's grain. Rates by group are still valid; a sum across groups is not.
-- **Regional figures pool the four primary localities,** matching every other regional aggregate in this update. The nine published categories are also carried for each of the eight region localities and Virginia. There is no Ashland: at the town's size nearly every group falls below the CV-30 threshold.
+- **Regional figures pool the four core localities,** matching every other regional aggregate in this update. The nine published categories are also carried for each of the eight counties and cities in the Richmond region and Virginia. There is no Ashland: at the town's size nearly every group falls below the CV-30 threshold.
 - **Years are 2010-2014, 2015-2019, and 2020-2024** — the same non-overlapping windows used for overall tenure, so a rate by group can be read against the overall rate for the same period.
 - Reliability is computed per geography, group, and year. Because an ownership rate rests on the owner and the renter count together, the export also carries a rate-level tier taking the worse of the two; the figures suppress on that, not on the single-cell tier.
 
@@ -106,4 +106,4 @@ Every section compares its findings to the 2022 Richmond Regional Housing Framew
 - This update's anchor is the 2020–2024 ACS 5-year; the 2022 Framework used the 2016–2020 ACS 5-year. Overlapping multi-year windows differ by construction, so some movement between the two reports is structural rather than real-world change.
 - Changes since 2022 are therefore **logged and narrated, never gated**: a large swing prompts human review but never fails a build.
 - The 2022 baseline figures are transcribed from the published 2022 report, not recomputed, so the comparison is always against the numbers PHA actually published.
-- The 2022 report defined "the region" as the four primary localities only; regional comparisons against the 2022 baseline carry that narrower scope rather than the full 8-locality region.
+- The 2022 report defined "the region" as the four core localities only; regional comparisons against the 2022 baseline carry that narrower scope rather than the full Richmond region.

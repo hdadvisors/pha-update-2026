@@ -138,7 +138,7 @@ sev_loc <- burden_raw |>
 sev_v   <- \(x, col) sev_loc[[col]][sev_loc$locality == x]
 sev_pts <- \(x) 100 * (sev_v(x, "share_2024") - sev_v(x, "share_2019"))
 
-# CHAS Table 9: cost burden by householder race/ethnicity, 2018-22, pooled to the 4 primary
+# CHAS Table 9: cost burden by householder race/ethnicity, 2018-22, pooled to the 4 core
 # localities (sum estimates, never average locality shares). Race groups are mutually
 # exclusive: non-Hispanic race groups plus Hispanic (any race).
 chas_race <- read_rds("data/chas_race.rds")
@@ -221,7 +221,7 @@ loc_pal <- c("Richmond city" = unname(pha_color("Orange Deep")), "Chesterfield" 
 ```{r}
 #| label: fig-burden-trend
 #| fig-cap: "Renter cost burden is climbing again since 2019"
-#| fig-alt: "Two stacked bar charts of cost burden shares for renters and owners in the four primary Richmond region localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with 2010-2014 shown muted. Renter burden dips in 2015-2019 then rises in 2020-2024. Owner burden falls continuously over the full period."
+#| fig-alt: "Two stacked bar charts of cost burden shares for renters and owners in the four core Richmond region localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with 2010-2014 shown muted. Renter burden dips in 2015-2019 then rises in 2020-2024. Owner burden falls continuously over the full period."
 
 trend_df <- burden_reg |>
   mutate(
@@ -239,7 +239,7 @@ ggplot(trend_df, aes(x = period, y = share, fill = burden, alpha = period_alpha)
   labs(
     title = "Renter cost burden is climbing again since 2019",
     subtitle = paste0(
-      "Share of households by cost burden, four primary localities<br>",
+      "Share of households by cost burden, four core localities<br>",
       "2010–14 shown muted for context<br>",
       "<span style='color:", orange, "'>**Cost-burdened**</span> = 30–49%; ",
       "<span style='color:", red, "'>**severely cost-burdened**</span> = 50%+"
@@ -269,7 +269,7 @@ The 2022 Framework reported cost-burdened renters up by almost `r label_comma()(
 ```{r}
 #| label: fig-burden-locality
 #| fig-cap: "Renter cost burden tops 50 percent in Richmond, Henrico, and Chesterfield alike"
-#| fig-alt: "Dodged bar chart of 2020-2024 renter cost burden shares for Virginia and the four primary localities. Each geography shows two bars: cost-burdened (30-49 percent of income) and severely cost-burdened (50 percent or more). Shares cluster between 22 and 28 percent for both categories everywhere; Richmond has the highest severe share at 28 percent, and Hanover is lowest overall."
+#| fig-alt: "Dodged bar chart of 2020-2024 renter cost burden shares for Virginia and the four core localities. Each geography shows two bars: cost-burdened (30-49 percent of income) and severely cost-burdened (50 percent or more). Shares cluster between 22 and 28 percent for both categories everywhere; Richmond has the highest severe share at 28 percent, and Hanover is lowest overall."
 
 loc_df <- burden_raw |>
   filter(geoid %in% c(pha, "51"), year == 2024, tenure == "Renter",
@@ -308,7 +308,7 @@ The severity differs. In Richmond city, `r label_percent(accuracy = 1)(loc_sev("
 ```{r}
 #| label: fig-chas-ami
 #| fig-cap: "Cost burden is nearly universal below 30 percent of area median income"
-#| fig-alt: "Faceted bar chart of cost burden shares by household income band, as a percent of area median income (AMI), for owner and renter households in the four primary Richmond region localities. At 0-30% AMI, the large majority of renters and owners are cost-burdened, most of them severely. Burden falls steadily at each higher income band, dropping sharply above 100% AMI."
+#| fig-alt: "Faceted bar chart of cost burden shares by household income band, as a percent of area median income (AMI), for owner and renter households in the four core Richmond region localities. At 0-30% AMI, the large majority of renters and owners are cost-burdened, most of them severely. Burden falls steadily at each higher income band, dropping sharply above 100% AMI."
 
 chas_plot <- chas_reg |>
   mutate(burden = fct_rev(burden))
@@ -321,7 +321,7 @@ ggplot(chas_plot, aes(x = income_band, y = share, fill = burden)) +
   labs(
     title = "Cost burden is nearly universal below 30 percent of area median income",
     subtitle = paste0(
-      "Share of households by cost burden and income band, four primary localities<br>",
+      "Share of households by cost burden and income band, four core localities<br>",
       "<span style='color:", orange, "'>**Cost-burdened**</span> = 30–49% of income; ",
       "<span style='color:", red, "'>**severely cost-burdened**</span> = 50%+"
     ),
@@ -335,14 +335,14 @@ ggplot(chas_plot, aes(x = income_band, y = share, fill = burden)) +
 
 Among households below 30% AMI, `r label_percent(accuracy = 1)(chas_low_renter)` of renters and `r label_percent(accuracy = 1)(chas_low_owner)` of owners are cost-burdened, and most of them severely. `r label_percent(accuracy = 1)(chas_low_renter_sev)` of renters and `r label_percent(accuracy = 1)(chas_low_owner_sev)` of owners in this band pay half or more of their income toward housing.
 
-Burden falls sharply as income rises. At 50-80% AMI, `r label_percent(accuracy = 1)(chas_mid_renter)` of renters and `r label_percent(accuracy = 1)(chas_mid_owner)` of owners are burdened. Above 100% AMI, only `r label_percent(accuracy = 1)(chas_high_renter)` of renters and `r label_percent(accuracy = 1)(chas_high_owner)` of owners are. Renters are more burdened than owners in every band below 80% AMI, and the difference is widest at 30-50% AMI (`r label_percent(accuracy = 1)(chas_30_50_renter)` of renters against `r label_percent(accuracy = 1)(chas_30_50_owner)` of owners). All figures pool the four primary localities.
+Burden falls sharply as income rises. At 50-80% AMI, `r label_percent(accuracy = 1)(chas_mid_renter)` of renters and `r label_percent(accuracy = 1)(chas_mid_owner)` of owners are burdened. Above 100% AMI, only `r label_percent(accuracy = 1)(chas_high_renter)` of renters and `r label_percent(accuracy = 1)(chas_high_owner)` of owners are. Renters are more burdened than owners in every band below 80% AMI, and the difference is widest at 30-50% AMI (`r label_percent(accuracy = 1)(chas_30_50_renter)` of renters against `r label_percent(accuracy = 1)(chas_30_50_owner)` of owners). All figures pool the four core localities.
 
 ## Black and Hispanic households are cost-burdened at higher rates than White households
 
 ```{r}
 #| label: fig-chas-race
 #| fig-cap: "Black and Hispanic households are cost-burdened at higher rates than White households"
-#| fig-alt: "Faceted stacked bar chart of cost burden shares by householder race and ethnicity for renters and owners in the four primary Richmond region localities, 2018-2022. Among renters, Black households have the highest burdened share at about 55 percent, followed by Hispanic households at about 50 percent and households of another race at about 49 percent; White renters are at about 42 percent and Asian renters lowest at about 28 percent. Among owners, burdened shares are far lower: Black owners are highest at about 27 percent and White owners lowest at about 15 percent."
+#| fig-alt: "Faceted stacked bar chart of cost burden shares by householder race and ethnicity for renters and owners in the four core Richmond region localities, 2018-2022. Among renters, Black households have the highest burdened share at about 55 percent, followed by Hispanic households at about 50 percent and households of another race at about 49 percent; White renters are at about 42 percent and Asian renters lowest at about 28 percent. Among owners, burdened shares are far lower: Black owners are highest at about 27 percent and White owners lowest at about 15 percent."
 
 race_order <- race_burd |>
   filter(tenure == "Renter") |>
@@ -363,7 +363,7 @@ ggplot(race_plot, aes(x = race_group, y = share, fill = burden)) +
   labs(
     title = "Black and Hispanic households are cost-burdened<br>at higher rates than White households",
     subtitle = paste0(
-      "Share of households by cost burden and householder race, four primary localities<br>",
+      "Share of households by cost burden and householder race, four core localities<br>",
       "<span style='color:", orange, "'>**Cost-burdened**</span> = 30–49% of income; ",
       "<span style='color:", red, "'>**severely cost-burdened**</span> = 50%+"
     ),
@@ -388,7 +388,7 @@ CHAS assigns each household to one mutually exclusive group by the race of the h
 ```{r}
 #| label: fig-severe-trend
 #| fig-cap: "Severe burden is rising in the counties, easing in Richmond"
-#| fig-alt: "Line chart of the severely cost-burdened renter share for the four primary localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. Chesterfield, Hanover, and Henrico dip in 2015-2019, then rise again, while Richmond edges up slightly and then declines. Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall."
+#| fig-alt: "Line chart of the severely cost-burdened renter share for the four core localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. Chesterfield, Hanover, and Henrico dip in 2015-2019, then rise again, while Richmond edges up slightly and then declines. Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall."
 
 sev_df <- burden_raw |>
   filter(geoid %in% pha, tenure == "Renter", burden == "Severely cost-burdened") |>
@@ -423,7 +423,7 @@ ggplot(sev_df, aes(x = period, y = share, color = locality, group = locality)) +
   labs(
     title = "Severe burden is rising in the counties, easing in Richmond",
     subtitle = paste0(
-      "Share of renter households paying 50% or more of income on housing, primary localities<br>",
+      "Share of renter households paying 50% or more of income on housing, core localities<br>",
       "2010–14 shown muted for context · 2015–19 to 2020–24 change is the focus"
     ),
     caption = str_replace(acs_cap("B25070", year = "2010-2014, 2015-2019 & 2020-2024"),
@@ -435,7 +435,7 @@ ggplot(sev_df, aes(x = period, y = share, color = locality, group = locality)) +
   add_zero_line("y")
 ```
 
-Severe renter burden rose in every primary locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose `r label_number(accuracy = 0.1)(sev_pts("Chesterfield"))` points to `r label_percent(accuracy = 1)(sev_v("Chesterfield", "share_2024"))`, Hanover rose `r label_number(accuracy = 0.1)(sev_pts("Hanover"))` points to `r label_percent(accuracy = 1)(sev_v("Hanover", "share_2024"))`, and Henrico rose `r label_number(accuracy = 0.1)(sev_pts("Henrico"))` points to `r label_percent(accuracy = 1)(sev_v("Henrico", "share_2024"))`. Richmond city moved the other way, easing from `r label_percent(accuracy = 1)(sev_v("Richmond city", "share_2019"))` to `r label_percent(accuracy = 1)(sev_v("Richmond city", "share_2024"))`, though it still has the region's largest severe-burden caseload at about `r label_comma(accuracy = 100)(sev_v("Richmond city", "estimate_2024"))` renter households.
+Severe renter burden rose in every core locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose `r label_number(accuracy = 0.1)(sev_pts("Chesterfield"))` points to `r label_percent(accuracy = 1)(sev_v("Chesterfield", "share_2024"))`, Hanover rose `r label_number(accuracy = 0.1)(sev_pts("Hanover"))` points to `r label_percent(accuracy = 1)(sev_v("Hanover", "share_2024"))`, and Henrico rose `r label_number(accuracy = 0.1)(sev_pts("Henrico"))` points to `r label_percent(accuracy = 1)(sev_v("Henrico", "share_2024"))`. Richmond city moved the other way, easing from `r label_percent(accuracy = 1)(sev_v("Richmond city", "share_2019"))` to `r label_percent(accuracy = 1)(sev_v("Richmond city", "share_2024"))`, though it still has the region's largest severe-burden caseload at about `r label_comma(accuracy = 100)(sev_v("Richmond city", "estimate_2024"))` renter households.
 
 Chesterfield added the most severely burdened renter households of any locality, about `r label_comma(accuracy = 100)(sev_v("Chesterfield", "estimate_2024") - sev_v("Chesterfield", "estimate_2019"))` (from `r label_comma()(sev_v("Chesterfield", "estimate_2019"))` to `r label_comma()(sev_v("Chesterfield", "estimate_2024"))`), a `r label_percent(accuracy = 1)(sev_v("Chesterfield", "estimate_2024") / sev_v("Chesterfield", "estimate_2019") - 1)` increase in five years. The three counties had each dipped in 2015–19 before rising again, so their change across the full decade looks smaller than the last five years alone.
 
@@ -478,14 +478,14 @@ ggplot(occ_plot, aes(x = occ_title, y = annual_wage_median, fill = status)) +
 
 The FY2026 Fair Market Rent for a two-bedroom unit in the Richmond area is `r label_dollar()(fmr_2br)` a month. Renting at that level without spending more than 30% of income requires `r label_dollar()(income_2br)` a year. The median wage falls below that line in `r occ_n_below` of the ten largest occupations in the Richmond metro area.
 
-The lowest median among them is `r label_dollar()(occ_low$annual_wage_median)` for `r str_to_lower(occ_low$occ_title)`, and the highest is `r label_dollar()(occ_high$annual_wage_median)` for `r str_to_lower(occ_high$occ_title)`. Wages are individual earnings for one worker, and many renter households have more than one earner, so the chart is a benchmark for a single full-time income rather than a measure of household burden. The wage data cover the full Richmond metro area, which is broader than the four primary localities.
+The lowest median among them is `r label_dollar()(occ_low$annual_wage_median)` for `r str_to_lower(occ_low$occ_title)`, and the highest is `r label_dollar()(occ_high$annual_wage_median)` for `r str_to_lower(occ_high$occ_title)`. Wages are individual earnings for one worker, and many renter households have more than one earner, so the chart is a benchmark for a single full-time income rather than a measure of household burden. The wage data cover the full Richmond metro area, which is broader than the four core localities.
 
 ## Eviction filings have nearly recovered regionally, but Richmond still files fewer than before the pandemic
 
 ```{r}
 #| label: fig-eviction-trend
 #| fig-cap: "Eviction filings have nearly recovered regionally, but Richmond still files fewer than before the pandemic"
-#| fig-alt: "Line chart of annual eviction filings for the four primary localities, 2016 through 2025. All four localities drop sharply in 2020-2021, then recover. By 2025 Chesterfield filings exceed their 2019 level, Henrico and Hanover are near their 2019 level, and Richmond remains below its 2019 level."
+#| fig-alt: "Line chart of annual eviction filings for the four core localities, 2016 through 2025. All four localities drop sharply in 2020-2021, then recover. By 2025 Chesterfield filings exceed their 2019 level, Henrico and Hanover are near their 2019 level, and Richmond remains below its 2019 level."
 
 ggplot(evict_annual, aes(x = year, y = filings, color = locality, group = locality)) +
   geom_line(linewidth = 1) +
@@ -500,7 +500,7 @@ ggplot(evict_annual, aes(x = year, y = filings, color = locality, group = locali
   scale_y_continuous(labels = label_comma()) +
   labs(
     title = "Eviction filings have nearly recovered regionally,<br>but Richmond still files fewer than before the pandemic",
-    subtitle = "Annual eviction filings, four primary localities, 2016–2025",
+    subtitle = "Annual eviction filings, four core localities, 2016–2025",
     caption = eviction_cap(),
     x = NULL, y = NULL
   ) +
@@ -564,7 +564,7 @@ The 2022 Framework flagged the COVID-era jump in the point-in-time count from `r
 ```{r}
 #| label: fig-vdoe-trend
 #| fig-cap: "Homeless student counts have nearly doubled regionally since the pandemic"
-#| fig-alt: "Line chart of McKinney-Vento identified homeless student counts for the four primary localities' school divisions, 2020-21 through 2024-25. All four localities rise over the period. Henrico grows fastest, more than doubling from 551 to 1,219 students; Richmond, Chesterfield, and Hanover each grow at a slower but still substantial pace."
+#| fig-alt: "Line chart of McKinney-Vento identified homeless student counts for the four core localities' school divisions, 2020-21 through 2024-25. All four localities rise over the period. Henrico grows fastest, more than doubling from 551 to 1,219 students; Richmond, Chesterfield, and Hanover each grow at a slower but still substantial pace."
 
 ggplot(vdoe_raw, aes(x = school_year, y = mv_count, color = locality, group = locality)) +
   geom_line(linewidth = 1) +
@@ -579,7 +579,7 @@ ggplot(vdoe_raw, aes(x = school_year, y = mv_count, color = locality, group = lo
   scale_y_continuous(labels = label_comma()) +
   labs(
     title = "Homeless student counts have nearly doubled<br>regionally since the pandemic",
-    subtitle = "McKinney-Vento identified homeless students, four primary localities' school divisions",
+    subtitle = "McKinney-Vento identified homeless students, four core localities' school divisions",
     caption = vdoe_cap(),
     x = NULL, y = NULL
   ) +
@@ -588,7 +588,7 @@ ggplot(vdoe_raw, aes(x = school_year, y = mv_count, color = locality, group = lo
   add_zero_line("y")
 ```
 
-School divisions in the four primary localities identified `r label_comma()(vdoe_reg_2025)` students as homeless under the McKinney-Vento Act in 2024-25, up from `r label_comma()(vdoe_reg_2021)` in 2020-21. That is a `r label_percent(accuracy = 1)((vdoe_reg_2025 - vdoe_reg_2021) / vdoe_reg_2021)` increase over five school years.
+School divisions in the four core localities identified `r label_comma()(vdoe_reg_2025)` students as homeless under the McKinney-Vento Act in 2024-25, up from `r label_comma()(vdoe_reg_2021)` in 2020-21. That is a `r label_percent(accuracy = 1)((vdoe_reg_2025 - vdoe_reg_2021) / vdoe_reg_2021)` increase over five school years.
 
 Henrico's count more than doubled, from `r label_comma()(vdoe_henrico_2021)` to `r label_comma()(vdoe_henrico_2025)` (+`r label_percent(accuracy = 1)((vdoe_henrico_2025 - vdoe_henrico_2021) / vdoe_henrico_2021)`), the largest increase in the region. Richmond city's count rose `r label_percent(accuracy = 1)((vdoe_rich_2025 - vdoe_rich_2021) / vdoe_rich_2021)`, from `r label_comma()(vdoe_rich_2021)` to `r label_comma()(vdoe_rich_2025)` students. Hanover has the smallest count at `r label_comma()(vdoe_hanover_2025)` in 2024-25, though it grew at a rate similar to Chesterfield and Richmond city.
 

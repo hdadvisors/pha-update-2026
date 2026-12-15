@@ -34,6 +34,10 @@ Conventions for all Claude sessions on this project. **This is a report repo** u
 - **Manual data drops** for MLS and CoStar go straight into `data/raw/`. User provides them.
 - **Skills carry the boilerplate.** Invoke `/new-data-script` before writing a new `r/*.R` pull or prep script, and `/new-chapter` before a new section `.qmd`. Never regenerate the anatomy from scratch in context. Both live in-repo at `.claude/skills/`. Each reads a project-config block from this file, [METHODOLOGY.md](METHODOLOGY.md), and `_common.R` at invocation and creates a pha-shaped scaffold. Full exemplars and a conventions digest are in each skill's `references/`.
 
+## Reader-facing geography terms
+
+In chapters, charts, tables, and local pages, write **core localities** (Chesterfield, Hanover, Henrico, Richmond city), **outer localities** (Charles City, Goochland, New Kent, Powhatan), and **Richmond region** (all localities). Never write "primary" or "secondary" for readers, and never use "the region" for the four core localities. Prose for the PUMS three says "the three localities" or names them. Code names (`pha`, `secondary`, `puma_core3`) stay as they are.
+
 ## Data flow rule
 
 `r/` scripts write `data/*.rds` and, through `export_csv()`, `data-out/*.csv`. Chapters call `read_rds()` only. **Chapters never call APIs.**

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -40,10 +43,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aeddc29676b851ba24e8d04ba852dc56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-09a5b69bad41a4c69bbd388170c791c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -238,7 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./local-richmond.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Richmond City</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">City of Richmond</span></span></a>
   </div>
 </li>
       </ul>
@@ -362,7 +365,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <td>CHAS</td>
 <td>2018–2022</td>
 <td>huduser.gov download</td>
-<td>Cost burden by income band loaded; race and unit-affordability tables pending</td>
+<td>Cost burden by income band (Table 7) and renter-shortage/unit-affordability figures (Tables 8, 18C, 17B) loaded; cost burden by householder race and ethnicity (Table 9) loaded</td>
 </tr>
 <tr class="odd">
 <td>HUD Fair Market Rents and Small Area FMRs</td>
@@ -380,7 +383,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <td>BLS OEWS wages</td>
 <td>Latest release (May 2025 files), Richmond MSA</td>
 <td>Manual download</td>
-<td>Raw files staged; processing pending</td>
+<td>Processed (<code>r/oews.R</code>); used in the cost burden chapter</td>
 </tr>
 <tr class="even">
 <td>Bright MLS for-sale market</td>
@@ -392,7 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <td>CoStar multifamily market</td>
 <td>Quarterly, Richmond market</td>
 <td>Manual export by HDAdvisors</td>
-<td>Regional asking rent and vacancy loaded; submarket detail pending</td>
+<td>Regional and submarket asking rent loaded (10 submarkets in the four core localities); submarket vacancy and new-construction detail pending</td>
 </tr>
 <tr class="even">
 <td>Building Permits Survey (BPS)</td>
@@ -416,7 +419,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <td>HUD Picture of Subsidized Households (PSH)</td>
 <td>County extracts, 2020–2024</td>
 <td>Manual download</td>
-<td>Program-mix and voucher/public-housing unit counts loaded; LIHTC production not covered by this source — net-new scope, see <code>.planning/PLAN.md</code> Decisions</td>
+<td>Program-mix and voucher/public-housing unit counts loaded; LIHTC production not covered by this source — net-new scope, see <code>METHODOLOGY.md</code></td>
 </tr>
 <tr class="even">
 <td>Point-in-Time homelessness counts</td>
@@ -437,19 +440,19 @@ document.addEventListener("DOMContentLoaded", function () {
 <h2 data-number="A.2" class="anchored" data-anchor-id="geography-definitions"><span class="header-section-number">A.2</span> Geography definitions</h2>
 <p>The study area is the PlanRVA region, held constant across every source through vectors defined once in the project’s shared setup file.</p>
 <ul>
-<li><strong>Region (8 localities):</strong> Charles City, Chesterfield, Goochland, Hanover, Henrico, New Kent, and Powhatan counties, plus Richmond city. This is the full regional analysis universe.</li>
-<li><strong>Primary localities (4):</strong> Chesterfield, Hanover, Henrico, and Richmond city carry the core regional narrative.</li>
-<li><strong>Secondary localities (4):</strong> Charles City, Goochland, New Kent, and Powhatan appear in local summaries only, always with reliability flags (see below).</li>
-<li><strong>Town of Ashland:</strong> a Census place (not a county) inside Hanover County, so it is pulled at the place level (summary level 160) in ACS and CHAS scripts and treated as a ninth local-summary geography.</li>
+<li><strong>Richmond region:</strong> Charles City, Chesterfield, Goochland, Hanover, Henrico, New Kent, and Powhatan counties, plus Richmond city and the Town of Ashland. This is the full regional analysis universe.</li>
+<li><strong>Core localities (4):</strong> Chesterfield, Hanover, Henrico, and Richmond city carry the core regional narrative.</li>
+<li><strong>Outer localities (4):</strong> Charles City, Goochland, New Kent, and Powhatan appear in local summaries only, always with reliability flags (see below).</li>
+<li><strong>Town of Ashland:</strong> a Census place (not a county) inside Hanover County, so it is pulled at the place level (summary level 160) in ACS and CHAS scripts and treated as a ninth local-summary geography. Unless otherwise noted, its data is included in Hanover County.</li>
 <li><strong>Virginia</strong> serves as the statewide benchmark.</li>
 </ul>
 <section id="pums-geography" class="level3">
 <h3 class="anchored" data-anchor-id="pums-geography">PUMS geography</h3>
 <p>Microdata estimates use 2020-vintage PUMAs, which do not follow county lines everywhere.</p>
 <ul>
-<li><strong>Core-3 (the regional PUMS default):</strong> Chesterfield (3 PUMAs), Henrico (2), and Richmond city (2) — the three localities that tile cleanly into whole PUMAs.</li>
+<li><strong>Regional PUMS default:</strong> Chesterfield (3 PUMAs), Henrico (2), and Richmond city (2) — the three localities that tile cleanly into whole PUMAs.</li>
 <li><strong>Hanover cannot be isolated in PUMS.</strong> It is split across two multi-county PUMAs — one covering eastern Hanover with King William, New Kent, and Charles City; the other covering western Hanover with Goochland and Powhatan — so no PUMA combination yields Hanover alone. Hanover enters the analysis only through county-level ACS tables.</li>
-<li>A <strong>full-region PUMA set</strong> (core-3 plus the two mixed outer PUMAs) exists for region-wide totals where the extra counties are acceptable; it is used sparingly and labeled when it appears.</li>
+<li>A <strong>full-region PUMA set</strong> (the three localities above plus the two multi-county PUMAs) exists for region-wide totals where the extra counties are acceptable; it is used sparingly and labeled when it appears.</li>
 </ul>
 </section>
 </section>
@@ -460,7 +463,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><strong>High reliability:</strong> CV at or below 15 — reported without qualification.</li>
 <li><strong>Medium reliability:</strong> CV above 15 and at or below 30 — reported with a footnote identifying the cell as medium-reliability.</li>
 <li><strong>Low reliability:</strong> CV above 30 — the cell is suppressed rather than reported.</li>
-<li>Reliability treatment applies to every secondary-locality and Ashland ACS estimate in the report.</li>
+<li>Reliability treatment applies to every outer-locality and Ashland ACS estimate in the report.</li>
 <li>Small PIT and eviction counts are reported as counts with a volatility caveat, never converted to rates.</li>
 </ul>
 <section id="race-and-ethnicity-crosswalk" class="level3">
@@ -511,7 +514,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><strong>Another race combines three published categories</strong> — American Indian and Alaska Native alone, Native Hawaiian and Other Pacific Islander alone, and some other race alone. Each is too small to report on its own: Native Hawaiian and Other Pacific Islander alone is under 200 households region-wide, with a CV above 40 at every grain and in every year. Combined counts add and their margins of error combine in quadrature.</li>
 <li><strong>B25003A (White alone) is not used.</strong> The report’s White group is B25003H, which excludes Hispanic or Latino householders. B25003A remains in the row-level export for anyone who needs it.</li>
 <li><strong>The six groups overlap, and do not sum to the household total.</strong> Only the White group excludes Hispanic or Latino householders, so a Hispanic Black household is counted in both Black and Hispanic or Latino. B25003 publishes no race-alone-not-Hispanic tables, so the overlap cannot be removed at this table’s grain. Rates by group are still valid; a sum across groups is not.</li>
-<li><strong>Regional figures pool the four primary localities,</strong> matching every other regional aggregate in this update. The nine published categories are also carried for each of the eight region localities and Virginia. There is no Ashland: at the town’s size nearly every group falls below the CV-30 threshold.</li>
+<li><strong>Regional figures pool the four core localities,</strong> matching every other regional aggregate in this update. The nine published categories are also carried for each of the eight counties and cities in the Richmond region and Virginia. There is no Ashland: at the town’s size nearly every group falls below the CV-30 threshold.</li>
 <li><strong>Years are 2010-2014, 2015-2019, and 2020-2024</strong> — the same non-overlapping windows used for overall tenure, so a rate by group can be read against the overall rate for the same period.</li>
 <li>Reliability is computed per geography, group, and year. Because an ownership rate rests on the owner and the renter count together, the export also carries a rate-level tier taking the worse of the two; the figures suppress on that, not on the single-cell tier.</li>
 </ul>
@@ -526,6 +529,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><strong>Ownership assumptions are provisional placeholders, pending PHA input:</strong> a 10 percent down payment, a 30-year fixed term at the current Freddie Mac PMMS rate, property tax at 1.0 percent of home value annually, and $1,500/year in homeowners insurance — one regional figure rather than a per-locality rate. Private mortgage insurance is not modeled. PHA review of these figures against local lending norms is expected to refine them.</li>
 <li><strong>AMI bands</strong> come from HUD’s FY2026 Section 8 Income Limits for the region’s single HUD area (“Richmond, VA HUD Metro FMR Area,” confirmed to cover all 8 <code>rr</code> counties identically rather than assumed). HUD publishes 30, 50, and 80 percent limits by household size; 100 and 120 percent are derived by applying the same household-size scaling factor embedded in the 50 percent limits to the published median family income (<code>r/hud_ami.R</code>). The gaps chapter’s price-point figures reference the 4-person limit as the headline “area median income,” the same convention HUD and NLIHC use for headline AMI reporting.</li>
 <li><strong>The starter-home cut in <code>gaps.qmd</code></strong> compares a current-dollar (FY2026) income threshold against CHAS 2018-2022 renter households grouped by relative-AMI band — a vintage mismatch (current income limits vs.&nbsp;a 2018-2022 area median) stated as a caveat in the chapter, not resolved, pending the PUMS-based rebuild.</li>
+<li><strong>CHAS’s renter-shortage figures compare two income concepts that are close but not identical.</strong> A home’s rent tier (“affordable at 30% of area median income,” RHUD30) is priced against a <em>generic</em> household sized to the unit’s bedroom count, while the household counts it’s compared against use each household’s <em>actual</em> size. A small and a large extremely-low-income household are measured against the same rent threshold even though their real affordability constraint differs by family size. This is how HUD itself defines these figures — not a processing choice made here — and is a caveat to carry into any figure built from <code>chas_gap</code>, not something further data work resolves.</li>
 </ul>
 </section>
 <section id="comparing-to-the-2022-framework" class="level2" data-number="A.5">
@@ -535,7 +539,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>This update’s anchor is the 2020–2024 ACS 5-year; the 2022 Framework used the 2016–2020 ACS 5-year. Overlapping multi-year windows differ by construction, so some movement between the two reports is structural rather than real-world change.</li>
 <li>Changes since 2022 are therefore <strong>logged and narrated, never gated</strong>: a large swing prompts human review but never fails a build.</li>
 <li>The 2022 baseline figures are transcribed from the published 2022 report, not recomputed, so the comparison is always against the numbers PHA actually published.</li>
-<li>The 2022 report defined “the region” as the four primary localities only; regional comparisons against the 2022 baseline carry that narrower scope rather than the full 8-locality region.</li>
+<li>The 2022 report defined “the region” as the four core localities only; regional comparisons against the 2022 baseline carry that narrower scope rather than the full Richmond region.</li>
 </ul>
 
 
@@ -944,8 +948,8 @@ document.addEventListener("DOMContentLoaded", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./local-richmond.html" class="pagination-link" aria-label="Richmond City">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Richmond City</span></span>
+      <a href="./local-richmond.html" class="pagination-link" aria-label="City of Richmond">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">City of Richmond</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

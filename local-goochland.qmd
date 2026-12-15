@@ -1,6 +1,6 @@
 ---
 title: "Goochland County"
-subtitle: "Secondary locality"
+subtitle: "Outer locality"
 ---
 
 ```{r}

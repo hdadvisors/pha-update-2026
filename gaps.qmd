@@ -6,7 +6,7 @@
      only; fig-alt throughout.
      Sections 1-2 read data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R): the at-or-below-50%-AMI
      decomposition printed on the Richmond, Henrico, and Chesterfield fact sheets, plus their
-     sum as the core-3 total. Keep vocabulary and counts identical to the sheets.
+     sum as the three-locality total. Keep vocabulary and counts identical to the sheets.
      Sections 3-4 built from MLS + FRED + ACS + CHAS + HUD income limits (r/gaps.R,
      r/affordcalc.R, r/hud_ami.R). -->
 
@@ -36,11 +36,11 @@ base_gap30 <- baseline |> filter(metric == "rental_gap_30ami") |> pull(value)
 
 # ---- Rental gap: fact-sheet decomposition, renters at or below 50% AMI --------
 # data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R) carries the same components the
-# local fact sheets print; the Core-3 total is the sum of the three localities.
-loc_order <- c("Richmond", "Henrico", "Chesterfield", "Core-3 total")
-sheet <- sheet |> mutate(short_name = factor(short_name, levels = loc_order)) |> arrange(short_name)
+# local fact sheets print; the three-locality total is the sum of the three localities.
+loc_order <- c("Richmond", "Henrico", "Chesterfield", "Three-locality total")
+sheet <- sheet |> mutate(short_name = recode_values(short_name, "Core-3 total" ~ "Three-locality total", default = short_name)) |> mutate(short_name = factor(short_name, levels = loc_order)) |> arrange(short_name)
 sp <- function(nm, col) sheet[[col]][sheet$short_name == nm]
-core <- "Core-3 total"
+core <- "Three-locality total"
 locs3 <- loc_order[1:3]
 
 gap_share <- sheet |> transmute(short_name, burden_share = gap / need)
@@ -49,14 +49,14 @@ higher_share <- sheet |> transmute(short_name, higher_share = occupied_higher / 
 
 This section quantifies the region's housing shortfall three ways: the rental homes very low-income renters need, renters positioned to become owners, and the income required to buy at today's prices.
 
-The first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the core three. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four primary localities.
+The first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the three-locality group. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four core localities.
 
 ## Most renters with very low incomes don't have an affordable home
 
 ```{r}
 #| label: fig-need-split
-#| fig-cap: "Across the core three, only about half of the homes very low-income renters need are occupied by renters at that income"
-#| fig-alt: "Horizontal bars for Richmond city, Henrico, Chesterfield, and the core-3 total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the core three, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built."
+#| fig-cap: "Across the three localities, only about half of the homes very low-income renters need are occupied by renters at that income"
+#| fig-alt: "Horizontal bars for Richmond city, Henrico, Chesterfield, and the three-locality total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the three localities, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built."
 
 comp_lv <- c("Occupied by renters below 50% AMI", "Occupied by higher-income earners", "Needed but not built")
 
@@ -100,7 +100,7 @@ ggplot() +
   add_zero_line("x")
 ```
 
-The core three need `r label_comma()(sp(core, "need"))` affordable homes for renters earning 50% AMI or below. Of those renters, `r label_comma()(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) need an affordable home or help affording the one they are in. In each of the three localities, between `r label_percent(accuracy = 1)(min(gap_share$burden_share[gap_share$short_name %in% locs3]))` and `r label_percent(accuracy = 1)(max(gap_share$burden_share[gap_share$short_name %in% locs3]))` of very low-income renters are cost-burdened.
+The three localities need `r label_comma()(sp(core, "need"))` affordable homes for renters earning 50% AMI or below. Of those renters, `r label_comma()(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) need an affordable home or help affording the one they are in. In each of the three localities, between `r label_percent(accuracy = 1)(min(gap_share$burden_share[gap_share$short_name %in% locs3]))` and `r label_percent(accuracy = 1)(max(gap_share$burden_share[gap_share$short_name %in% locs3]))` of very low-income renters are cost-burdened.
 
 Supply falls short in two ways. Only `r label_comma()(sp(core, "occupied_below"))` of the homes needed are occupied by renters below 50% AMI. Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))`, and `r label_comma()(sp(core, "not_built"))` more units are needed but not built.
 
@@ -143,7 +143,7 @@ gap_tbl |>
 ```{r}
 #| label: fig-higher-income
 #| fig-cap: "Higher-income earners occupy over a third of the homes affordable at 50 percent AMI"
-#| fig-alt: "Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the core three. The remainder is occupied by renters below 50 percent AMI."
+#| fig-alt: "Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the three localities. The remainder is occupied by renters below 50 percent AMI."
 
 hi_plot <- sheet |>
   transmute(locality = short_name,
@@ -178,16 +178,16 @@ ggplot(hi_plot, aes(x = share, y = locality, fill = occupant)) +
   add_zero_line("x")
 ```
 
-Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))` of the `r label_comma()(sp(core, "occupied_below") + sp(core, "occupied_higher"))` homes affordable to renters at or below 50% AMI across the core three, or `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core])`. The share is highest in Chesterfield (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Chesterfield"])`) and lowest in Richmond city (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Richmond"])`), with Henrico at `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Henrico"])`.
+Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))` of the `r label_comma()(sp(core, "occupied_below") + sp(core, "occupied_higher"))` homes affordable to renters at or below 50% AMI across the three localities, or `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core])`. The share is highest in Chesterfield (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Chesterfield"])`) and lowest in Richmond city (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Richmond"])`), with Henrico at `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Henrico"])`.
 
-Beyond those homes, `r label_comma()(sp(core, "not_built"))` additional units are needed but not built. That is `r label_percent(accuracy = 1)(sp(core, "not_built") / sp(core, "need"))` of the core-three need.
+Beyond those homes, `r label_comma()(sp(core, "not_built"))` additional units are needed but not built. That is `r label_percent(accuracy = 1)(sp(core, "not_built") / sp(core, "need"))` of the three-locality need.
 
 ## Starter homes out of reach for most renters
 
 ```{r}
 #| label: fig-starter-gap
 #| fig-cap: "Most renter households fall short of the income a starter home now requires"
-#| fig-alt: "Column chart of renter households in the four primary localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households."
+#| fig-alt: "Column chart of renter households in the four core localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households."
 
 bands_plot <- bands |>
   mutate(status = case_when(
@@ -207,7 +207,7 @@ ggplot(bands_plot, aes(x = income_band, y = households, fill = status)) +
   labs(
     title = "Most renter households fall short of the income a starter home now requires",
     subtitle = paste0(
-      "Renter households by HUD AMI band, four primary localities<br>",
+      "Renter households by HUD AMI band, four core localities<br>",
       "<span style='color:", red, "'>**Below**</span>, ",
       "<span style='color:", orange, "'>**straddling**</span>, and ",
       "<span style='color:", green, "'>**at or above**</span> the income needed to buy an entry-level home"
@@ -230,7 +230,7 @@ The entry-level threshold (`r round(st$ami_pct)`% of the region's four-person ar
 ```{r}
 #| label: fig-min-income
 #| fig-cap: "Even entry-level homes now require six-figure household income across the board"
-#| fig-alt: "Column chart showing the share of four-primary-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify."
+#| fig-alt: "Column chart showing the share of four-core-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify."
 
 income_table |>
   filter(structure_type == "All types") |>
@@ -243,7 +243,7 @@ income_table |>
   labs(
     title = "Buying even an entry-level home now takes six-figure income",
     subtitle = paste0(
-      "Share of households in the four primary localities earning enough to buy<br>",
+      "Share of households in the four core localities earning enough to buy<br>",
       "By price point, trailing 12 months of MLS sales at the current mortgage rate"
     ),
     caption = paste0(mls_cap("trailing 12 months"), " Rate uses the current 30-year Freddie Mac PMMS."),

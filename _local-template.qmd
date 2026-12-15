@@ -115,7 +115,7 @@ h2_assist <- paste0("About ", num(round(loc$hud_units, -2)), " HUD-assisted home
                     num(near_term$units), " units’ subsidies expiring by 2030")
 ```
 
-This page summarizes housing market conditions, affordability, and the affordable housing gap for `r the_name`. It is the web companion to the printed local highlights sheet, with more context on each measure. Regional comparisons use the eight localities in the Richmond region.
+This page summarizes housing market conditions, affordability, and the affordable housing gap for `r the_name`. It is the web companion to the printed local highlights sheet, with more context on each measure. Regional comparisons use the nine localities in the Richmond region.
 
 ## Key takeaways
 
@@ -178,7 +178,7 @@ glance |>
   cols_align("right", columns = c(local, region, vs)) |>
   tab_style(cell_text(weight = "bold"), cells_body(columns = local)) |>
   gt_pha(source = paste(
-    "Region = the eight Richmond-region localities. Orange means less affordable than the region and teal means more affordable.",
+    "Region = the nine Richmond-region localities. Orange means less affordable than the region and teal means more affordable.",
     paste0("Income needed assumes rent at 30% of income and, for buying, 10% down, a 28% front-end ratio, and a ",
            "30-year mortgage at ", pmms_now, "%."),
     if (!is_costar) "Regional rent comparisons are omitted because CoStar and ACS rents are not on the same basis." else NULL,

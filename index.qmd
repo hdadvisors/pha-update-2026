@@ -24,25 +24,16 @@ HDAdvisors for the Partnership for Housing Affordability (PHA). It refreshes the
 Each section leads with what changed since the 2022 Data Update and organizes its findings
 by major takeaways.
 
-## Geographies covered
+## Geographic scope
 
-This update includes all nine jurisdictions in the PlanRVA region. 
+This update covers the nine localities in the [PlanRVA region](https://planrva.org/home/our-localities/). The table below defines terms used throughout the report to describe parts of the region.
 
-**Regional findings**
+| Area | Localities |
+|---|---|
+| **Richmond region** | All localities |
+| **Core localities** | Chesterfield County, Hanover County, Henrico County, City of Richmond |
+| **Outer localities** | Charles City County, Goochland County, New Kent County, Powhatan County |
 
-Unless noted otherwise, the regional analysis only covers these four primary localities:
+Most of the regional findings cover the **core localities** only. Local summaries are available for all localities, including the Town of Ashland.
 
-- Chesterfield County
-- Hanover County
-- Henrico County
-- City of Richmond
-
-**Local summaries**
-
-Locality-level summaries are provided for the jurisdictions listed above, and for the five remaining secondary localities:
-
-- Charles City County
-- Goochland County
-- New Kent County
-- Powhatan County
-- Town of Ashland
+Unless otherwise noted, data for the Town of Ashland is included in Hanover County.

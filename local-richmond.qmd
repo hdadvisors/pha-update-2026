@@ -1,6 +1,6 @@
 ---
 title: "City of Richmond"
-subtitle: "Local summary · Primary locality"
+subtitle: "Local summary · Core locality"
 # Content switches for _local-template.qmd. These must match the locality's row in
 # data/local_summary.rds (gap_method, rent_source, show_assisted); the template asserts it.
 gap_pums: true

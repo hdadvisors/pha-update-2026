@@ -42,7 +42,7 @@ cur_proj_pct <- proj_2050_4loc / pop_2020_4loc - 1
 ::: {.callout-note}
 ## Since 2022
 
-The 2022 Data Update projected the primary region would reach
+The 2022 Data Update projected the core region would reach
 **`r label_comma()(base_proj_2050)` residents by 2050**, growth of
 **+`r base_proj_pct`%** from 2020. The Weldon Cooper Center's updated 2025-release
 projections now put the 2050 total at **`r label_comma()(round(proj_2050_4loc))`**
@@ -57,7 +57,7 @@ the Framework was published.
 ```{r}
 #| label: fig-pop-trend
 #| fig-cap: "Over 50,000 new residents since the 2020 census"
-#| fig-alt: "Line chart of total population in the four primary Richmond region localities. Annual population estimates from 2020 to 2025 are highlighted in teal, showing continued growth. Decennial census counts for 2000, 2010, and 2020 are shown muted in the background for long-term context."
+#| fig-alt: "Line chart of total population in the four core Richmond region localities. Annual population estimates from 2020 to 2025 are highlighted in teal, showing continued growth. Decennial census counts for 2000, 2010, and 2020 are shown muted in the background for long-term context."
 
 pop_hist <- decennial |>
   filter(label == "Total population", geoid %in% pha) |>
@@ -95,14 +95,14 @@ ggplot() +
   theme_pha()
 ```
 
-The four primary localities added about `r label_comma()(round(pop_chg, -3))` residents between the 2020 census and the 2025 population estimate, growth of `r label_percent(accuracy = 0.1)(pop_pct)` in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.
+The four core localities added about `r label_comma()(round(pop_chg, -3))` residents between the 2020 census and the 2025 population estimate, growth of `r label_percent(accuracy = 0.1)(pop_pct)` in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.
 
 ## Most growth still comes from people moving into region
 
 ```{r}
 #| label: fig-components
 #| fig-cap: "Migration, not births, drives the region's population growth"
-#| fig-alt: "Grouped bar chart of annual components of population change in the four primary localities, 2021 to 2025. Net migration bars are substantially larger than natural change bars in every year. Natural change (births minus deaths) stays small — well under 2,000 residents per year."
+#| fig-alt: "Grouped bar chart of annual components of population change in the four core localities, 2021 to 2025. Net migration bars are substantially larger than natural change bars in every year. Natural change (births minus deaths) stays small — well under 2,000 residents per year."
 
 components <- pep |>
   filter(geoid %in% pha, variable %in% c("NATURALCHG", "NETMIG"), year >= 2021) |>
@@ -137,7 +137,7 @@ Most of the region's demand pressure therefore comes from households that arrive
 ```{r}
 #| label: fig-projections
 #| fig-cap: "Chesterfield is projected to pass 500,000 residents by 2050"
-#| fig-alt: "Line chart of projected total population for the four primary localities from the 2020 census to 2050. Chesterfield rises from about 365,000 to 520,000, Henrico from 334,000 to 416,000, Richmond city from 227,000 to 276,000, and Hanover from 110,000 to 139,000. All four lines rise across the whole period."
+#| fig-alt: "Line chart of projected total population for the four core localities from the 2020 census to 2050. Chesterfield rises from about 365,000 to 520,000, Henrico from 334,000 to 416,000, Richmond city from 227,000 to 276,000, and Hanover from 110,000 to 139,000. All four lines rise across the whole period."
 
 proj <- bind_rows(
   decennial |>
@@ -165,7 +165,7 @@ ggplot(proj, aes(year, pop, color = locality)) +
   scale_x_continuous(breaks = c(2020, 2030, 2040, 2050), limits = c(2020, 2058)) +
   labs(
     title = "Chesterfield is projected to pass 500,000 residents by 2050",
-    subtitle = "Projected total population, four primary localities<br>2020 census count to 2050",
+    subtitle = "Projected total population, four core localities<br>2020 census count to 2050",
     caption = paste(dec_cap("2020"), str_remove(wc_cap(), fixed("**Source:** "))),
     x = NULL, y = NULL
   ) +
@@ -173,14 +173,14 @@ ggplot(proj, aes(year, pop, color = locality)) +
   theme(legend.position = "none")
 ```
 
-Weldon Cooper Center projections show all four primary localities gaining population through 2050, with none leveling off. Chesterfield grows fastest, rising 43% to about 520,000 residents, compared with the 38% growth projected in the 2022 Framework. Hanover (+27%, to 139,000), Henrico (+25%, to 416,000), and Richmond city (+22%, to 276,000) grow more slowly but continue to add residents through 2050.
+Weldon Cooper Center projections show all four core localities gaining population through 2050, with none leveling off. Chesterfield grows fastest, rising 43% to about 520,000 residents, compared with the 38% growth projected in the 2022 Framework. Hanover (+27%, to 139,000), Henrico (+25%, to 416,000), and Richmond city (+22%, to 276,000) grow more slowly but continue to add residents through 2050.
 
 ## Older adults becoming larger share of population
 
 ```{r}
 #| label: fig-age
 #| fig-cap: "Nearly one in three residents is now 55 or older"
-#| fig-alt: "Population pyramid of the four primary localities by age group and sex from the 2020-2024 ACS. The 25-34 age group is the largest. Residents 55 and older account for nearly a third of the population. Male and female bars are roughly symmetric, with women outnumbering men at ages 75 and over."
+#| fig-alt: "Population pyramid of the four core localities by age group and sex from the 2020-2024 ACS. The 25-34 age group is the largest. Residents 55 and older account for nearly a third of the population. Male and female bars are roughly symmetric, with women outnumbering men at ages 75 and over."
 
 age_groups <- c(
   "Under 5 years" = "Under 5", "5 to 9 years" = "5-14", "10 to 14 years" = "5-14",
@@ -241,7 +241,7 @@ Older residents have different housing needs. About `r label_comma()(round(sr_al
 ```{r}
 #| label: fig-income
 #| fig-cap: "Households in every locality have seen incomes grow"
-#| fig-alt: "Dot plot of median household income for the four primary localities at three ACS vintages: 2014, 2019, and 2024. The 2014 point is muted grey; the 2019-to-2024 segment is highlighted. Richmond city is lowest in 2024 at about $65,000. All four localities show consistent income gains since both 2014 and 2019."
+#| fig-alt: "Dot plot of median household income for the four core localities at three ACS vintages: 2014, 2019, and 2024. The 2014 point is muted grey; the 2019-to-2024 segment is highlighted. Richmond city is lowest in 2024 at about $65,000. All four localities show consistent income gains since both 2014 and 2019."
 
 mhi <- income |>
   filter(table == "B19013", geoid %in% pha) |>
@@ -282,7 +282,7 @@ ggplot(mhi, aes(estimate, locality)) +
   theme(legend.position = "none")
 ```
 
-Median household income rose at least 23% in every primary locality between 2019 and 2024. Chesterfield had the slowest growth (+23%). Richmond city had the fastest (+37%, from $47,250 to $64,587), but its median is still the lowest of the four.
+Median household income rose at least 23% in every core locality between 2019 and 2024. Chesterfield had the slowest growth (+23%). Richmond city had the fastest (+37%, from $47,250 to $64,587), but its median is still the lowest of the four.
 
 The gains extend back further. Since 2014, every locality's median has risen at least 40%. Each ACS vintage is reported in its own survey-year dollars, so these changes are nominal and partly reflect inflation.
 

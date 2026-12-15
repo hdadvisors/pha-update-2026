@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./local-richmond.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Richmond City</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">City of Richmond</span></span></a>
   </div>
 </li>
       </ul>
@@ -313,28 +313,28 @@ document.addEventListener("DOMContentLoaded", function () {
      only; fig-alt throughout.
      Sections 1-2 read data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R): the at-or-below-50%-AMI
      decomposition printed on the Richmond, Henrico, and Chesterfield fact sheets, plus their
-     sum as the core-3 total. Keep vocabulary and counts identical to the sheets.
+     sum as the three-locality total. Keep vocabulary and counts identical to the sheets.
      Sections 3-4 built from MLS + FRED + ACS + CHAS + HUD income limits (r/gaps.R,
      r/affordcalc.R, r/hud_ami.R). -->
 <p>This section quantifies the region’s housing shortfall three ways: the rental homes very low-income renters need, renters positioned to become owners, and the income required to buy at today’s prices.</p>
-<p>The first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the core three. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four primary localities.</p>
+<p>The first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the three-locality group. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four core localities.</p>
 <section id="most-renters-with-very-low-incomes-dont-have-an-affordable-home" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="most-renters-with-very-low-incomes-dont-have-an-affordable-home"><span class="header-section-number">4.1</span> Most renters with very low incomes don’t have an affordable home</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-need-split" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Horizontal bars for Richmond city, Henrico, Chesterfield, and the core-3 total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the core three, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built.">
+<div id="fig-need-split" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Horizontal bars for Richmond city, Henrico, Chesterfield, and the three-locality total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the three localities, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built." data-fig-align="left">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-need-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="gaps_files/figure-html/fig-need-split-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal bars for Richmond city, Henrico, Chesterfield, and the core-3 total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the core three, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built.">
+<img src="gaps_files/figure-html/fig-need-split-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal bars for Richmond city, Henrico, Chesterfield, and the three-locality total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the three localities, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-need-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: Across the core three, only about half of the homes very low-income renters need are occupied by renters at that income
+Figure&nbsp;4.1: Across the three localities, only about half of the homes very low-income renters need are occupied by renters at that income
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The core three need 53,809 affordable homes for renters earning 50% AMI or below. Of those renters, 45,189 (84%) need an affordable home or help affording the one they are in. In each of the three localities, between 81% and 88% of very low-income renters are cost-burdened.</p>
+<p>The three localities need 53,809 affordable homes for renters earning 50% AMI or below. Of those renters, 45,189 (84%) need an affordable home or help affording the one they are in. In each of the three localities, between 81% and 88% of very low-income renters are cost-burdened.</p>
 <p>Supply falls short in two ways. Only 27,289 of the homes needed are occupied by renters below 50% AMI. Higher-income earners occupy 15,058, and 11,462 more units are needed but not built.</p>
 <div class="cell" data-layout-align="left">
 <div id="tbl-gap-sheet" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="left">
@@ -351,7 +351,7 @@ Table&nbsp;4.1: Affordable homes needed by renters at or below 50 percent AMI, c
 <th style="text-align: right;" data-quarto-table-cell-role="th">Richmond</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Henrico</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Chesterfield</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Core-3 total</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Three-locality total</th>
 </tr>
 </thead>
 <tbody>
@@ -436,10 +436,10 @@ Table&nbsp;4.1: Affordable homes needed by renters at or below 50 percent AMI, c
 <h2 data-number="4.2" class="anchored" data-anchor-id="higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need"><span class="header-section-number">4.2</span> Higher-income households occupy many of the homes very low-income renters need</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-higher-income" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the core three. The remainder is occupied by renters below 50 percent AMI.">
+<div id="fig-higher-income" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the three localities. The remainder is occupied by renters below 50 percent AMI." data-fig-align="left">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-higher-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="gaps_files/figure-html/fig-higher-income-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the core three. The remainder is occupied by renters below 50 percent AMI.">
+<img src="gaps_files/figure-html/fig-higher-income-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the three localities. The remainder is occupied by renters below 50 percent AMI.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-higher-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.2: Higher-income earners occupy over a third of the homes affordable at 50 percent AMI
@@ -448,17 +448,17 @@ Figure&nbsp;4.2: Higher-income earners occupy over a third of the homes affordab
 </div>
 </div>
 </div>
-<p>Higher-income earners occupy 15,058 of the 42,347 homes affordable to renters at or below 50% AMI across the core three, or 36%. The share is highest in Chesterfield (46%) and lowest in Richmond city (31%), with Henrico at 37%.</p>
-<p>Beyond those homes, 11,462 additional units are needed but not built. That is 21% of the core-three need.</p>
+<p>Higher-income earners occupy 15,058 of the 42,347 homes affordable to renters at or below 50% AMI across the three localities, or 36%. The share is highest in Chesterfield (46%) and lowest in Richmond city (31%), with Henrico at 37%.</p>
+<p>Beyond those homes, 11,462 additional units are needed but not built. That is 21% of the three-locality need.</p>
 </section>
 <section id="starter-homes-out-of-reach-for-most-renters" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="starter-homes-out-of-reach-for-most-renters"><span class="header-section-number">4.3</span> Starter homes out of reach for most renters</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-starter-gap" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Column chart of renter households in the four primary localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households.">
+<div id="fig-starter-gap" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Column chart of renter households in the four core localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households." data-fig-align="left">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-starter-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="gaps_files/figure-html/fig-starter-gap-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Column chart of renter households in the four primary localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households.">
+<img src="gaps_files/figure-html/fig-starter-gap-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Column chart of renter households in the four core localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-starter-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.3: Most renter households fall short of the income a starter home now requires
@@ -475,10 +475,10 @@ Figure&nbsp;4.3: Most renter households fall short of the income a starter home 
 <h2 data-number="4.4" class="anchored" data-anchor-id="what-renters-need-to-buy-their-first-home"><span class="header-section-number">4.4</span> What renters need to buy their first home</h2>
 <div class="cell" data-layout-align="left">
 <div class="cell-output-display">
-<div id="fig-min-income" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left" alt="Column chart showing the share of four-primary-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify.">
+<div id="fig-min-income" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Column chart showing the share of four-core-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify." data-fig-align="left">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-min-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="gaps_files/figure-html/fig-min-income-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Column chart showing the share of four-primary-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify.">
+<img src="gaps_files/figure-html/fig-min-income-1.png" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:100.0%" alt="Column chart showing the share of four-core-locality households with income at or above what's needed to buy the region's entry-level, typical, and upper-quartile home, using trailing-12-month MLS sale prices and the current 30-year mortgage rate. Entry-level (25th percentile, $335,000) requires about $99,000 and 45 percent of households qualify. Typical (median, $420,000) requires about $123,000 and 35 percent qualify. Upper quartile ($560,000) requires about $162,000 and 23 percent qualify.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-min-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.4: Even entry-level homes now require six-figure household income across the board

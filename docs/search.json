@@ -10,11 +10,11 @@
     ]
   },
   {
-    "objectID": "index.html#geographies-covered",
-    "href": "index.html#geographies-covered",
+    "objectID": "index.html#geographic-scope",
+    "href": "index.html#geographic-scope",
     "title": "Richmond Regional Housing Framework",
-    "section": "Geographies covered",
-    "text": "Geographies covered\nThis update includes all nine jurisdictions in the PlanRVA region.\nRegional findings\nUnless noted otherwise, the regional analysis only covers these four primary localities:\n\nChesterfield County\nHanover County\nHenrico County\nCity of Richmond\n\nLocal summaries\nLocality-level summaries are provided for the jurisdictions listed above, and for the five remaining secondary localities:\n\nCharles City County\nGoochland County\nNew Kent County\nPowhatan County\nTown of Ashland",
+    "section": "Geographic scope",
+    "text": "Geographic scope\nThis update covers the nine localities in the PlanRVA region. The table below defines terms used throughout the report to describe parts of the region.\n\n\n\n\n\n\n\nArea\nLocalities\n\n\n\n\nRichmond region\nAll localities\n\n\nCore localities\nChesterfield County, Hanover County, Henrico County, City of Richmond\n\n\nOuter localities\nCharles City County, Goochland County, New Kent County, Powhatan County\n\n\n\nMost of the regional findings cover the core localities only. Local summaries are available for all localities, including the Town of Ashland.\nUnless otherwise noted, data for the Town of Ashland is included in Hanover County.",
     "crumbs": [
       "About this update"
     ]
@@ -24,18 +24,7 @@
     "href": "demand.html",
     "title": "1  Housing demand",
     "section": "",
-    "text": "1.1 The region’s population continues to grow\nFigure 1.1: Over 50,000 new residents since the 2020 census\nThe four primary localities added about 58,000 residents between the 2020 census and the 2025 population estimate, growth of 5.6% in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Housing demand</span>"
-    ]
-  },
-  {
-    "objectID": "demand.html#the-regions-population-continues-to-grow",
-    "href": "demand.html#the-regions-population-continues-to-grow",
-    "title": "1  Housing demand",
-    "section": "",
-    "text": "The core region added about 58,000 residents between the 2020 census and the 2025 population estimate, growth of 5.6% in five years.\nEvery year from 2020 to 2025 added population, with the largest single-year gains in 2024 and 2025.",
+    "text": "1.1 The region’s population continues to grow\nFigure 1.1: Over 50,000 new residents since the 2020 census\nThe four core localities added about 58,000 residents between the 2020 census and the 2025 population estimate, growth of 5.6% in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Housing demand</span>"
@@ -57,7 +46,7 @@
     "href": "demand.html#every-locality-is-projected-to-keep-growing",
     "title": "1  Housing demand",
     "section": "1.3 Every locality is projected to keep growing",
-    "text": "1.3 Every locality is projected to keep growing\n\n\n\n\n\n\n\n\nFigure 1.3: Chesterfield is projected to pass 500,000 residents by 2050\n\n\n\n\n\nWeldon Cooper Center projections show all four primary localities gaining population through 2050, with none leveling off. Chesterfield grows fastest, rising 43% to about 520,000 residents, compared with the 38% growth projected in the 2022 Framework. Hanover (+27%, to 139,000), Henrico (+25%, to 416,000), and Richmond city (+22%, to 276,000) grow more slowly but continue to add residents through 2050.",
+    "text": "1.3 Every locality is projected to keep growing\n\n\n\n\n\n\n\n\nFigure 1.3: Chesterfield is projected to pass 500,000 residents by 2050\n\n\n\n\n\nWeldon Cooper Center projections show all four core localities gaining population through 2050, with none leveling off. Chesterfield grows fastest, rising 43% to about 520,000 residents, compared with the 38% growth projected in the 2022 Framework. Hanover (+27%, to 139,000), Henrico (+25%, to 416,000), and Richmond city (+22%, to 276,000) grow more slowly but continue to add residents through 2050.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Housing demand</span>"
@@ -79,7 +68,7 @@
     "href": "demand.html#median-household-incomes-continue-to-rise",
     "title": "1  Housing demand",
     "section": "1.5 Median household incomes continue to rise",
-    "text": "1.5 Median household incomes continue to rise\n\n\n\n\n\n\n\n\nFigure 1.5: Households in every locality have seen incomes grow\n\n\n\n\n\nMedian household income rose at least 23% in every primary locality between 2019 and 2024. Chesterfield had the slowest growth (+23%). Richmond city had the fastest (+37%, from $47,250 to $64,587), but its median is still the lowest of the four.\nThe gains extend back further. Since 2014, every locality’s median has risen at least 40%. Each ACS vintage is reported in its own survey-year dollars, so these changes are nominal and partly reflect inflation.\n\n\n\n\n\n\nNoteData caveats\n\n\n\n\nPopulation estimates for 2020-2025 are Census Bureau Vintage 2025 figures and will be revised in future vintages. Weldon Cooper projections are the 2025 release, benchmarked to the 2020 census.\nACS income medians are 5-year averages in each vintage’s own survey-year dollars. Comparisons across vintages are nominal, not inflation-adjusted.\nThe 2022 Data Update baseline used 2016-2020 ACS and the prior Weldon Cooper release, so “Since 2022” comparisons reflect both real change and vintage revisions.",
+    "text": "1.5 Median household incomes continue to rise\n\n\n\n\n\n\n\n\nFigure 1.5: Households in every locality have seen incomes grow\n\n\n\n\n\nMedian household income rose at least 23% in every core locality between 2019 and 2024. Chesterfield had the slowest growth (+23%). Richmond city had the fastest (+37%, from $47,250 to $64,587), but its median is still the lowest of the four.\nThe gains extend back further. Since 2014, every locality’s median has risen at least 40%. Each ACS vintage is reported in its own survey-year dollars, so these changes are nominal and partly reflect inflation.\n\n\n\n\n\n\nNoteData caveats\n\n\n\n\nPopulation estimates for 2020-2025 are Census Bureau Vintage 2025 figures and will be revised in future vintages. Weldon Cooper projections are the 2025 release, benchmarked to the 2020 census.\nACS income medians are 5-year averages in each vintage’s own survey-year dollars. Comparisons across vintages are nominal, not inflation-adjusted.\nThe 2022 Data Update baseline used 2016-2020 ACS and the prior Weldon Cooper release, so “Since 2022” comparisons reflect both real change and vintage revisions.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Housing demand</span>"
@@ -90,18 +79,7 @@
     "href": "ownership.html",
     "title": "2  Homeownership market",
     "section": "",
-    "text": "2.1 Homeownership rates remain stable\nFigure 2.1: No significant changes to homeownership rates\nThe four primary localities are 65.1% owner-occupied in 2024, slightly below the statewide rate of 67.3%. Owner shares barely moved between 2019 and 2024. Hanover is the only locality where the share fell, and only slightly, from 82.5% to 82.1%.\nRichmond city (43.5%) remains the region’s only majority-renter locality. Hanover (82.1%) has the highest owner share of the four.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Homeownership market</span>"
-    ]
-  },
-  {
-    "objectID": "ownership.html#homeownership-rates-remain-stable",
-    "href": "ownership.html#homeownership-rates-remain-stable",
-    "title": "2  Homeownership market",
-    "section": "",
-    "text": "The region as a whole is 65.1% owner-occupied in 2024, just below the statewide rate of 67.3 percent.\nHanover is the only primary locality where the owner share fell since 2019, dipping slightly from 82.5 to 82.1 percent.\nThe four core localities barely moved since 2019 — Richmond city (43.5 percent) remains the region’s only majority-renter jurisdiction, and Hanover (82.1 percent) the highest among them.",
+    "text": "2.1 Homeownership rates remain stable\nFigure 2.1: No significant changes to homeownership rates\nThe four core localities are 65.1% owner-occupied in 2024, slightly below the statewide rate of 67.3%. Owner shares barely moved between 2019 and 2024. Hanover is the only locality where the share fell, and only slightly, from 82.5% to 82.1%.\nRichmond city (43.5%) remains the region’s only majority-renter locality. Hanover (82.1%) has the highest owner share of the four.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Homeownership market</span>"
@@ -112,7 +90,7 @@
     "href": "ownership.html#racial-homeownership-gap-remains-high-across-region",
     "title": "2  Homeownership market",
     "section": "2.2 Racial homeownership gap remains high across region",
-    "text": "2.2 Racial homeownership gap remains high across region\n\n\n\n\n\n\n\n\nFigure 2.2: Racial homeownership gap remains high across region\n\n\n\n\n\nWhite, non-Hispanic households own at 74.6%, which is 24.8 percentage points above Black households (49.8%) and 26.4 points above Hispanic or Latino households (48.3%). Only two groups exceed the region-wide rate of 65.1%: White, non-Hispanic households and Asian households (70.7%). Multiracial households fall in between at 54.9%, and households of another race have the lowest rate at 41.7%.\nBlack and Hispanic or Latino households are the region’s two largest groups after White, non-Hispanic households, with 117,413 and 27,491 households. Together they account for about 34% of all households in the four localities, so the lowest rates among the large groups apply to a substantial part of the region. The groups overlap slightly, because the Census Bureau counts Hispanic or Latino origin separately from race.\n\n\n\n\n\n\n\n\nFigure 2.3: The ownership gap by race holds in each locality\n\n\n\n\n\nThe White-Black ownership gap appears in all four primary localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city has the lowest rate for every group, from 52.6% for White, non-Hispanic households down to 20.3% for households of another race.\nAsian households show the widest spread across localities, with ownership at 86.1% in Chesterfield and 68.8% in Henrico against 40.3% in Richmond city, a 46-point range. Hispanic or Latino households own at 65.4% in Hanover and 59.2% in Chesterfield, but at 29.9% in Richmond city. Estimates for Asian households and households of another race in Hanover are suppressed because the small number of households makes them unreliable.",
+    "text": "2.2 Racial homeownership gap remains high across region\n\n\n\n\n\n\n\n\nFigure 2.2: Racial homeownership gap remains high across region\n\n\n\n\n\nWhite, non-Hispanic households own at 74.6%, which is 24.8 percentage points above Black households (49.8%) and 26.4 points above Hispanic or Latino households (48.3%). Only two groups exceed the region-wide rate of 65.1%: White, non-Hispanic households and Asian households (70.7%). Multiracial households fall in between at 54.9%, and households of another race have the lowest rate at 41.7%.\nBlack and Hispanic or Latino households are the region’s two largest groups after White, non-Hispanic households, with 117,413 and 27,491 households. Together they account for about 34% of all households in the four localities, so the lowest rates among the large groups apply to a substantial part of the region. The groups overlap slightly, because the Census Bureau counts Hispanic or Latino origin separately from race.\n\n\n\n\n\n\n\n\nFigure 2.3: The ownership gap by race holds in each locality\n\n\n\n\n\nThe White-Black ownership gap appears in all four core localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city has the lowest rate for every group, from 52.6% for White, non-Hispanic households down to 20.3% for households of another race.\nAsian households show the widest spread across localities, with ownership at 86.1% in Chesterfield and 68.8% in Henrico against 40.3% in Richmond city, a 46-point range. Hispanic or Latino households own at 65.4% in Hanover and 59.2% in Chesterfield, but at 29.9% in Richmond city. Estimates for Asian households and households of another race in Hanover are suppressed because the small number of households makes them unreliable.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Homeownership market</span>"
@@ -134,7 +112,7 @@
     "href": "ownership.html#home-values-on-the-rise-to-reflect-market",
     "title": "2  Homeownership market",
     "section": "2.4 Home values on the rise to reflect market",
-    "text": "2.4 Home values on the rise to reflect market\n\n\n\n\n\n\n\n\nFigure 2.5: Home values are up at least a third in every locality since 2019\n\n\n\n\n\nMedian home values rose at least 41% in every primary locality between 2019 and 2024, and all four now exceed $350,000. Richmond city, historically the region’s lower-cost ownership market, grew fastest at 53%, from $230,500 to $353,000. It remains the lowest of the four, but only about $6,000 below Henrico.\nHanover is the only primary locality above the statewide median home value of $383,700. Chesterfield and Henrico fall between $350,000 and the statewide median. These are locality-level ACS medians, so they do not sum or average to a regional figure. All plotted values have high reliability.",
+    "text": "2.4 Home values on the rise to reflect market\n\n\n\n\n\n\n\n\nFigure 2.5: Home values are up at least a third in every locality since 2019\n\n\n\n\n\nMedian home values rose at least 41% in every core locality between 2019 and 2024, and all four now exceed $350,000. Richmond city, historically the region’s lower-cost ownership market, grew fastest at 53%, from $230,500 to $353,000. It remains the lowest of the four, but only about $6,000 below Henrico.\nHanover is the only core locality above the statewide median home value of $383,700. Chesterfield and Henrico fall between $350,000 and the statewide median. These are locality-level ACS medians, so they do not sum or average to a regional figure. All plotted values have high reliability.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Homeownership market</span>"
@@ -152,11 +130,11 @@
     ]
   },
   {
-    "objectID": "ownership.html#rising-mortgage-rates-lock-many-buyers-on-the-sidelines",
-    "href": "ownership.html#rising-mortgage-rates-lock-many-buyers-on-the-sidelines",
+    "objectID": "ownership.html#higher-rates-and-higher-prices-have-compounded-since-2020",
+    "href": "ownership.html#higher-rates-and-higher-prices-have-compounded-since-2020",
     "title": "2  Homeownership market",
-    "section": "2.6 Rising mortgage rates lock many buyers on the sidelines",
-    "text": "2.6 Rising mortgage rates lock many buyers on the sidelines\n\n\n\n\n\n\n\n\nFigure 2.7: Mortgage rates have more than doubled since their 2020-2021 low\n\n\n\n\n\n\nThe 30-year fixed rate fell to a low of 2.68% in December 2020, peaked at 7.62% in October 2023, and stands at 6.54% as of July 2026 — more than double the 2020-2021 low.\nHome prices did not pause for the rate run-up: the median sale price rose from $264,000 in January 2020 to $435,000 by July 2026, the 65 percent gain covered above.\nHigher rates and higher prices are compounding rather than offsetting — a fixed monthly housing budget buys much less home today than it did when rates sat near 3 percent.\nThe mortgage rate is Freddie Mac’s national PMMS survey, not Richmond-specific; both series here are nominal, unadjusted for inflation.",
+    "section": "2.6 Higher rates and higher prices have compounded since 2020",
+    "text": "2.6 Higher rates and higher prices have compounded since 2020\n\n\n\n\n\n\n\n\nFigure 2.7: Mortgage rates have more than doubled since their 2020-2021 low\n\n\n\n\n\nThe 30-year fixed mortgage rate fell to a low of 2.68% in December 2020, peaked at 7.62% in October 2023, and was 6.54% in July 2026. That is more than double the 2020-2021 low.\nHome prices did not pause during the rate increase. The median sale price rose from $264,000 in January 2020 to $435,000 by July 2026, the 65% gain described above. Higher rates and higher prices have compounded, so a fixed monthly housing budget buys much less home than it did when rates sat near 3%. The rate series is Freddie Mac’s national survey, not a Richmond-specific measure, and both series are nominal.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Homeownership market</span>"
@@ -167,29 +145,18 @@
     "href": "rental.html",
     "title": "3  Rental market",
     "section": "",
-    "text": "3.1 Median rent has climbed fastest since 2019, in every locality\nFigure 3.1: Median rent has climbed fastest since 2019, in every locality\nMedian gross rent rose between 30% and 37% in every primary locality from 2019 to 2024. In the prior five years, from 2014 to 2019, the increases were 10% to 15%. Chesterfield had the highest 2024 median among the four localities at $1,629.\nRichmond city’s median rose 34%, from $1,025 to $1,372, but it remains below the statewide median of $1,579. All figures are in nominal dollars.",
+    "text": "3.1 Median rent has climbed fastest since 2019, in every locality\nFigure 3.1: Median rent has climbed fastest since 2019, in every locality\nMedian gross rent rose between 30% and 37% in every core locality from 2019 to 2024. In the prior five years, from 2014 to 2019, the increases were 10% to 15%. Chesterfield had the highest 2024 median among the four localities at $1,629.\nRichmond city’s median rose 34%, from $1,025 to $1,372, but it remains below the statewide median of $1,579. All figures are in nominal dollars.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
     ]
   },
   {
-    "objectID": "rental.html#median-rent-has-climbed-fastest-since-2019-in-every-locality",
-    "href": "rental.html#median-rent-has-climbed-fastest-since-2019-in-every-locality",
+    "objectID": "rental.html#renter-shares-held-steady-since-2019-in-every-locality",
+    "href": "rental.html#renter-shares-held-steady-since-2019-in-every-locality",
     "title": "3  Rental market",
-    "section": "",
-    "text": "Every primary locality posted a higher median gross rent in 2024 than in 2019, and in all four the 2019-to-2024 increase outpaced the full 2014-to-2019 span.\nChesterfield had the highest 2024 median gross rent among the four primary localities at $1,629.\nRichmond city’s median rent rose 34 percent since 2019, from $1,025 to $1,372 — yet stayed below the statewide median of $1,579.\nAll figures are nominal dollars; inflation-adjusted comparisons come with the cost-burden analysis.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
-    ]
-  },
-  {
-    "objectID": "rental.html#renter-shares-held-steady-since-2019-except-in-the-smallest-counties",
-    "href": "rental.html#renter-shares-held-steady-since-2019-except-in-the-smallest-counties",
-    "title": "3  Rental market",
-    "section": "3.2 Renter shares held steady since 2019, except in the smallest counties",
-    "text": "3.2 Renter shares held steady since 2019, except in the smallest counties\n\n\n\n\n\n\n\n\nFigure 3.2: Renter shares held steady since 2019, except in the smallest counties\n\n\n\n\n\n\nThe region added roughly 11,090 renter households between 2019 and 2024, a 8% increase — faster growth than the full prior five years.\nRichmond city drove the gain, adding about 7,107 renter households since 2019 — roughly NA of the regional increase — though its renter share held near 56% because total households grew just as fast.\nChesterfield and Hanover renter counts grew steadily since 2019, but both counties remain more than three-quarters owner-occupied.\nOver the full decade, the region added 20,493 renter households (16%) — most of that growth came in the last five years.",
+    "section": "3.2 Renter shares held steady since 2019 in every locality",
+    "text": "3.2 Renter shares held steady since 2019 in every locality\n\n\n\n\n\n\n\n\nFigure 3.2: Renter shares held steady since 2019 in every locality\n\n\n\n\n\nRenter shares stayed within about 2 percentage points of their 2019 levels in all four core localities. The share of renters remained far higher in Richmond city than elsewhere, and both Chesterfield and Hanover remain more than three-quarters owner-occupied. The number of renter households still grew. The region added roughly 11,090 renter households between 2019 and 2024, a 8% increase and faster growth than in the prior five years.\nRichmond city drove the gain, adding about 7,107 renter households, or roughly 64% of the regional increase. Its renter share held near 56% because total households grew just as fast. Over the full decade, the region added 20,493 renter households (16%), and just over half of that growth came in the last five years.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
@@ -200,7 +167,29 @@
     "href": "rental.html#asking-rents-are-up-28-percent-since-2020-even-as-the-market-has-loosened",
     "title": "3  Rental market",
     "section": "3.3 Asking rents are up 28 percent since 2020, even as the market has loosened",
-    "text": "3.3 Asking rents are up 28 percent since 2020, even as the market has loosened\n\n\n\n\n\n\n\n\nFigure 3.3: Asking rents are up 28 percent since 2020, even as the market has loosened\n\n\n\n\n\nAcross the eight-locality Richmond region, average multifamily asking rent reached $1,583 in 2026 Q2, up 28% from $1,235 in early 2020. The market was tightest in early 2022, with vacancy near 6%, the low point of the period. Asking rents have risen another 11% since then.\nVacancy has also climbed. It reached 8.5% in 2026 Q2, up from 7.2% in early 2020. Asking rents kept rising even as the market loosened.\n\n\n\n\n\n\nNoteSince 2022\n\n\n\nThe 2022 Framework flagged a regional average asking rent of $1,395 in early 2022 as a two-decade high with vacancy near 5%. Rents have since risen another 11% to $1,583, but the market has loosened: vacancy is now 8.5%, and rent growth has slowed sharply. The 2022 Framework also reported a net loss of renter households from 2016 to 2020 (with a COVID-era data caveat); the 2020–2024 ACS instead shows renter households growing across the region.",
+    "text": "3.3 Asking rents are up 28 percent since 2020, even as the market has loosened\n\n\n\n\n\n\n\n\nFigure 3.3: Asking rents are up 28 percent since 2020, even as the market has loosened\n\n\n\n\n\nAcross the nine-locality Richmond region, average multifamily asking rent reached $1,583 in 2026 Q2, up 28% from $1,235 in early 2020. The market was tightest in early 2022, with vacancy near 6%, the low point of the period. Asking rents have risen another 11% since then.\nVacancy has also climbed. It reached 8.5% in 2026 Q2, up from 7.2% in early 2020. Asking rents kept rising even as the market loosened.\n\n\n\n\n\n\nNoteSince 2022\n\n\n\nThe 2022 Framework flagged a regional average asking rent of $1,395 in early 2022 as a two-decade high with vacancy near 5%. Rents have since risen another 11% to $1,583, but the market has loosened: vacancy is now 8.5%, and rent growth has slowed sharply. The 2022 Framework also reported a net loss of renter households from 2016 to 2020 (with a COVID-era data caveat); the 2020–2024 ACS instead shows renter households growing across the region.",
+    "crumbs": [
+      "Regional Findings",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
+    ]
+  },
+  {
+    "objectID": "rental.html#asking-rents-rose-in-every-submarket-with-the-largest-dollar-gains-outside-richmond-city",
+    "href": "rental.html#asking-rents-rose-in-every-submarket-with-the-largest-dollar-gains-outside-richmond-city",
+    "title": "3  Rental market",
+    "section": "3.4 Asking rents rose in every submarket, with the largest dollar gains outside Richmond city",
+    "text": "3.4 Asking rents rose in every submarket, with the largest dollar gains outside Richmond city\n\n\n\n\n\n\n\n\nFigure 3.4: Asking rents rose in every submarket, with the largest dollar gains outside Richmond city\n\n\n\n\n\nAsking rent rose in all ten submarkets between 2016 and 2026 Q2. The gains ran from $263 a unit in the East End to $637 in Midlothian. The five submarkets outside Richmond city gained $476 to $637, while the five Richmond city submarkets gained $263 to $433.\nIn 2026 Q2, asking rents ranged from $1,256 in Northside to $1,863 in the West End. The West End and Midlothian were the two highest-rent submarkets of the ten.",
+    "crumbs": [
+      "Regional Findings",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
+    ]
+  },
+  {
+    "objectID": "rental.html#since-2022-asking-rents-grew-fastest-in-hanover-and-eastern-henrico",
+    "href": "rental.html#since-2022-asking-rents-grew-fastest-in-hanover-and-eastern-henrico",
+    "title": "3  Rental market",
+    "section": "3.5 Since 2022, asking rents grew fastest in Hanover and Eastern Henrico",
+    "text": "3.5 Since 2022, asking rents grew fastest in Hanover and Eastern Henrico\n\n\n\n\n\n\n\n\nFigure 3.5: Since 2022, asking rents grew fastest in Hanover and Eastern Henrico\n\n\n\n\n\nHanover County (21.7%) and Eastern Henrico (19.6%) grew fastest from 2022 Q1 to 2026 Q2. Western Henrico (8.5%) grew slowest of the ten. For comparison, the nine-locality regional average rose 11.3% over the same period.\nWithin Richmond city, the West End (14.0%) and South Richmond (13.1%) grew fastest, while Northside, Downtown, and the East End grew 8.7% to 9.7%. In Chesterfield, the Chesterfield County submarket (13.9%) outpaced Midlothian (11.0%).\n\n\n\n\n\n\nNoteAbout the submarkets\n\n\n\nCoStar submarkets do not follow locality lines. Richmond city is split into five submarkets, Henrico into two, and Hanover County is a single submarket. The Chesterfield County submarket excludes the Matoaca and Ettrick areas, which CoStar places in the Petersburg submarket, so the Chesterfield County and Midlothian submarkets together do not cover all of Chesterfield County. Submarkets outside the four core localities are not shown.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
@@ -211,7 +200,7 @@
     "href": "rental.html#nearly-30-percent-of-the-regions-assisted-units-expire-within-a-decade",
     "title": "3  Rental market",
     "section": "3.6 Nearly 30 percent of the region’s assisted units expire within a decade",
-    "text": "3.6 Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\n\n\n\nFigure 3.6: Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\nAbout 6,491 of the region’s 22,745 active assisted units (29%) carry subsidies that expire by 2035. Richmond city and Henrico hold most of the tracked properties in the four primary localities, and Chesterfield and Hanover have smaller inventories.\nThree-quarters of tracked properties (151 of 200) are LIHTC-financed, holding 17,429 units. The LIHTC affordability period can lapse independently of the subsidy end date tracked here, a second layer of risk that the figure does not capture. Another 3,336 units carry no listed subsidy end date. These are mostly public housing and HOME-assisted properties, whose affordability commitments do not lapse the same way project-based subsidies do.",
+    "text": "3.6 Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\n\n\n\nFigure 3.6: Nearly 30 percent of the region’s assisted units expire within a decade\n\n\n\n\n\nAbout 6,491 of the region’s 22,745 active assisted units (29%) carry subsidies that expire by 2035. Richmond city and Henrico hold most of the tracked properties in the four core localities, and Chesterfield and Hanover have smaller inventories.\nThree-quarters of tracked properties (151 of 200) are LIHTC-financed, holding 17,429 units. The LIHTC affordability period can lapse independently of the subsidy end date tracked here, a second layer of risk that the figure does not capture. Another 3,336 units carry no listed subsidy end date. These are mostly public housing and HOME-assisted properties, whose affordability commitments do not lapse the same way project-based subsidies do.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
@@ -222,7 +211,7 @@
     "href": "rental.html#housing-choice-vouchers-grew-as-public-housing-kept-shrinking",
     "title": "3  Rental market",
     "section": "3.7 Housing Choice Vouchers grew as public housing kept shrinking",
-    "text": "3.7 Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\n\n\n\nFigure 3.7: Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\nHousing Choice Vouchers grew 16% since 2020, from 5,879 to 6,795 units, while public housing fell 13%, from 3,706 to 3,226. Assistance is shifting from public housing toward tenant-based vouchers. Voucher utilization slipped from 91% in 2020 to 87% in 2024, so the supply grew but a slightly larger share sat unused at any given time.\nProject-based Section 8 (5,763 units in 2024) and the small senior-designated 202/PRAC and disability-designated 811/PRAC programs (222 and 69 units) have stayed essentially flat since 2020. Richmond city and Henrico hold most of the assisted units in the four primary localities.",
+    "text": "3.7 Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\n\n\n\nFigure 3.7: Housing Choice Vouchers grew as public housing kept shrinking\n\n\n\n\n\nHousing Choice Vouchers grew 16% since 2020, from 5,879 to 6,795 units, while public housing fell 13%, from 3,706 to 3,226. Assistance is shifting from public housing toward tenant-based vouchers. Voucher utilization slipped from 91% in 2020 to 87% in 2024, so the supply grew but a slightly larger share sat unused at any given time.\nProject-based Section 8 (5,763 units in 2024) and the small senior-designated 202/PRAC and disability-designated 811/PRAC programs (222 and 69 units) have stayed essentially flat since 2020. Richmond city and Henrico hold most of the assisted units in the four core localities.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
@@ -233,29 +222,18 @@
     "href": "gaps.html",
     "title": "4  Housing gap",
     "section": "",
-    "text": "4.1 Most renters with very low incomes don’t have an affordable home\nThis section quantifies the region’s housing shortfall three ways: the rental homes very low-income renters need, renters positioned to become owners, and the income required to buy at today’s prices.\nThe first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the core three. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four primary localities.\nFigure 4.1: Across the core three, only about half of the homes very low-income renters need are occupied by renters at that income\nThe core three need 53,809 affordable homes for renters earning 50% AMI or below. Of those renters, 45,189 (84%) need an affordable home or help affording the one they are in. In each of the three localities, between 81% and 88% of very low-income renters are cost-burdened.\nSupply falls short in two ways. Only 27,289 of the homes needed are occupied by renters below 50% AMI. Higher-income earners occupy 15,058, and 11,462 more units are needed but not built.\nTable 4.1: Affordable homes needed by renters at or below 50 percent AMI, current supply, and how it plays out\n\n\n\n\n\n\n\nRichmond\nHenrico\nChesterfield\nCore-3 total\n\n\n\n\nTotal need\n\n\nAffordable homes needed for renters at or below 50% AMI\n25,091\n17,715\n11,003\n53,809\n\n\nCurrent supply\n\n\nHomes occupied by renters below 50% AMI\n14,928\n7,851\n4,510\n27,289\n\n\nHomes occupied by higher-income earners\n6,634\n4,565\n3,859\n15,058\n\n\nAdditional units needed but not built\n3,529\n5,299\n2,634\n11,462\n\n\nHow it plays out\n\n\nHouseholds paying affordable rents\n4,881\n2,469\n1,270\n8,620\n\n\nCost-burdened: unit priced for the higher end of earners below 50% AMI\n10,047\n5,382\n3,240\n18,669\n\n\nCost-burdened: not enough apartments affordable below 50% AMI\n10,163\n9,864\n6,493\n26,520\n\n\nThe gap\n\n\nVery low-income renters who need an affordable home, or help affording the one they're in\n20,210\n15,246\n9,733\n45,189\nSource: U.S. Census Bureau, 2020-2024 American Community Survey 5-year Public Use Microdata Sample (PUMS).",
+    "text": "4.1 Most renters with very low incomes don’t have an affordable home\nThis section quantifies the region’s housing shortfall three ways: the rental homes very low-income renters need, renters positioned to become owners, and the income required to buy at today’s prices.\nThe first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the three-locality group. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four core localities.\nFigure 4.1: Across the three localities, only about half of the homes very low-income renters need are occupied by renters at that income\nThe three localities need 53,809 affordable homes for renters earning 50% AMI or below. Of those renters, 45,189 (84%) need an affordable home or help affording the one they are in. In each of the three localities, between 81% and 88% of very low-income renters are cost-burdened.\nSupply falls short in two ways. Only 27,289 of the homes needed are occupied by renters below 50% AMI. Higher-income earners occupy 15,058, and 11,462 more units are needed but not built.\nTable 4.1: Affordable homes needed by renters at or below 50 percent AMI, current supply, and how it plays out\n\n\n\n\n\n\n\nRichmond\nHenrico\nChesterfield\nThree-locality total\n\n\n\n\nTotal need\n\n\nAffordable homes needed for renters at or below 50% AMI\n25,091\n17,715\n11,003\n53,809\n\n\nCurrent supply\n\n\nHomes occupied by renters below 50% AMI\n14,928\n7,851\n4,510\n27,289\n\n\nHomes occupied by higher-income earners\n6,634\n4,565\n3,859\n15,058\n\n\nAdditional units needed but not built\n3,529\n5,299\n2,634\n11,462\n\n\nHow it plays out\n\n\nHouseholds paying affordable rents\n4,881\n2,469\n1,270\n8,620\n\n\nCost-burdened: unit priced for the higher end of earners below 50% AMI\n10,047\n5,382\n3,240\n18,669\n\n\nCost-burdened: not enough apartments affordable below 50% AMI\n10,163\n9,864\n6,493\n26,520\n\n\nThe gap\n\n\nVery low-income renters who need an affordable home, or help affording the one they're in\n20,210\n15,246\n9,733\n45,189\nSource: U.S. Census Bureau, 2020-2024 American Community Survey 5-year Public Use Microdata Sample (PUMS).",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Housing gap</span>"
     ]
   },
   {
-    "objectID": "gaps.html#affordable-and-available-rental-gap-by-income",
-    "href": "gaps.html#affordable-and-available-rental-gap-by-income",
+    "objectID": "gaps.html#higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need",
+    "href": "gaps.html#higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need",
     "title": "4  Housing gap",
-    "section": "",
-    "text": "NoteTo be added\n\n\n\nAn NLIHC-style bar chart of the surplus or deficit of rental units that are both affordable to and available to each AMI band (30/50/80/100/120% AMI), for the region’s core three localities (Chesterfield, Henrico, Richmond city). Built from detailed Census microdata, with AMI bands assigned from HUD’s FY2026 Income Limits by household size.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Housing gap</span>"
-    ]
-  },
-  {
-    "objectID": "gaps.html#competition-for-limited-supply-of-affordable-rentals",
-    "href": "gaps.html#competition-for-limited-supply-of-affordable-rentals",
-    "title": "4  Housing gap",
-    "section": "4.2 Competition for limited supply of affordable rentals",
-    "text": "4.2 Competition for limited supply of affordable rentals\n\n\n\n\n\n\nNoteTo be added\n\n\n\nA table of renter households versus affordable units versus affordable-and-available units by AMI band, showing how higher-income occupancy of low-cost units compounds the shortage at the bottom. Source: detailed Census microdata with HUD’s FY2026 Income Limits.",
+    "section": "4.2 Higher-income households occupy many of the homes very low-income renters need",
+    "text": "4.2 Higher-income households occupy many of the homes very low-income renters need\n\n\n\n\n\n\n\n\nFigure 4.2: Higher-income earners occupy over a third of the homes affordable at 50 percent AMI\n\n\n\n\n\nHigher-income earners occupy 15,058 of the 42,347 homes affordable to renters at or below 50% AMI across the three localities, or 36%. The share is highest in Chesterfield (46%) and lowest in Richmond city (31%), with Henrico at 37%.\nBeyond those homes, 11,462 additional units are needed but not built. That is 21% of the three-locality need.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Housing gap</span>"
@@ -321,7 +299,18 @@
     "href": "burden.html#cost-burden-is-nearly-universal-below-30-percent-of-area-median-income",
     "title": "5  Cost burden and instability",
     "section": "5.3 Cost burden is nearly universal below 30 percent of area median income",
-    "text": "5.3 Cost burden is nearly universal below 30 percent of area median income\n\n\n\n\n\n\n\n\nFigure 5.3: Cost burden is nearly universal below 30 percent of area median income\n\n\n\n\n\nAmong households below 30% AMI, 86% of renters and 80% of owners are cost-burdened, and most of them severely. 76% of renters and 65% of owners in this band pay half or more of their income toward housing.\nBurden falls sharply as income rises. At 50-80% AMI, 51% of renters and 38% of owners are burdened. Above 100% AMI, only 3% of renters and 3% of owners are. Renters are more burdened than owners in every band below 80% AMI, and the difference is widest at 30-50% AMI (82% of renters against 54% of owners). All figures pool the four primary localities.",
+    "text": "5.3 Cost burden is nearly universal below 30 percent of area median income\n\n\n\n\n\n\n\n\nFigure 5.3: Cost burden is nearly universal below 30 percent of area median income\n\n\n\n\n\nAmong households below 30% AMI, 86% of renters and 80% of owners are cost-burdened, and most of them severely. 76% of renters and 65% of owners in this band pay half or more of their income toward housing.\nBurden falls sharply as income rises. At 50-80% AMI, 51% of renters and 38% of owners are burdened. Above 100% AMI, only 3% of renters and 3% of owners are. Renters are more burdened than owners in every band below 80% AMI, and the difference is widest at 30-50% AMI (82% of renters against 54% of owners). All figures pool the four core localities.",
+    "crumbs": [
+      "Regional Findings",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
+    ]
+  },
+  {
+    "objectID": "burden.html#black-and-hispanic-households-are-cost-burdened-at-higher-rates-than-white-households",
+    "href": "burden.html#black-and-hispanic-households-are-cost-burdened-at-higher-rates-than-white-households",
+    "title": "5  Cost burden and instability",
+    "section": "5.4 Black and Hispanic households are cost-burdened at higher rates than White households",
+    "text": "5.4 Black and Hispanic households are cost-burdened at higher rates than White households\n\n\n\n\n\n\n\n\nFigure 5.4: Black and Hispanic households are cost-burdened at higher rates than White households\n\n\n\n\n\nAmong renters, 55% of Black households and 50% of Hispanic households are cost-burdened, compared with 43% of White households and 28% of Asian households. Severe burden follows the same order: 27% of Black renters pay half or more of their income toward housing, against 21% of White renters.\nThe gap persists among owners at lower levels. 28% of Black owners and 21% of Hispanic owners are burdened, compared with 15% of White owners. Black households make up 55,135 of the 139,663 renter households in the four localities, nearly as many as White renter households (61,835).\n\n\n\n\n\n\nNoteAbout these race groups\n\n\n\nCHAS assigns each household to one mutually exclusive group by the race of the householder: White, Black, and Asian alone and non-Hispanic, plus Hispanic of any race. “Another race” combines American Indian or Alaska Native, Pacific Islander, and other or multiple-race households, which are too few to show separately. CHAS figures are 2018–2022 and are rounded to the nearest five households, so the groups are not directly comparable with the overlapping race categories in the 2020–2024 ACS elsewhere in this report. The 2022 Framework published no comparable race baseline.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
@@ -332,7 +321,18 @@
     "href": "burden.html#severe-burden-is-rising-in-the-counties-easing-in-richmond",
     "title": "5  Cost burden and instability",
     "section": "5.5 Severe burden is rising in the counties, easing in Richmond",
-    "text": "5.5 Severe burden is rising in the counties, easing in Richmond\n\n\n\n\n\n\n\n\nFigure 5.5: Severe burden is rising in the counties, easing in Richmond\n\n\n\n\n\nSevere renter burden rose in every primary locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose 4.2 points to 25%, Hanover rose 2.6 points to 22%, and Henrico rose 1.9 points to 24%. Richmond city moved the other way, easing from 30% to 28%, though it still has the region’s largest severe-burden caseload at about 15,800 renter households.\nChesterfield added the most severely burdened renter households of any locality, about 1,600 (from 5,962 to 7,599), a 27% increase in five years. The three counties had each dipped in 2015–19 before rising again, so their change across the full decade looks smaller than the last five years alone.",
+    "text": "5.5 Severe burden is rising in the counties, easing in Richmond\n\n\n\n\n\n\n\n\nFigure 5.5: Severe burden is rising in the counties, easing in Richmond\n\n\n\n\n\nSevere renter burden rose in every core locality except Richmond city between 2015–19 and 2020–24. Chesterfield rose 4.2 points to 25%, Hanover rose 2.6 points to 22%, and Henrico rose 1.9 points to 24%. Richmond city moved the other way, easing from 30% to 28%, though it still has the region’s largest severe-burden caseload at about 15,800 renter households.\nChesterfield added the most severely burdened renter households of any locality, about 1,600 (from 5,962 to 7,599), a 27% increase in five years. The three counties had each dipped in 2015–19 before rising again, so their change across the full decade looks smaller than the last five years alone.",
+    "crumbs": [
+      "Regional Findings",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
+    ]
+  },
+  {
+    "objectID": "burden.html#most-of-the-regions-largest-occupations-pay-less-than-a-two-bedroom-rent-requires",
+    "href": "burden.html#most-of-the-regions-largest-occupations-pay-less-than-a-two-bedroom-rent-requires",
+    "title": "5  Cost burden and instability",
+    "section": "5.6 Most of the region’s largest occupations pay less than a two-bedroom rent requires",
+    "text": "5.6 Most of the region’s largest occupations pay less than a two-bedroom rent requires\n\n\n\n\n\n\n\n\nFigure 5.6: Most of the region’s largest occupations pay less than a two-bedroom rent requires\n\n\n\n\n\nThe FY2026 Fair Market Rent for a two-bedroom unit in the Richmond area is $1,655 a month. Renting at that level without spending more than 30% of income requires $66,200 a year. The median wage falls below that line in 8 of the ten largest occupations in the Richmond metro area.\nThe lowest median among them is $29,360 for home health and personal care aides, and the highest is $108,670 for general and operations managers. Wages are individual earnings for one worker, and many renter households have more than one earner, so the chart is a benchmark for a single full-time income rather than a measure of household burden. The wage data cover the full Richmond metro area, which is broader than the four core localities.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
@@ -365,18 +365,18 @@
     "href": "burden.html#homeless-student-counts-have-nearly-doubled-regionally-since-the-pandemic",
     "title": "5  Cost burden and instability",
     "section": "5.9 Homeless student counts have nearly doubled regionally since the pandemic",
-    "text": "5.9 Homeless student counts have nearly doubled regionally since the pandemic\n\n\n\n\n\n\n\n\nFigure 5.9: Homeless student counts have nearly doubled regionally since the pandemic\n\n\n\n\n\nSchool divisions in the four primary localities identified 3,096 students as homeless under the McKinney-Vento Act in 2024-25, up from 1,641 in 2020-21. That is a 89% increase over five school years.\nHenrico’s count more than doubled, from 551 to 1,219 (+121%), the largest increase in the region. Richmond city’s count rose 68%, from 543 to 911 students. Hanover has the smallest count at 100 in 2024-25, though it grew at a rate similar to Chesterfield and Richmond city.\n\n\n\n\n\n\nImportantSince 2022\n\n\n\nThe 2022 Framework found Richmond Public Schools’ homeless student count had fallen 40 percent from 2017-18 to 2019-20, a pre-pandemic decline. This update finds the opposite direction since the pandemic: Richmond’s count climbed 68% from 2020-21 to 2024-25, reaching 911 students. Caveat: the two periods are not directly comparable — the 2022 figure covers a pre-pandemic two-year window, while this update covers five post-pandemic school years.",
+    "text": "5.9 Homeless student counts have nearly doubled regionally since the pandemic\n\n\n\n\n\n\n\n\nFigure 5.9: Homeless student counts have nearly doubled regionally since the pandemic\n\n\n\n\n\nSchool divisions in the four core localities identified 3,096 students as homeless under the McKinney-Vento Act in 2024-25, up from 1,641 in 2020-21. That is a 89% increase over five school years.\nHenrico’s count more than doubled, from 551 to 1,219 (+121%), the largest increase in the region. Richmond city’s count rose 68%, from 543 to 911 students. Hanover has the smallest count at 100 in 2024-25, though it grew at a rate similar to Chesterfield and Richmond city.\n\n\n\n\n\n\nImportantSince 2022\n\n\n\nThe 2022 Framework found Richmond Public Schools’ homeless student count had fallen 40 percent from 2017-18 to 2019-20, a pre-pandemic decline. This update finds the opposite direction since the pandemic: Richmond’s count climbed 68% from 2020-21 to 2024-25, reaching 911 students. Caveat: the two periods are not directly comparable — the 2022 figure covers a pre-pandemic two-year window, while this update covers five post-pandemic school years.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
     ]
   },
   {
-    "objectID": "burden.html#planned-content",
-    "href": "burden.html#planned-content",
+    "objectID": "burden.html#summary",
+    "href": "burden.html#summary",
     "title": "5  Cost burden and instability",
-    "section": "5.8 Planned content",
-    "text": "5.8 Planned content\n\n\n\n\n\n\nNotePlanned content\n\n\n\nCost burden by race and ethnicity (CHAS). HUD’s CHAS tables will further break burden down by race and ethnicity, complementing the income-band cut above.",
+    "section": "5.10 Summary",
+    "text": "5.10 Summary\n\n\n\n\n\n\nNoteSummary\n\n\n\nRenter cost burden stands at 52% in 2020–24, up from 50% in 2015–19, while owner burden has kept falling to 20%. Burden concentrates among the lowest-income households, where 86% of renters below 30% AMI are burdened, and it falls harder on Black and Hispanic households (55% and 50% of renters) than on White households (43%). The median wage falls below the income a two-bedroom Fair Market Rent requires in 8 of the ten largest occupations. Eviction filings have returned to within 4% of their 2019 level, and homeless student counts are up 89% since 2020–21.",
     "crumbs": [
       "Regional Findings",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
@@ -475,175 +475,10 @@
     "href": "local-richmond.html",
     "title": "14  City of Richmond",
     "section": "",
-    "text": "14.1 Key takeaways\nThis page summarizes housing market conditions, affordability, and the affordable housing gap for the City of Richmond. It is the web companion to the printed local highlights sheet, with more context on each measure. Regional comparisons use the eight localities in the Richmond region.\nEven with growing incomes, most renters still cannot afford to buy their first home in the city.\nNew apartments have helped slow rent growth since 2022, but there is still a significant shortage of lower-cost units.\nOver half of very low-income renters spend 50% or more of their paycheck on housing.",
+    "text": "14.1 Key takeaways\nThis page summarizes housing market conditions, affordability, and the affordable housing gap for the City of Richmond. It is the web companion to the printed local highlights sheet, with more context on each measure. Regional comparisons use the nine localities in the Richmond region.\nEven with growing incomes, most renters still cannot afford to buy their first home in the city.\nNew apartments have helped slow rent growth since 2022, but there is still a significant shortage of lower-cost units.\nOver half of very low-income renters spend 50% or more of their paycheck on housing.",
     "crumbs": [
       "Local Summaries",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>City of Richmond</span>"
-    ]
-  },
-  {
-    "objectID": "data-notes.html",
-    "href": "data-notes.html",
-    "title": "Appendix A — Data notes",
-    "section": "",
-    "text": "A.1 Sources and vintages\nThis appendix records every data source and vintage used in the update, defines the geographies, and explains the reliability and comparison rules applied throughout the report.\nThe table below lists each source, the vintage used this cycle, and its current status in this update.\nNotes on status:",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
-    ]
-  },
-  {
-    "objectID": "data-notes.html#sources-and-vintages",
-    "href": "data-notes.html#sources-and-vintages",
-    "title": "Appendix A — Data notes",
-    "section": "",
-    "text": "Source\nVintage\nAccess\nStatus\n\n\n\n\nACS 5-year estimates (anchor)\n2020–2024, trend tables back to ~2010\ntidycensus API\nDemographics, income, tenure, homeownership by race and ethnicity, home value, gross rent, and cost burden loaded; remaining stock tables pending\n\n\nACS PUMS\n2020–2024 5-year\ntidycensus get_pums()\nPending\n\n\nPopulation Estimates Program (PEP)\nVintage 2025\nCensus API (FTP fallback)\nLoaded\n\n\nDecennial Census\n2000 / 2010 / 2020\ntidycensus API\nLoaded\n\n\nWeldon Cooper population projections\n2025 official release (2030–2050 series)\nUVA published xlsx\nLoaded\n\n\nCHAS\n2018–2022\nhuduser.gov download\nCost burden by income band loaded; race and unit-affordability tables pending\n\n\nHUD Fair Market Rents and Small Area FMRs\nFY2026\nhuduser.gov download\nRaw files staged; processing pending\n\n\nHUD Income Limits\nFY2026\nhuduser.gov download\nLoaded — household-size income limits at 30/50/80% for the region’s HUD area, extended to 100/120% (r/hud_ami.R)\n\n\nBLS OEWS wages\nLatest release (May 2025 files), Richmond MSA\nManual download\nRaw files staged; processing pending\n\n\nBright MLS for-sale market\nMonthly summary exports, nominal dollars\nManual export by HDAdvisors\nMonthly median price series loaded; transaction-level detail pending\n\n\nCoStar multifamily market\nQuarterly, Richmond market\nManual export by HDAdvisors\nRegional asking rent and vacancy loaded; submarket detail pending\n\n\nBuilding Permits Survey (BPS)\n2000–2025 annual\ncensus.gov file server\nLoaded\n\n\nFRED 30-year mortgage rate (PMMS)\nWeekly, resampled to monthly, 2000–present\nFRED API (fredr)\nLoaded\n\n\nNational Housing Preservation Database (NHPD)\nLatest Virginia extract\nNHPD account download\nLoaded\n\n\nHUD Picture of Subsidized Households (PSH)\nCounty extracts, 2020–2024\nManual download\nProgram-mix and voucher/public-housing unit counts loaded; LIHTC production not covered by this source — net-new scope, see .planning/PLAN.md Decisions\n\n\nPoint-in-Time homelessness counts\nGreater Richmond CoC (VA-500), 2020–2025\nHUD CoC reports\nRaw reports staged; processing pending\n\n\n\n\n\nLoaded means the source has been processed into the tidy data this update’s figures read from.\nRaw files staged means the source download is on hand awaiting processing.\nMLS and CoStar are licensed sources: their derived exports are delivered to PHA privately and are excluded from this public repository.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
-    ]
-  },
-  {
-    "objectID": "data-notes.html#geography-definitions",
-    "href": "data-notes.html#geography-definitions",
-    "title": "Appendix A — Data notes",
-    "section": "A.2 Geography definitions",
-    "text": "A.2 Geography definitions\nThe study area is the PlanRVA region, held constant across every source through vectors defined once in the project’s shared setup file.\n\nRegion (8 localities): Charles City, Chesterfield, Goochland, Hanover, Henrico, New Kent, and Powhatan counties, plus Richmond city. This is the full regional analysis universe.\nPrimary localities (4): Chesterfield, Hanover, Henrico, and Richmond city carry the core regional narrative.\nSecondary localities (4): Charles City, Goochland, New Kent, and Powhatan appear in local summaries only, always with reliability flags (see below).\nTown of Ashland: a Census place (not a county) inside Hanover County, so it is pulled at the place level (summary level 160) in ACS and CHAS scripts and treated as a ninth local-summary geography.\nVirginia serves as the statewide benchmark.\n\n\nPUMS geography\nMicrodata estimates use 2020-vintage PUMAs, which do not follow county lines everywhere.\n\nCore-3 (the regional PUMS default): Chesterfield (3 PUMAs), Henrico (2), and Richmond city (2) — the three localities that tile cleanly into whole PUMAs.\nHanover cannot be isolated in PUMS. It is split across two multi-county PUMAs — one covering eastern Hanover with King William, New Kent, and Charles City; the other covering western Hanover with Goochland and Powhatan — so no PUMA combination yields Hanover alone. Hanover enters the analysis only through county-level ACS tables.\nA full-region PUMA set (core-3 plus the two mixed outer PUMAs) exists for region-wide totals where the extra counties are acceptable; it is used sparingly and labeled when it appears.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
-    ]
-  },
-  {
-    "objectID": "data-notes.html#estimate-reliability",
-    "href": "data-notes.html#estimate-reliability",
-    "title": "Appendix A — Data notes",
-    "section": "A.3 Estimate reliability",
-    "text": "A.3 Estimate reliability\nACS estimates for small geographies carry sampling error, flagged consistently from each estimate’s coefficient of variation (CV, on a 0–100 scale).\n\nHigh reliability: CV at or below 15 — reported without qualification.\nMedium reliability: CV above 15 and at or below 30 — reported with a footnote identifying the cell as medium-reliability.\nLow reliability: CV above 30 — the cell is suppressed rather than reported.\nReliability treatment applies to every secondary-locality and Ashland ACS estimate in the report.\nSmall PIT and eviction counts are reported as counts with a volatility caveat, never converted to rates.\n\n\nRace and ethnicity crosswalk\nHomeownership by race and ethnicity comes from the nine letter-suffix versions of ACS Table B25003, each carrying the same total, owner-occupied, and renter-occupied structure as B25003 itself. All nine are pulled and exported at the published grain; the report collapses them to six groups.\n\n\n\nReport group\nSource tables\n2024 households (region)\n\n\n\n\nWhite, non-Hispanic\nB25003H\n246,502\n\n\nBlack\nB25003B\n117,413\n\n\nHispanic or Latino\nB25003I\n27,491\n\n\nMultiracial\nB25003G\n24,300\n\n\nAsian\nB25003D\n17,305\n\n\nAnother race\nB25003C + B25003E + B25003F\n14,430\n\n\n\n\nAnother race combines three published categories — American Indian and Alaska Native alone, Native Hawaiian and Other Pacific Islander alone, and some other race alone. Each is too small to report on its own: Native Hawaiian and Other Pacific Islander alone is under 200 households region-wide, with a CV above 40 at every grain and in every year. Combined counts add and their margins of error combine in quadrature.\nB25003A (White alone) is not used. The report’s White group is B25003H, which excludes Hispanic or Latino householders. B25003A remains in the row-level export for anyone who needs it.\nThe six groups overlap, and do not sum to the household total. Only the White group excludes Hispanic or Latino householders, so a Hispanic Black household is counted in both Black and Hispanic or Latino. B25003 publishes no race-alone-not-Hispanic tables, so the overlap cannot be removed at this table’s grain. Rates by group are still valid; a sum across groups is not.\nRegional figures pool the four primary localities, matching every other regional aggregate in this update. The nine published categories are also carried for each of the eight region localities and Virginia. There is no Ashland: at the town’s size nearly every group falls below the CV-30 threshold.\nYears are 2010-2014, 2015-2019, and 2020-2024 — the same non-overlapping windows used for overall tenure, so a rate by group can be read against the overall rate for the same period.\nReliability is computed per geography, group, and year. Because an ownership rate rests on the owner and the renter count together, the export also carries a rate-level tier taking the worse of the two; the figures suppress on that, not on the single-cell tier.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
-    ]
-  },
-  {
-    "objectID": "data-notes.html#ownership-and-rental-affordability",
-    "href": "data-notes.html#ownership-and-rental-affordability",
-    "title": "Appendix A — Data notes",
-    "section": "A.4 Ownership and rental affordability",
-    "text": "A.4 Ownership and rental affordability\nThe housing-gap chapter’s income-needed and maximum-affordable-price figures use a standard rule set, applied consistently through r/affordcalc.R.\n\nRental affordability: a household can afford a rent at or below 30 percent of its gross monthly income. Income needed for a given rent is rent × 12 / 0.30.\nOwnership affordability: a household can afford a home priced so that the monthly principal, interest, tax, and insurance (PITI) payment is at or below 28 percent of its gross monthly income.\nOwnership assumptions are provisional placeholders, pending PHA input: a 10 percent down payment, a 30-year fixed term at the current Freddie Mac PMMS rate, property tax at 1.0 percent of home value annually, and $1,500/year in homeowners insurance — one regional figure rather than a per-locality rate. Private mortgage insurance is not modeled. PHA review of these figures against local lending norms is expected to refine them.\nAMI bands come from HUD’s FY2026 Section 8 Income Limits for the region’s single HUD area (“Richmond, VA HUD Metro FMR Area,” confirmed to cover all 8 rr counties identically rather than assumed). HUD publishes 30, 50, and 80 percent limits by household size; 100 and 120 percent are derived by applying the same household-size scaling factor embedded in the 50 percent limits to the published median family income (r/hud_ami.R). The gaps chapter’s price-point figures reference the 4-person limit as the headline “area median income,” the same convention HUD and NLIHC use for headline AMI reporting.\nThe starter-home cut in gaps.qmd compares a current-dollar (FY2026) income threshold against CHAS 2018-2022 renter households grouped by relative-AMI band — a vintage mismatch (current income limits vs. a 2018-2022 area median) stated as a caveat in the chapter, not resolved, pending the PUMS-based rebuild.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
-    ]
-  },
-  {
-    "objectID": "data-notes.html#comparing-to-the-2022-framework",
-    "href": "data-notes.html#comparing-to-the-2022-framework",
-    "title": "Appendix A — Data notes",
-    "section": "A.5 Comparing to the 2022 Framework",
-    "text": "A.5 Comparing to the 2022 Framework\nEvery section compares its findings to the 2022 Richmond Regional Housing Framework, but the two cycles rest on different survey windows.\n\nThis update’s anchor is the 2020–2024 ACS 5-year; the 2022 Framework used the 2016–2020 ACS 5-year. Overlapping multi-year windows differ by construction, so some movement between the two reports is structural rather than real-world change.\nChanges since 2022 are therefore logged and narrated, never gated: a large swing prompts human review but never fails a build.\nThe 2022 baseline figures are transcribed from the published 2022 report, not recomputed, so the comparison is always against the numbers PHA actually published.\nThe 2022 report defined “the region” as the four primary localities only; regional comparisons against the 2022 baseline carry that narrower scope rather than the full 8-locality region.",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
-    ]
-  },
-  {
-    "objectID": "gaps.html#the-lowest-income-renters-have-the-fewest-homes-they-can-actually-rent",
-    "href": "gaps.html#the-lowest-income-renters-have-the-fewest-homes-they-can-actually-rent",
-    "title": "4  Housing gap",
-    "section": "",
-    "text": "The core-3 localities are short about 23,800 rentals affordable and available to renters at or below 30 percent AMI — 31,400 renter households against 7,600 units, or 24 available units per 100 renters.\nAt or below 50 percent AMI the shortage is 26,500 units, with 51 available units per 100 renters.\nRichmond city carries the largest deficit at 50 percent AMI, but Henrico and Chesterfield are short too: Henrico by 9,900 units and Chesterfield by 6,500.\n\n\n\n\n\n\n\n\n\nNoteSince 2022\n\n\n\nThe 2022 Framework reported a deficit of over 24,000 rentals at 30 percent AMI; the current core-3 estimate is 23,800. Treat the two as context, not a trend. The 2022 region was the four primary localities and this one is the core-3 PUMAs, the two figures come from different methods, and the 2022 source’s own series contains a transcription inconsistency. Hanover cannot be isolated from the mixed outer PUMAs, so it has no PUMS estimate.\n\n\n\n\n\n\n\n\nWarningWhy only 30 and 50 percent AMI\n\n\n\nAt 80 percent AMI and above, almost the whole Richmond rental stock is priced under the rent ceiling, so the measure reports whether the stock clears a high ceiling, not whether renters can find housing. The 80, 100, and 120 percent AMI figures are computed but not shown as shortage findings.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Housing gap</span>"
-    ]
-  },
-  {
-    "objectID": "gaps.html#higher-income-renters-occupy-much-of-the-affordable-stock",
-    "href": "gaps.html#higher-income-renters-occupy-much-of-the-affordable-stock",
-    "title": "4  Housing gap",
-    "section": "4.2 Higher-income renters occupy much of the affordable stock",
-    "text": "4.2 Higher-income renters occupy much of the affordable stock\n\n\n\n\n\n\n\n\nFigure 4.2: Higher-income households occupy a large share of rentals affordable at low incomes\n\n\n\n\n\n\nHigher-income households live in 31% of the core-3 rentals affordable at 30 percent AMI and 36% of those affordable at 50 percent AMI. Those units exist but are not available to the renters who need them.\nSingle-locality estimates carry wider margins of error than the pooled core-3 figures.\nOnly 1% of the units affordable at 30 percent AMI are vacant for rent, against 5% at 50 percent AMI.\nThe pattern differs by locality: Richmond city’s affordable stock is mostly held by low-income renters, while in Chesterfield higher-income households occupy about half of the units affordable at 30 percent AMI. Chesterfield’s 30 percent AMI split is a small-sample estimate (Medium reliability).\n\n\n\n\n\nTable 4.2: Renter households, affordable units, and affordable-and-available units by AMI band\n\n\n\n\n\n\nAMI band\nRenter households\nUnits affordable to band\nAffordable and available\nAvailable per 100 renters\n\n\n\n\nBelow 30% AMI\n31,360\n11,020\n7,570\n24\n\n\n30-50% AMI\n22,450\n31,330\n18,050\n80\n\n\n50-80% AMI\n32,820\n81,500\n50,640\n154\n\n\n\n\n\n\n\n\nSource: U.S. Census Bureau, 2020-2024 American Community Survey 5-year Public Use Microdata Sample (PUMS). Core-3 localities, counts rounded to the nearest 10. Bands are discrete, not cumulative; bands above 80 percent AMI are omitted because the rent ceilings sit above nearly the whole rental stock.\n\nRenters below 30 percent AMI compete for 11,000 affordable units, of which 7,600 are available to them.\nIn the 30-50 percent band, 31,300 units are affordable and 18,000 are available, because renters in higher bands also occupy them.\nDiscrete bands above the lowest show more affordable units than renters, since lower-income renters can also rent units priced for those bands. Read the cumulative thresholds in the first section for the shortage.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Housing gap</span>"
-    ]
-  },
-  {
-    "objectID": "gaps.html#most-renters-with-very-low-incomes-dont-have-an-affordable-home",
-    "href": "gaps.html#most-renters-with-very-low-incomes-dont-have-an-affordable-home",
-    "title": "4  Housing gap",
-    "section": "",
-    "text": "The core-3 localities need 53,809 affordable homes for renters earning 50 percent AMI or below, and 45,189 of those renters — 84% — need an affordable home or help affording the one they’re in.\nOnly 27,289 homes are occupied by renters below 50 percent AMI; higher-income earners occupy 15,058, and 11,462 more units are needed but not built.\nBetween 81% and 88% of very low-income renters are cost-burdened in each of the three localities.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Housing gap</span>"
-    ]
-  },
-  {
-    "objectID": "gaps.html#higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need",
-    "href": "gaps.html#higher-income-households-occupy-many-of-the-homes-very-low-income-renters-need",
-    "title": "4  Housing gap",
-    "section": "4.2 Higher-income households occupy many of the homes very low-income renters need",
-    "text": "4.2 Higher-income households occupy many of the homes very low-income renters need\n\n\n\n\n\n\n\n\nFigure 4.2: Higher-income earners occupy over a third of the homes affordable at 50 percent AMI\n\n\n\n\n\nHigher-income earners occupy 15,058 of the 42,347 homes affordable to renters at or below 50% AMI across the core three, or 36%. The share is highest in Chesterfield (46%) and lowest in Richmond city (31%), with Henrico at 37%.\nBeyond those homes, 11,462 additional units are needed but not built. That is 21% of the core-three need.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Housing gap</span>"
-    ]
-  },
-  {
-    "objectID": "ownership.html#higher-rates-and-higher-prices-have-compounded-since-2020",
-    "href": "ownership.html#higher-rates-and-higher-prices-have-compounded-since-2020",
-    "title": "2  Homeownership market",
-    "section": "2.6 Higher rates and higher prices have compounded since 2020",
-    "text": "2.6 Higher rates and higher prices have compounded since 2020\n\n\n\n\n\n\n\n\nFigure 2.7: Mortgage rates have more than doubled since their 2020-2021 low\n\n\n\n\n\nThe 30-year fixed mortgage rate fell to a low of 2.68% in December 2020, peaked at 7.62% in October 2023, and was 6.54% in July 2026. That is more than double the 2020-2021 low.\nHome prices did not pause during the rate increase. The median sale price rose from $264,000 in January 2020 to $435,000 by July 2026, the 65% gain described above. Higher rates and higher prices have compounded, so a fixed monthly housing budget buys much less home than it did when rates sat near 3%. The rate series is Freddie Mac’s national survey, not a Richmond-specific measure, and both series are nominal.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Homeownership market</span>"
-    ]
-  },
-  {
-    "objectID": "rental.html#renter-shares-held-steady-since-2019-in-every-locality",
-    "href": "rental.html#renter-shares-held-steady-since-2019-in-every-locality",
-    "title": "3  Rental market",
-    "section": "3.2 Renter shares held steady since 2019 in every locality",
-    "text": "3.2 Renter shares held steady since 2019 in every locality\n\n\n\n\n\n\n\n\nFigure 3.2: Renter shares held steady since 2019 in every locality\n\n\n\n\n\nRenter shares stayed within about 2 percentage points of their 2019 levels in all four primary localities. The share of renters remained far higher in Richmond city than elsewhere, and both Chesterfield and Hanover remain more than three-quarters owner-occupied. The number of renter households still grew. The region added roughly 11,090 renter households between 2019 and 2024, a 8% increase and faster growth than in the prior five years.\nRichmond city drove the gain, adding about 7,107 renter households, or roughly 64% of the regional increase. Its renter share held near 56% because total households grew just as fast. Over the full decade, the region added 20,493 renter households (16%), and just over half of that growth came in the last five years.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
-    ]
-  },
-  {
-    "objectID": "burden.html#black-and-hispanic-households-are-cost-burdened-at-higher-rates-than-white-households",
-    "href": "burden.html#black-and-hispanic-households-are-cost-burdened-at-higher-rates-than-white-households",
-    "title": "5  Cost burden and instability",
-    "section": "5.4 Black and Hispanic households are cost-burdened at higher rates than White households",
-    "text": "5.4 Black and Hispanic households are cost-burdened at higher rates than White households\n\n\n\n\n\n\n\n\nFigure 5.4: Black and Hispanic households are cost-burdened at higher rates than White households\n\n\n\n\n\nAmong renters, 55% of Black households and 50% of Hispanic households are cost-burdened, compared with 43% of White households and 28% of Asian households. Severe burden follows the same order: 27% of Black renters pay half or more of their income toward housing, against 21% of White renters.\nThe gap persists among owners at lower levels. 28% of Black owners and 21% of Hispanic owners are burdened, compared with 15% of White owners. Black households make up 55,135 of the 139,663 renter households in the four localities, nearly as many as White renter households (61,835).\n\n\n\n\n\n\nNoteAbout these race groups\n\n\n\nCHAS assigns each household to one mutually exclusive group by the race of the householder: White, Black, and Asian alone and non-Hispanic, plus Hispanic of any race. “Another race” combines American Indian or Alaska Native, Pacific Islander, and other or multiple-race households, which are too few to show separately. CHAS figures are 2018–2022 and are rounded to the nearest five households, so the groups are not directly comparable with the overlapping race categories in the 2020–2024 ACS elsewhere in this report. The 2022 Framework published no comparable race baseline.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
-    ]
-  },
-  {
-    "objectID": "burden.html#most-of-the-regions-largest-occupations-pay-less-than-a-two-bedroom-rent-requires",
-    "href": "burden.html#most-of-the-regions-largest-occupations-pay-less-than-a-two-bedroom-rent-requires",
-    "title": "5  Cost burden and instability",
-    "section": "5.6 Most of the region’s largest occupations pay less than a two-bedroom rent requires",
-    "text": "5.6 Most of the region’s largest occupations pay less than a two-bedroom rent requires\n\n\n\n\n\n\n\n\nFigure 5.6: Most of the region’s largest occupations pay less than a two-bedroom rent requires\n\n\n\n\n\nThe FY2026 Fair Market Rent for a two-bedroom unit in the Richmond area is $1,655 a month. Renting at that level without spending more than 30% of income requires $66,200 a year. The median wage falls below that line in 8 of the ten largest occupations in the Richmond metro area.\nThe lowest median among them is $29,360 for home health and personal care aides, and the highest is $108,670 for general and operations managers. Wages are individual earnings for one worker, and many renter households have more than one earner, so the chart is a benchmark for a single full-time income rather than a measure of household burden. The wage data cover the full Richmond metro area, which is broader than the four primary localities.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
-    ]
-  },
-  {
-    "objectID": "burden.html#summary",
-    "href": "burden.html#summary",
-    "title": "5  Cost burden and instability",
-    "section": "5.10 Summary",
-    "text": "5.10 Summary\n\n\n\n\n\n\nNoteSummary\n\n\n\nRenter cost burden stands at 52% in 2020–24, up from 50% in 2015–19, while owner burden has kept falling to 20%. Burden concentrates among the lowest-income households, where 86% of renters below 30% AMI are burdened, and it falls harder on Black and Hispanic households (55% and 50% of renters) than on White households (43%). The median wage falls below the income a two-bedroom Fair Market Rent requires in 8 of the ten largest occupations. Eviction filings have returned to within 4% of their 2019 level, and homeless student counts are up 89% since 2020–21.",
-    "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cost burden and instability</span>"
     ]
   },
   {
@@ -651,7 +486,7 @@
     "href": "local-richmond.html#housing-market-at-a-glance",
     "title": "14  City of Richmond",
     "section": "14.2 Housing market at a glance",
-    "text": "14.2 Housing market at a glance\n\n\n\n\nTable 14.1: Housing market measures compared with the region\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMeasure\nRichmond\nRegion\nvs. region\n\n\n\n\nMarket\n\n\n\n\n\n  Median sales price, Jun 2026\n$460,000\n$452,200\n+2%\n\n\n\n\n\n  Average asking rent, Q2 2026\n$1,478\n$1,583\n−7%\n\n\n\n\n\n  Income needed to afford rent\n$59,120\n$63,320\n−7%\n\n\n\n\n\n  Income needed to buy median home\n$134,400\n$132,200\n+2%\n\n\nGrowth since 2020\n\n\n\n\n\n  Households added\n14,020\n46,019\n30% of region\n\n\n\n\n\n  Single-family units permitted\n2,388\n26,580\n9% of region\n\n\n\n\n\n  Multifamily units permitted\n9,855\n25,673\n38% of region\n\n\nCost burden, 2024\n\n\n\n\n\n  Homeowners cost-burdened\n26% \n20%\n+6 pts\n\n\n\n\n\n  Renters cost-burdened\n52% \n51%\n+1 pt\n\n\n\nRegion = the eight Richmond-region localities. Orange means less affordable than the region and teal means more affordable.Income needed assumes rent at 30% of income and, for buying, 10% down, a 28% front-end ratio, and a 30-year mortgage at 6.542%.Sources: CVR MLS residential sales and listings data, June 2026; CoStar multifamily market data, quarterly; U.S. Census Bureau, Building Permits Survey, 2020-2025 annual; U.S. Census Bureau, 2020-2024 American Community Survey 5-year estimates, Table B25003, B25070, B25091.",
+    "text": "14.2 Housing market at a glance\n\n\n\n\nTable 14.1: Housing market measures compared with the region\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMeasure\nRichmond\nRegion\nvs. region\n\n\n\n\nMarket\n\n\n\n\n\n  Median sales price, Jun 2026\n$460,000\n$452,200\n+2%\n\n\n\n\n\n  Average asking rent, Q2 2026\n$1,478\n$1,583\n−7%\n\n\n\n\n\n  Income needed to afford rent\n$59,120\n$63,320\n−7%\n\n\n\n\n\n  Income needed to buy median home\n$134,400\n$132,200\n+2%\n\n\nGrowth since 2020\n\n\n\n\n\n  Households added\n14,020\n46,019\n30% of region\n\n\n\n\n\n  Single-family units permitted\n2,388\n26,580\n9% of region\n\n\n\n\n\n  Multifamily units permitted\n9,855\n25,673\n38% of region\n\n\nCost burden, 2024\n\n\n\n\n\n  Homeowners cost-burdened\n26% \n20%\n+6 pts\n\n\n\n\n\n  Renters cost-burdened\n52% \n51%\n+1 pt\n\n\n\nRegion = the nine Richmond-region localities. Orange means less affordable than the region and teal means more affordable.Income needed assumes rent at 30% of income and, for buying, 10% down, a 28% front-end ratio, and a 30-year mortgage at 6.542%.Sources: CVR MLS residential sales and listings data, June 2026; CoStar multifamily market data, quarterly; U.S. Census Bureau, Building Permits Survey, 2020-2025 annual; U.S. Census Bureau, 2020-2024 American Community Survey 5-year estimates, Table B25003, B25070, B25091.",
     "crumbs": [
       "Local Summaries",
       "<span class='chapter-number'>14</span>  <span class='chapter-title'>City of Richmond</span>"
@@ -746,25 +581,69 @@
     ]
   },
   {
-    "objectID": "rental.html#asking-rents-rose-in-every-submarket-with-the-largest-dollar-gains-outside-richmond-city",
-    "href": "rental.html#asking-rents-rose-in-every-submarket-with-the-largest-dollar-gains-outside-richmond-city",
-    "title": "3  Rental market",
-    "section": "3.4 Asking rents rose in every submarket, with the largest dollar gains outside Richmond city",
-    "text": "3.4 Asking rents rose in every submarket, with the largest dollar gains outside Richmond city\n\n\n\n\n\n\n\n\nFigure 3.4: Asking rents rose in every submarket, with the largest dollar gains outside Richmond city\n\n\n\n\n\nAsking rent rose in all ten submarkets between 2016 and 2026 Q2. The gains ran from $263 a unit in the East End to $637 in Midlothian. The five submarkets outside Richmond city gained $476 to $637, while the five Richmond city submarkets gained $263 to $433.\nIn 2026 Q2, asking rents ranged from $1,256 in Northside to $1,863 in the West End. The West End and Midlothian were the two highest-rent submarkets of the ten.",
+    "objectID": "data-notes.html",
+    "href": "data-notes.html",
+    "title": "Appendix A — Data notes",
+    "section": "",
+    "text": "A.1 Sources and vintages\nThis appendix records every data source and vintage used in the update, defines the geographies, and explains the reliability and comparison rules applied throughout the report.\nThe table below lists each source, the vintage used this cycle, and its current status in this update.\nNotes on status:",
     "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
     ]
   },
   {
-    "objectID": "rental.html#since-2022-asking-rents-grew-fastest-in-hanover-and-eastern-henrico",
-    "href": "rental.html#since-2022-asking-rents-grew-fastest-in-hanover-and-eastern-henrico",
-    "title": "3  Rental market",
-    "section": "3.5 Since 2022, asking rents grew fastest in Hanover and Eastern Henrico",
-    "text": "3.5 Since 2022, asking rents grew fastest in Hanover and Eastern Henrico\n\n\n\n\n\n\n\n\nFigure 3.5: Since 2022, asking rents grew fastest in Hanover and Eastern Henrico\n\n\n\n\n\nHanover County (21.7%) and Eastern Henrico (19.6%) grew fastest from 2022 Q1 to 2026 Q2. Western Henrico (8.5%) grew slowest of the ten. For comparison, the eight-locality regional average rose 11.3% over the same period.\nWithin Richmond city, the West End (14.0%) and South Richmond (13.1%) grew fastest, while Northside, Downtown, and the East End grew 8.7% to 9.7%. In Chesterfield, the Chesterfield County submarket (13.9%) outpaced Midlothian (11.0%).\n\n\n\n\n\n\nNoteAbout the submarkets\n\n\n\nCoStar submarkets do not follow locality lines. Richmond city is split into five submarkets, Henrico into two, and Hanover County is a single submarket. The Chesterfield County submarket excludes the Matoaca and Ettrick areas, which CoStar places in the Petersburg submarket, so the Chesterfield County and Midlothian submarkets together do not cover all of Chesterfield County. Submarkets outside the four primary localities are not shown.",
+    "objectID": "data-notes.html#sources-and-vintages",
+    "href": "data-notes.html#sources-and-vintages",
+    "title": "Appendix A — Data notes",
+    "section": "",
+    "text": "Source\nVintage\nAccess\nStatus\n\n\n\n\nACS 5-year estimates (anchor)\n2020–2024, trend tables back to ~2010\ntidycensus API\nDemographics, income, tenure, homeownership by race and ethnicity, home value, gross rent, and cost burden loaded; remaining stock tables pending\n\n\nACS PUMS\n2020–2024 5-year\ntidycensus get_pums()\nPending\n\n\nPopulation Estimates Program (PEP)\nVintage 2025\nCensus API (FTP fallback)\nLoaded\n\n\nDecennial Census\n2000 / 2010 / 2020\ntidycensus API\nLoaded\n\n\nWeldon Cooper population projections\n2025 official release (2030–2050 series)\nUVA published xlsx\nLoaded\n\n\nCHAS\n2018–2022\nhuduser.gov download\nCost burden by income band (Table 7) and renter-shortage/unit-affordability figures (Tables 8, 18C, 17B) loaded; cost burden by householder race and ethnicity (Table 9) loaded\n\n\nHUD Fair Market Rents and Small Area FMRs\nFY2026\nhuduser.gov download\nRaw files staged; processing pending\n\n\nHUD Income Limits\nFY2026\nhuduser.gov download\nLoaded — household-size income limits at 30/50/80% for the region’s HUD area, extended to 100/120% (r/hud_ami.R)\n\n\nBLS OEWS wages\nLatest release (May 2025 files), Richmond MSA\nManual download\nProcessed (r/oews.R); used in the cost burden chapter\n\n\nBright MLS for-sale market\nMonthly summary exports, nominal dollars\nManual export by HDAdvisors\nMonthly median price series loaded; transaction-level detail pending\n\n\nCoStar multifamily market\nQuarterly, Richmond market\nManual export by HDAdvisors\nRegional and submarket asking rent loaded (10 submarkets in the four core localities); submarket vacancy and new-construction detail pending\n\n\nBuilding Permits Survey (BPS)\n2000–2025 annual\ncensus.gov file server\nLoaded\n\n\nFRED 30-year mortgage rate (PMMS)\nWeekly, resampled to monthly, 2000–present\nFRED API (fredr)\nLoaded\n\n\nNational Housing Preservation Database (NHPD)\nLatest Virginia extract\nNHPD account download\nLoaded\n\n\nHUD Picture of Subsidized Households (PSH)\nCounty extracts, 2020–2024\nManual download\nProgram-mix and voucher/public-housing unit counts loaded; LIHTC production not covered by this source — net-new scope, see METHODOLOGY.md\n\n\nPoint-in-Time homelessness counts\nGreater Richmond CoC (VA-500), 2020–2025\nHUD CoC reports\nRaw reports staged; processing pending\n\n\n\n\n\nLoaded means the source has been processed into the tidy data this update’s figures read from.\nRaw files staged means the source download is on hand awaiting processing.\nMLS and CoStar are licensed sources: their derived exports are delivered to PHA privately and are excluded from this public repository.",
     "crumbs": [
-      "Regional Findings",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Rental market</span>"
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
+    ]
+  },
+  {
+    "objectID": "data-notes.html#geography-definitions",
+    "href": "data-notes.html#geography-definitions",
+    "title": "Appendix A — Data notes",
+    "section": "A.2 Geography definitions",
+    "text": "A.2 Geography definitions\nThe study area is the PlanRVA region, held constant across every source through vectors defined once in the project’s shared setup file.\n\nRichmond region: Charles City, Chesterfield, Goochland, Hanover, Henrico, New Kent, and Powhatan counties, plus Richmond city and the Town of Ashland. This is the full regional analysis universe.\nCore localities (4): Chesterfield, Hanover, Henrico, and Richmond city carry the core regional narrative.\nOuter localities (4): Charles City, Goochland, New Kent, and Powhatan appear in local summaries only, always with reliability flags (see below).\nTown of Ashland: a Census place (not a county) inside Hanover County, so it is pulled at the place level (summary level 160) in ACS and CHAS scripts and treated as a ninth local-summary geography. Unless otherwise noted, its data is included in Hanover County.\nVirginia serves as the statewide benchmark.\n\n\nPUMS geography\nMicrodata estimates use 2020-vintage PUMAs, which do not follow county lines everywhere.\n\nRegional PUMS default: Chesterfield (3 PUMAs), Henrico (2), and Richmond city (2) — the three localities that tile cleanly into whole PUMAs.\nHanover cannot be isolated in PUMS. It is split across two multi-county PUMAs — one covering eastern Hanover with King William, New Kent, and Charles City; the other covering western Hanover with Goochland and Powhatan — so no PUMA combination yields Hanover alone. Hanover enters the analysis only through county-level ACS tables.\nA full-region PUMA set (the three localities above plus the two multi-county PUMAs) exists for region-wide totals where the extra counties are acceptable; it is used sparingly and labeled when it appears.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
+    ]
+  },
+  {
+    "objectID": "data-notes.html#estimate-reliability",
+    "href": "data-notes.html#estimate-reliability",
+    "title": "Appendix A — Data notes",
+    "section": "A.3 Estimate reliability",
+    "text": "A.3 Estimate reliability\nACS estimates for small geographies carry sampling error, flagged consistently from each estimate’s coefficient of variation (CV, on a 0–100 scale).\n\nHigh reliability: CV at or below 15 — reported without qualification.\nMedium reliability: CV above 15 and at or below 30 — reported with a footnote identifying the cell as medium-reliability.\nLow reliability: CV above 30 — the cell is suppressed rather than reported.\nReliability treatment applies to every outer-locality and Ashland ACS estimate in the report.\nSmall PIT and eviction counts are reported as counts with a volatility caveat, never converted to rates.\n\n\nRace and ethnicity crosswalk\nHomeownership by race and ethnicity comes from the nine letter-suffix versions of ACS Table B25003, each carrying the same total, owner-occupied, and renter-occupied structure as B25003 itself. All nine are pulled and exported at the published grain; the report collapses them to six groups.\n\n\n\nReport group\nSource tables\n2024 households (region)\n\n\n\n\nWhite, non-Hispanic\nB25003H\n246,502\n\n\nBlack\nB25003B\n117,413\n\n\nHispanic or Latino\nB25003I\n27,491\n\n\nMultiracial\nB25003G\n24,300\n\n\nAsian\nB25003D\n17,305\n\n\nAnother race\nB25003C + B25003E + B25003F\n14,430\n\n\n\n\nAnother race combines three published categories — American Indian and Alaska Native alone, Native Hawaiian and Other Pacific Islander alone, and some other race alone. Each is too small to report on its own: Native Hawaiian and Other Pacific Islander alone is under 200 households region-wide, with a CV above 40 at every grain and in every year. Combined counts add and their margins of error combine in quadrature.\nB25003A (White alone) is not used. The report’s White group is B25003H, which excludes Hispanic or Latino householders. B25003A remains in the row-level export for anyone who needs it.\nThe six groups overlap, and do not sum to the household total. Only the White group excludes Hispanic or Latino householders, so a Hispanic Black household is counted in both Black and Hispanic or Latino. B25003 publishes no race-alone-not-Hispanic tables, so the overlap cannot be removed at this table’s grain. Rates by group are still valid; a sum across groups is not.\nRegional figures pool the four core localities, matching every other regional aggregate in this update. The nine published categories are also carried for each of the eight counties and cities in the Richmond region and Virginia. There is no Ashland: at the town’s size nearly every group falls below the CV-30 threshold.\nYears are 2010-2014, 2015-2019, and 2020-2024 — the same non-overlapping windows used for overall tenure, so a rate by group can be read against the overall rate for the same period.\nReliability is computed per geography, group, and year. Because an ownership rate rests on the owner and the renter count together, the export also carries a rate-level tier taking the worse of the two; the figures suppress on that, not on the single-cell tier.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
+    ]
+  },
+  {
+    "objectID": "data-notes.html#ownership-and-rental-affordability",
+    "href": "data-notes.html#ownership-and-rental-affordability",
+    "title": "Appendix A — Data notes",
+    "section": "A.4 Ownership and rental affordability",
+    "text": "A.4 Ownership and rental affordability\nThe housing-gap chapter’s income-needed and maximum-affordable-price figures use a standard rule set, applied consistently through r/affordcalc.R.\n\nRental affordability: a household can afford a rent at or below 30 percent of its gross monthly income. Income needed for a given rent is rent × 12 / 0.30.\nOwnership affordability: a household can afford a home priced so that the monthly principal, interest, tax, and insurance (PITI) payment is at or below 28 percent of its gross monthly income.\nOwnership assumptions are provisional placeholders, pending PHA input: a 10 percent down payment, a 30-year fixed term at the current Freddie Mac PMMS rate, property tax at 1.0 percent of home value annually, and $1,500/year in homeowners insurance — one regional figure rather than a per-locality rate. Private mortgage insurance is not modeled. PHA review of these figures against local lending norms is expected to refine them.\nAMI bands come from HUD’s FY2026 Section 8 Income Limits for the region’s single HUD area (“Richmond, VA HUD Metro FMR Area,” confirmed to cover all 8 rr counties identically rather than assumed). HUD publishes 30, 50, and 80 percent limits by household size; 100 and 120 percent are derived by applying the same household-size scaling factor embedded in the 50 percent limits to the published median family income (r/hud_ami.R). The gaps chapter’s price-point figures reference the 4-person limit as the headline “area median income,” the same convention HUD and NLIHC use for headline AMI reporting.\nThe starter-home cut in gaps.qmd compares a current-dollar (FY2026) income threshold against CHAS 2018-2022 renter households grouped by relative-AMI band — a vintage mismatch (current income limits vs. a 2018-2022 area median) stated as a caveat in the chapter, not resolved, pending the PUMS-based rebuild.\nCHAS’s renter-shortage figures compare two income concepts that are close but not identical. A home’s rent tier (“affordable at 30% of area median income,” RHUD30) is priced against a generic household sized to the unit’s bedroom count, while the household counts it’s compared against use each household’s actual size. A small and a large extremely-low-income household are measured against the same rent threshold even though their real affordability constraint differs by family size. This is how HUD itself defines these figures — not a processing choice made here — and is a caveat to carry into any figure built from chas_gap, not something further data work resolves.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
+    ]
+  },
+  {
+    "objectID": "data-notes.html#comparing-to-the-2022-framework",
+    "href": "data-notes.html#comparing-to-the-2022-framework",
+    "title": "Appendix A — Data notes",
+    "section": "A.5 Comparing to the 2022 Framework",
+    "text": "A.5 Comparing to the 2022 Framework\nEvery section compares its findings to the 2022 Richmond Regional Housing Framework, but the two cycles rest on different survey windows.\n\nThis update’s anchor is the 2020–2024 ACS 5-year; the 2022 Framework used the 2016–2020 ACS 5-year. Overlapping multi-year windows differ by construction, so some movement between the two reports is structural rather than real-world change.\nChanges since 2022 are therefore logged and narrated, never gated: a large swing prompts human review but never fails a build.\nThe 2022 baseline figures are transcribed from the published 2022 report, not recomputed, so the comparison is always against the numbers PHA actually published.\nThe 2022 report defined “the region” as the four core localities only; regional comparisons against the 2022 baseline carry that narrower scope rather than the full Richmond region.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Data notes</span>"
     ]
   }
 ]

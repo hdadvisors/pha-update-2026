@@ -1,6 +1,6 @@
 ---
 title: "Hanover County"
-subtitle: "Primary locality"
+subtitle: "Core locality"
 ---
 
 ```{r}

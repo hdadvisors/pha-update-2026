@@ -5,6 +5,12 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-15 (reader-facing geography terms)
+
+**What changed.** Replaced "primary" and "secondary" with "core" and "outer" in all reader-facing text, charts, and tables: index (new Geographic scope section with a definitions table), data-notes, demand, ownership, rental, gaps, burden, and the local page subtitles. "The region" now means the full Richmond region only. The PUMS three (Richmond city, Henrico, Chesterfield) is called the "three-locality" group in prose and "Three-locality total" in gaps.qmd, so "core" no longer collides with the old "core-3". Backend names (`pha`, `secondary`, `puma_core3`, R scripts) are unchanged.
+
+**Open.** Not re-rendered. The local template and rental.qmd still say "eight localities" for the CoStar/ACS comparison basis, while index.qmd says nine localities (Ashland included); reconcile the wording. METHODOLOGY.md and TODO.md still use primary/secondary (internal).
+
 ## 2026-12-14 (rental.qmd submarket asking rents)
 
 **What changed.** New `r/costar_submarkets.R` reads `data/raw/costar/costar_submarkets_rr.xlsx` (688 grid rows: 15 submarkets plus Grand Total, 2016 Q1 to 2026 Q3 QTD) and keeps the 10 submarkets inside the four primary localities: Richmond city (Downtown, East End, Northside, South Richmond, West End), Henrico (Western, Eastern), Chesterfield (Chesterfield County, Midlothian), Hanover County. Dropped: Petersburg, the four secondary-locality submarkets, and the Grand Total. Output is `data/costar_submarkets.rds` (420 rows, 42 full quarters, 2016 Q1 to 2026 Q2) plus `data-out/costar_submarkets.csv`. `rental.qmd` gains two figures: `fig-submarket-rent` (asking rent by locality panel) and `fig-submarket-growth` (change since 2022 Q1), with direct endpoint labels and an "About the submarkets" callout. The "Since 2022" callout drafted for the section was dropped: the 2022 Q2 values differ from the current export (below), so the section carries no 2022 comparison. The "To be added" callout was removed; submarket vacancy and new-construction rents are not planned for this chapter.

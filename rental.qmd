@@ -73,7 +73,7 @@ base_vacancy   <- baseline |>
 ```{r}
 #| label: fig-median-rent
 #| fig-cap: "Median rent has climbed fastest since 2019, in every locality"
-#| fig-alt: "Grouped horizontal bar chart of median gross rent for the four primary Richmond-area localities and Virginia in 2014, 2019, and 2024, in nominal dollars. The 2014 bars are muted grey. Every locality's 2024 bar is well above its 2019 bar. Richmond city remains below the statewide median in 2024."
+#| fig-alt: "Grouped horizontal bar chart of median gross rent for the four core Richmond-area localities and Virginia in 2014, 2019, and 2024, in nominal dollars. The 2014 bars are muted grey. Every locality's 2024 bar is well above its 2019 bar. Richmond city remains below the statewide median in 2024."
 
 rent_order <- rents |> filter(year == 2024) |> arrange(estimate) |> pull(locality)
 
@@ -90,7 +90,7 @@ rents |>
   labs(
     title = "Median rent has climbed fastest since 2019, in every locality",
     subtitle = paste0(
-      "Median gross rent in nominal dollars, four primary localities and Virginia<br>",
+      "Median gross rent in nominal dollars, four core localities and Virginia<br>",
       "2014 shown muted for context · ",
       "<span style='color:", dblue, "'>**2019**</span> to ",
       "<span style='color:", orange, "'>**2024**</span> change is the focus"
@@ -102,7 +102,7 @@ rents |>
   add_zero_line("x")
 ```
 
-Median gross rent rose between 30% and 37% in every primary locality from 2019 to 2024. In the prior five years, from 2014 to 2019, the increases were 10% to 15%. `r rent_hi_24$locality` had the highest 2024 median among the four localities at `r label_dollar()(rent_hi_24$estimate)`.
+Median gross rent rose between 30% and 37% in every core locality from 2019 to 2024. In the prior five years, from 2014 to 2019, the increases were 10% to 15%. `r rent_hi_24$locality` had the highest 2024 median among the four localities at `r label_dollar()(rent_hi_24$estimate)`.
 
 Richmond city's median rose 34%, from `r label_dollar()(rent_rva$estimate[rent_rva$year == 2019])` to `r label_dollar()(rent_rva$estimate[rent_rva$year == 2024])`, but it remains below the statewide median of `r label_dollar()(rent_va_24)`. All figures are in nominal dollars.
 
@@ -111,7 +111,7 @@ Richmond city's median rose 34%, from `r label_dollar()(rent_rva$estimate[rent_r
 ```{r}
 #| label: fig-renter-share
 #| fig-cap: "Renter shares held steady since 2019 in every locality"
-#| fig-alt: "Dumbbell chart comparing the renter share of households in 2019 and 2024 for the four primary Richmond-area localities and Virginia. Richmond city has by far the highest renter share, near 57 percent in both years. Henrico is near 36 percent in both years, and Virginia near 33 percent. Chesterfield and Hanover are both below 25 percent."
+#| fig-alt: "Dumbbell chart comparing the renter share of households in 2019 and 2024 for the four core Richmond-area localities and Virginia. Richmond city has by far the highest renter share, near 57 percent in both years. Henrico is near 36 percent in both years, and Virginia near 33 percent. Chesterfield and Hanover are both below 25 percent."
 
 renter_share <- tenure |>
   filter(tenure == "Renter", year %in% c(2019, 2024)) |>
@@ -131,7 +131,7 @@ renter_share |>
   labs(
     title = "Renter shares held steady since 2019 in every locality",
     subtitle = paste0(
-      "Renter share of all households, four primary localities and Virginia<br>",
+      "Renter share of all households, four core localities and Virginia<br>",
       "<span style='color:", lblue, "'>**2019**</span> vs. ",
       "<span style='color:", dblue, "'>**2024**</span>"
     ),
@@ -141,7 +141,7 @@ renter_share |>
   theme_pha()
 ```
 
-Renter shares stayed within about 2 percentage points of their 2019 levels in all four primary localities. The share of renters remained far higher in Richmond city than elsewhere, and both Chesterfield and Hanover remain more than three-quarters owner-occupied. The number of renter households still grew. The region added roughly `r label_comma()(reg_add_5yr)` renter households between 2019 and 2024, a `r label_percent(accuracy = 1)(reg_chg_5yr)` increase and faster growth than in the prior five years.
+Renter shares stayed within about 2 percentage points of their 2019 levels in all four core localities. The share of renters remained far higher in Richmond city than elsewhere, and both Chesterfield and Hanover remain more than three-quarters owner-occupied. The number of renter households still grew. The region added roughly `r label_comma()(reg_add_5yr)` renter households between 2019 and 2024, a `r label_percent(accuracy = 1)(reg_chg_5yr)` increase and faster growth than in the prior five years.
 
 Richmond city drove the gain, adding about `r label_comma()(rva_add_5yr)` renter households, or roughly `r label_percent(accuracy = 1)(rva_share_of_gain)` of the regional increase. Its renter share held near `r label_percent(accuracy = 1)(tenure |> filter(geoid == "51760", tenure == "Renter", year == 2024) |> pull(share))` because total households grew just as fast. Over the full decade, the region added `r label_comma()(reg_add_10yr)` renter households (`r label_percent(accuracy = 1)(reg_chg_10yr)`), and just over half of that growth came in the last five years.
 
@@ -150,7 +150,7 @@ Richmond city drove the gain, adding about `r label_comma()(rva_add_5yr)` renter
 ```{r}
 #| label: fig-costar-rent
 #| fig-cap: "Asking rents are up 28 percent since 2020, even as the market has loosened"
-#| fig-alt: "Line chart of the average multifamily asking rent per unit in the eight-locality Richmond region, quarterly from 2020 through mid-2026, in nominal dollars, with a shaded band marking 2022 onward. The line rises from about $1,235 in early 2020 to $1,422 by early 2022 — the market's tightest point, with vacancy near 5.6 percent — then keeps climbing to $1,583 by the second quarter of 2026, even as vacancy rises to 8.5 percent."
+#| fig-alt: "Line chart of the average multifamily asking rent per unit in the nine-locality Richmond region, quarterly from 2020 through mid-2026, in nominal dollars, with a shaded band marking 2022 onward. The line rises from about $1,235 in early 2020 to $1,422 by early 2022 — the market's tightest point, with vacancy near 5.6 percent — then keeps climbing to $1,583 by the second quarter of 2026, even as vacancy rises to 8.5 percent."
 
 costar_since2020 <- costar_reg |> filter(quarter >= as.Date("2020-01-01"))
 costar_2020q1    <- costar_since2020 |> slice_min(quarter, n = 1)
@@ -172,7 +172,7 @@ costar_since2020 |>
     subtitle = paste0(
       "Average multifamily <span style='color:", green,
       "'>**asking rent per unit**</span>, nominal dollars<br>",
-      "8-locality Richmond region, quarterly, 2020 through 2026 Q2<br>",
+      "9-locality Richmond region, quarterly, 2020 through 2026 Q2<br>",
       "Shaded band marks the period since 2022"
     ),
     caption = costar_cap(),
@@ -181,7 +181,7 @@ costar_since2020 |>
   theme_pha()
 ```
 
-Across the eight-locality Richmond region, average multifamily asking rent reached `r label_dollar()(round(costar_latest$ask_rent))` in `r costar_latest$period`, up `r label_percent(accuracy = 1)(chg_since2020)` from `r label_dollar()(round(costar_2020q1$ask_rent))` in early 2020. The market was tightest in early 2022, with vacancy near `r label_percent(accuracy = 1)(costar_2022q1$vac_pct)`, the low point of the period. Asking rents have risen another `r label_percent(accuracy = 1)(chg_since2022)` since then.
+Across the nine-locality Richmond region, average multifamily asking rent reached `r label_dollar()(round(costar_latest$ask_rent))` in `r costar_latest$period`, up `r label_percent(accuracy = 1)(chg_since2020)` from `r label_dollar()(round(costar_2020q1$ask_rent))` in early 2020. The market was tightest in early 2022, with vacancy near `r label_percent(accuracy = 1)(costar_2022q1$vac_pct)`, the low point of the period. Asking rents have risen another `r label_percent(accuracy = 1)(chg_since2022)` since then.
 
 Vacancy has also climbed. It reached `r label_percent(accuracy = 0.1)(costar_latest$vac_pct)` in `r costar_latest$period`, up from `r label_percent(accuracy = 0.1)(costar_2020q1$vac_pct)` in early 2020. Asking rents kept rising even as the market loosened.
 
@@ -325,13 +325,13 @@ sg <- function(name) sub_g |> filter(submarket == name) |> pull(g)
 pct1 <- label_percent(accuracy = 0.1)
 ```
 
-Hanover County (`r pct1(sg("Hanover County"))`) and Eastern Henrico (`r pct1(sg("Eastern Henrico"))`) grew fastest from 2022 Q1 to `r costar_latest$period`. Western Henrico (`r pct1(sg("Western Henrico"))`) grew slowest of the ten. For comparison, the eight-locality regional average rose `r pct1(chg_since2022)` over the same period.
+Hanover County (`r pct1(sg("Hanover County"))`) and Eastern Henrico (`r pct1(sg("Eastern Henrico"))`) grew fastest from 2022 Q1 to `r costar_latest$period`. Western Henrico (`r pct1(sg("Western Henrico"))`) grew slowest of the ten. For comparison, the nine-locality regional average rose `r pct1(chg_since2022)` over the same period.
 
 Within Richmond city, the West End (`r pct1(sg("West End"))`) and South Richmond (`r pct1(sg("South Richmond"))`) grew fastest, while Northside, Downtown, and the East End grew `r pct1(min(sub_g$g[sub_g$submarket %in% c("Northside", "Downtown", "East End")]))` to `r pct1(max(sub_g$g[sub_g$submarket %in% c("Northside", "Downtown", "East End")]))`. In Chesterfield, the Chesterfield County submarket (`r pct1(sg("Chesterfield County"))`) outpaced Midlothian (`r pct1(sg("Midlothian"))`).
 
 ::: {.callout-note}
 ## About the submarkets
-CoStar submarkets do not follow locality lines. Richmond city is split into five submarkets, Henrico into two, and Hanover County is a single submarket. The Chesterfield County submarket excludes the Matoaca and Ettrick areas, which CoStar places in the Petersburg submarket, so the Chesterfield County and Midlothian submarkets together do not cover all of Chesterfield County. Submarkets outside the four primary localities are not shown.
+CoStar submarkets do not follow locality lines. Richmond city is split into five submarkets, Henrico into two, and Hanover County is a single submarket. The Chesterfield County submarket excludes the Matoaca and Ettrick areas, which CoStar places in the Petersburg submarket, so the Chesterfield County and Midlothian submarkets together do not cover all of Chesterfield County. Submarkets outside the four core localities are not shown.
 :::
 
 ## Nearly 30 percent of the region's assisted units expire within a decade
@@ -382,7 +382,7 @@ ggplot(risk, aes(x = expire_window, y = units, fill = expire_window)) +
   add_zero_line("y")
 ```
 
-About `r label_comma()(risk_decade)` of the region's `r label_comma()(risk_total)` active assisted units (`r label_percent(accuracy = 1)(risk_share)`) carry subsidies that expire by 2035. Richmond city and Henrico hold most of the tracked properties in the four primary localities, and Chesterfield and Hanover have smaller inventories.
+About `r label_comma()(risk_decade)` of the region's `r label_comma()(risk_total)` active assisted units (`r label_percent(accuracy = 1)(risk_share)`) carry subsidies that expire by 2035. Richmond city and Henrico hold most of the tracked properties in the four core localities, and Chesterfield and Hanover have smaller inventories.
 
 Three-quarters of tracked properties (`r lihtc_n` of `r props_n`) are LIHTC-financed, holding `r label_comma()(lihtc_units)` units. The LIHTC affordability period can lapse independently of the subsidy end date tracked here, a second layer of risk that the figure does not capture. Another `r label_comma()(no_exp_units)` units carry no listed subsidy end date. These are mostly public housing and HOME-assisted properties, whose affordability commitments do not lapse the same way project-based subsidies do.
 
@@ -434,4 +434,4 @@ ggplot(psh_mix, aes(x = year, y = units, color = program_label)) +
 
 Housing Choice Vouchers grew `r label_percent(accuracy = 1)(hcv_2024/hcv_2020 - 1)` since 2020, from `r label_comma()(hcv_2020)` to `r label_comma()(hcv_2024)` units, while public housing fell `r label_percent(accuracy = 1)(1 - ph_2024/ph_2020)`, from `r label_comma()(ph_2020)` to `r label_comma()(ph_2024)`. Assistance is shifting from public housing toward tenant-based vouchers. Voucher utilization slipped from `r label_percent(accuracy = 1)(hcv_util$util[hcv_util$year == 2020])` in 2020 to `r label_percent(accuracy = 1)(hcv_util$util[hcv_util$year == 2024])` in 2024, so the supply grew but a slightly larger share sat unused at any given time.
 
-Project-based Section 8 (`r label_comma()(pbs8_2024)` units in 2024) and the small senior-designated 202/PRAC and disability-designated 811/PRAC programs (`r label_comma()(prac202_2024)` and `r label_comma()(prac811_2024)` units) have stayed essentially flat since 2020. Richmond city and Henrico hold most of the assisted units in the four primary localities.
+Project-based Section 8 (`r label_comma()(pbs8_2024)` units in 2024) and the small senior-designated 202/PRAC and disability-designated 811/PRAC programs (`r label_comma()(prac202_2024)` and `r label_comma()(prac811_2024)` units) have stayed essentially flat since 2020. Richmond city and Henrico hold most of the assisted units in the four core localities.

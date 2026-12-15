@@ -38,7 +38,7 @@ owner_share_24 <- tenure |>
   pull(share)
 
 # Homeownership by race and ethnicity. r/acs_tenure_race.R does the pooling and
-# the standard-error math, including the "region4" row that covers the 4 primary
+# the standard-error math, including the "region4" row that covers the 4 core
 # localities; this chapter only filters and plots.
 race_region <- race_group |> filter(geoid == "region4")
 
@@ -67,7 +67,7 @@ mls_first  <- sale |> slice_min(month, n = 1) |> pull(price)
 ```{r}
 #| label: fig-owner-share
 #| fig-cap: "No significant changes to homeownership rates"
-#| fig-alt: "Dumbbell chart comparing the owner-occupied share of households in 2019 and 2024 for the four primary Richmond region localities and Virginia. Hanover dipped slightly, the only primary locality where the owner share fell since 2019. Richmond city is lowest at about 44 percent, the only majority-renter locality."
+#| fig-alt: "Dumbbell chart comparing the owner-occupied share of households in 2019 and 2024 for the four core Richmond region localities and Virginia. Hanover dipped slightly, the only core locality where the owner share fell since 2019. Richmond city is lowest at about 44 percent, the only majority-renter locality."
 
 own <- tenure |>
   filter(geoid %in% c(pha, "51"), tenure == "Owner", year %in% c(2019, 2024)) |>
@@ -102,7 +102,7 @@ ggplot(own, aes(x = share, y = locality)) +
   theme_pha()
 ```
 
-The four primary localities are `r label_percent(accuracy = 0.1)(owner_share_24)` owner-occupied in 2024, slightly below the statewide rate of 67.3%. Owner shares barely moved between 2019 and 2024. Hanover is the only locality where the share fell, and only slightly, from 82.5% to 82.1%.
+The four core localities are `r label_percent(accuracy = 0.1)(owner_share_24)` owner-occupied in 2024, slightly below the statewide rate of 67.3%. Owner shares barely moved between 2019 and 2024. Hanover is the only locality where the share fell, and only slightly, from 82.5% to 82.1%.
 
 Richmond city (43.5%) remains the region's only majority-renter locality. Hanover (82.1%) has the highest owner share of the four.
 
@@ -111,7 +111,7 @@ Richmond city (43.5%) remains the region's only majority-renter locality. Hanove
 ```{r}
 #| label: fig-owner-race
 #| fig-cap: "Racial homeownership gap remains high across region"
-#| fig-alt: "Horizontal bar chart of the 2024 homeownership rate by race and ethnicity of householder for the four primary Richmond region localities combined, ordered from highest to lowest. White, non-Hispanic households are highest at 74.6 percent and Asian households at 70.7 percent, both above the region-wide rate of 65.1 percent. Multiracial households are at 54.9 percent, Black at 49.8 percent, Hispanic or Latino at 48.3 percent, and another race lowest at 41.7 percent."
+#| fig-alt: "Horizontal bar chart of the 2024 homeownership rate by race and ethnicity of householder for the four core Richmond region localities combined, ordered from highest to lowest. White, non-Hispanic households are highest at 74.6 percent and Asian households at 70.7 percent, both above the region-wide rate of 65.1 percent. Multiracial households are at 54.9 percent, Black at 49.8 percent, Hispanic or Latino at 48.3 percent, and another race lowest at 41.7 percent."
 
 race_plot <- race_rate_24 |>
   filter(rate_reliability != "Low") |>
@@ -141,7 +141,7 @@ Black and Hispanic or Latino households are the region's two largest groups afte
 ```{r}
 #| label: fig-owner-race-local
 #| fig-cap: "The ownership gap by race holds in each locality"
-#| fig-alt: "Four small horizontal bar charts, one per primary locality, of the 2024 homeownership rate by race and ethnicity of householder. White, non-Hispanic households own at 84.2 percent in Hanover, 83.9 in Chesterfield, 74.0 in Henrico, and 52.6 in Richmond city. Black households trail White, non-Hispanic households by 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city posts the lowest rate for every group, from 52.6 percent for White, non-Hispanic households down to 20.3 percent for another race. Two Hanover cells, Asian and another race, are suppressed for low reliability."
+#| fig-alt: "Four small horizontal bar charts, one per core locality, of the 2024 homeownership rate by race and ethnicity of householder. White, non-Hispanic households own at 84.2 percent in Hanover, 83.9 in Chesterfield, 74.0 in Henrico, and 52.6 in Richmond city. Black households trail White, non-Hispanic households by 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city posts the lowest rate for every group, from 52.6 percent for White, non-Hispanic households down to 20.3 percent for another race. Two Hanover cells, Asian and another race, are suppressed for low reliability."
 
 # Two of the 24 locality cells fail CV-30, both in Hanover (Asian renter count
 # CV 65.4, another-race renter count CV 32.3). They are dropped, not the whole
@@ -173,7 +173,7 @@ ggplot(race_local, aes(x = owner_rate, y = fct_wrap(race_group, 20))) +
   add_zero_line("x")
 ```
 
-The White-Black ownership gap appears in all four primary localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city has the lowest rate for every group, from 52.6% for White, non-Hispanic households down to 20.3% for households of another race.
+The White-Black ownership gap appears in all four core localities: 23.2 points in Henrico, 20.6 in Chesterfield, 16.4 in Richmond city, and 15.3 in Hanover. Richmond city has the lowest rate for every group, from 52.6% for White, non-Hispanic households down to 20.3% for households of another race.
 
 Asian households show the widest spread across localities, with ownership at 86.1% in Chesterfield and 68.8% in Henrico against 40.3% in Richmond city, a 46-point range. Hispanic or Latino households own at 65.4% in Hanover and 59.2% in Chesterfield, but at 29.9% in Richmond city. Estimates for Asian households and households of another race in Hanover are suppressed because the small number of households makes them unreliable.
 
@@ -221,7 +221,7 @@ The steepest appreciation came in 2020 through 2022, when the 12-month average r
 ```{r}
 #| label: fig-home-value
 #| fig-cap: "Home values are up at least a third in every locality since 2019"
-#| fig-alt: "Horizontal grouped bar chart of median owner-occupied home values in 2019 and 2024 for the four primary Richmond region localities and Virginia, in nominal dollars. Every locality shows a large increase since 2019, with Richmond city rising the most in percentage terms, from 230,500 to 353,000 dollars. Hanover is the highest primary locality in 2024."
+#| fig-alt: "Horizontal grouped bar chart of median owner-occupied home values in 2019 and 2024 for the four core Richmond region localities and Virginia, in nominal dollars. Every locality shows a large increase since 2019, with Richmond city rising the most in percentage terms, from 230,500 to 353,000 dollars. Hanover is the highest core locality in 2024."
 
 val <- value_rent |>
   filter(geoid %in% c(pha, "51"), measure == "Median home value", year %in% c(2019, 2024)) |>
@@ -237,7 +237,7 @@ ggplot(val, aes(x = estimate, y = locality, fill = factor(year))) +
   labs(
     title = "Home values are up at least a third in every locality since 2019",
     subtitle = paste0(
-      "Median value of owner-occupied homes, four primary localities and Virginia, ",
+      "Median value of owner-occupied homes, four core localities and Virginia, ",
       "<span style='color:", lblue, "'>**2019**</span> vs ",
       "<span style='color:", dblue, "'>**2024**</span>, nominal dollars"
     ),
@@ -248,9 +248,9 @@ ggplot(val, aes(x = estimate, y = locality, fill = factor(year))) +
   add_zero_line("x")
 ```
 
-Median home values rose at least 41% in every primary locality between 2019 and 2024, and all four now exceed $350,000. Richmond city, historically the region's lower-cost ownership market, grew fastest at 53%, from $230,500 to $353,000. It remains the lowest of the four, but only about $6,000 below Henrico.
+Median home values rose at least 41% in every core locality between 2019 and 2024, and all four now exceed $350,000. Richmond city, historically the region's lower-cost ownership market, grew fastest at 53%, from $230,500 to $353,000. It remains the lowest of the four, but only about $6,000 below Henrico.
 
-Hanover is the only primary locality above the statewide median home value of $383,700. Chesterfield and Henrico fall between $350,000 and the statewide median. These are locality-level ACS medians, so they do not sum or average to a regional figure. All plotted values have high reliability.
+Hanover is the only core locality above the statewide median home value of $383,700. Chesterfield and Henrico fall between $350,000 and the statewide median. These are locality-level ACS medians, so they do not sum or average to a regional figure. All plotted values have high reliability.
 
 ## Multifamily permits beginning to outpace single-family
 
@@ -284,7 +284,7 @@ ggplot(bps_reg, aes(x = year, y = units, group = structure)) +
   labs(
     title = "New residential permits shifting away from single-family",
     subtitle = paste0(
-      "Annual building permits, four primary localities<br>",
+      "Annual building permits, four core localities<br>",
       "2000-2019 shown muted for context · ",
       "<span style='color:", dblue, "'>**single-family**</span> and ",
       "<span style='color:", orange, "'>**multifamily**</span> emphasized since 2020"
