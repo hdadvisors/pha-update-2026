@@ -5,6 +5,14 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-15 (demand.qmd: regional population trend and older-adult trend)
+
+**What changed.** `fig-pop-trend` now sums all eight localities (2000-2020 census counts, 2020-2025 PEP). New `fig-pop-growth` shows percent change since the 2020 census for each locality, faceted core and outer. `fig-age` replaces the sex pyramid with residents 55-64, 65-74, and 75+ in the four core localities at ACS 2014, 2019, and 2024. New `r/acs_age.R` writes `data/acs_age.rds` and `data-out/acs_age.csv` (48 rows); it is separate from `r/acs_demographics.R` so the profile pages never see three vintages of B01001. The "women outnumber men" sentence and the 25-34 cohort sentence are gone with the pyramid. CLAUDE.md's regional-chapter geography rule now records the population-trend exception.
+
+**Results.** Region 1,120,304 (2020 census) to 1,190,026 (2025): +69,722, +6.2%. Core +5.6% (+58,077), outer +13.7% (+11,645); outer is 8% of 2020 population and 17% of the growth. Charles City -2.2%, New Kent +22.1%. Core four, 2014 to 2024: 65-74 +58% (66,262 to 104,556), 75+ +33% (50,614 to 67,109), 55-64 +11% but +0.6% since 2019. 55+ share 25% to 29%; 65+ share 12% to 16%. Max CV on any age cell is 4.0. No 2022 baseline gate applies; the 2022 Framework's age figures were not compared.
+
+**Left open.** ggrepel is in `renv.lock` but not installed, so end labels are spread with a small accumulate() offset instead. Chapter rendered alone; full-book render not run.
+
 ## 2026-12-15 (reader-facing geography terms)
 
 **What changed.** Replaced "primary" and "secondary" with "core" and "outer" in all reader-facing text, charts, and tables: index (new Geographic scope section with a definitions table), data-notes, demand, ownership, rental, gaps, burden, and the local page subtitles. "The region" now means the full Richmond region only. The PUMS three (Richmond city, Henrico, Chesterfield) is called the "three-locality" group in prose and "Three-locality total" in gaps.qmd, so "core" no longer collides with the old "core-3". Backend names (`pha`, `secondary`, `puma_core3`, R scripts) are unchanged.

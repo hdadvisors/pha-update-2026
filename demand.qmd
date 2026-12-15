@@ -14,6 +14,7 @@ decennial <- read_rds("data/decennial.rds")
 pep       <- read_rds("data/pep.rds")
 wcoop     <- read_rds("data/wcoop.rds")
 demog     <- read_rds("data/acs_demographics.rds")
+acs_age   <- read_rds("data/acs_age.rds")
 income    <- read_rds("data/acs_income.rds")
 baseline  <- read_rds("data/baseline_2022.rds")
 
@@ -52,24 +53,25 @@ of the 2050 figure. The region's growth outlook has strengthened, not softened, 
 the Framework was published.
 :::
 
-## The region's population continues to grow
+## The Richmond region's population continues to grow
 
 ```{r}
 #| label: fig-pop-trend
-#| fig-cap: "Over 50,000 new residents since the 2020 census"
-#| fig-alt: "Line chart of total population in the four core Richmond region localities. Annual population estimates from 2020 to 2025 are highlighted in teal, showing continued growth. Decennial census counts for 2000, 2010, and 2020 are shown muted in the background for long-term context."
+#| fig-cap: "Nearly 70,000 new residents since the 2020 census"
+#| fig-alt: "Line chart of total population in the eight-locality Richmond region. Annual population estimates from 2020 to 2025 are highlighted in teal, showing continued growth to about 1.19 million. Decennial census counts for 2000, 2010, and 2020 are shown muted in the background for long-term context."
 
 pop_hist <- decennial |>
-  filter(label == "Total population", geoid %in% pha) |>
+  filter(label == "Total population", geoid %in% rr) |>
   summarise(pop = sum(value), .by = year)
 
 pop_recent <- pep |>
-  filter(geoid %in% pha, variable == "POPESTIMATE") |>
+  filter(geoid %in% rr, variable == "POPESTIMATE") |>
   summarise(pop = sum(value), .by = year)
 
 pop_latest <- pop_recent |> slice_max(year, n = 1)
-pop_chg <- pop_latest$pop - pop_2020_4loc
-pop_pct <- pop_chg / pop_2020_4loc
+pop_2020_rr <- pop_hist |> filter(year == 2020) |> pull(pop)
+pop_chg <- pop_latest$pop - pop_2020_rr
+pop_pct <- pop_chg / pop_2020_rr
 
 ggplot() +
   geom_line(data = pop_hist, aes(year, pop), color = dblue, linewidth = 0.6, alpha = 0.45) +
@@ -84,7 +86,7 @@ ggplot() +
   scale_x_continuous(breaks = c(2000, 2010, 2020, 2025), limits = c(2000, 2027.5)) +
   add_zero_line() +
   labs(
-    title = "Over 50,000 new residents since the 2020 census",
+    title = "Nearly 70,000 new residents since the 2020 census",
     subtitle = paste0(
       "<span style='color:", dblue, "'>**2000-2020 census counts**</span> shown for context, ",
       "<span style='color:", green, "'>**2020-2025 annual estimates**</span> highlighted"
@@ -95,7 +97,80 @@ ggplot() +
   theme_pha()
 ```
 
-The four core localities added about `r label_comma()(round(pop_chg, -3))` residents between the 2020 census and the 2025 population estimate, growth of `r label_percent(accuracy = 0.1)(pop_pct)` in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.
+The eight localities of the Richmond region added about `r label_comma()(round(pop_chg, -3))` residents between the 2020 census and the 2025 population estimate, growth of `r label_percent(accuracy = 0.1)(pop_pct)` in five years. Every year in the period added population, and the two largest single-year gains came in 2024 and 2025.
+
+## Outer localities are growing faster, while core localities add most residents
+
+```{r}
+#| label: fig-pop-growth
+#| fig-cap: "Outer localities are growing more than twice as fast as core localities"
+#| fig-alt: "Two-panel line chart of percent population change since the 2020 census, 2020 to 2025, one line per locality. In the core localities panel, Chesterfield grows about 9 percent, Hanover about 6 percent, Richmond city about 5 percent, and Henrico about 3 percent. In the outer localities panel, New Kent grows about 22 percent, Goochland about 18 percent, Powhatan about 7 percent, and Charles City declines about 2 percent."
+
+loc_names <- decennial |>
+  filter(year == 2020, label == "Total population", geoid %in% rr) |>
+  distinct(geoid, locality = str_remove(name, ", Virginia$"))
+
+loc_pct <- bind_rows(
+  decennial |> filter(year == 2020, label == "Total population", geoid %in% rr) |>
+    select(geoid, year, pop = value),
+  pep |> filter(variable == "POPESTIMATE", geoid %in% rr, year >= 2021) |>
+    select(geoid, year, pop = value)
+) |>
+  left_join(loc_names, by = "geoid") |>
+  mutate(
+    pct = pop / pop[year == 2020] - 1,
+    group = factor(if_else(geoid %in% pha, "Core localities", "Outer localities"),
+                   levels = c("Core localities", "Outer localities")),
+    .by = geoid
+  )
+
+# Line colors follow each locality's 2025 rank within its panel (fastest-growing = orange)
+loc_rank <- loc_pct |> filter(year == 2025) |>
+  mutate(rank = factor(dense_rank(desc(pct)), levels = 1:4), .by = group) |>
+  select(geoid, rank)
+loc_pct <- loc_pct |> left_join(loc_rank, by = "geoid")
+loc_end <- loc_pct |> filter(year == 2025) |>
+  # spread end labels at least 2.4 points apart so neighbors do not collide
+  arrange(group, pct) |>
+  mutate(label_y = accumulate(pct, \(prev, cur) max(cur, prev + 0.024)), .by = group)
+
+grp_growth <- loc_pct |>
+  filter(year %in% c(2020, 2025)) |>
+  summarise(pop20 = sum(pop[year == 2020]), pop25 = sum(pop[year == 2025]), .by = group) |>
+  mutate(chg = pop25 - pop20, pct = chg / pop20, share_pop = pop20 / sum(pop20),
+         share_chg = chg / sum(chg))
+grp_growth <- grp_growth |> mutate(group = if_else(str_starts(group, "Core"), "core", "outer"))
+loc_fast <- \(g) loc_end |> filter(group == g) |> arrange(desc(pct)) |> pull(locality) |>
+  str_remove(" County")
+core_g  <- grp_growth |> filter(group == "core")
+outer_g <- grp_growth |> filter(group == "outer")
+
+ggplot(loc_pct, aes(year, pct, color = rank, group = geoid)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 2) +
+  geom_text(
+    data = loc_end,
+    aes(y = label_y, label = paste0(str_remove(locality, " County"), " ", label_percent(accuracy = 0.1)(pct))),
+    hjust = 0, nudge_x = 0.25, size = 3.2, fontface = "bold", show.legend = FALSE
+  ) +
+  facet_wrap(vars(group)) +
+  scale_color_manual(values = unname(pha_colors[c("Orange", "Teal", "Blue", "Navy")])) +
+  scale_y_continuous(labels = label_percent(accuracy = 1)) +
+  scale_x_continuous(breaks = c(2020, 2022, 2025), limits = c(2020, 2028.5)) +
+  labs(
+    title = "Outer localities are growing more than twice as fast",
+    subtitle = "Population change since the 2020 census<br>Eight localities, 2020 count to 2025 estimate",
+    caption = paste(pep_cap(), "Decennial Census, 2020."),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  theme(legend.position = "none") +
+  add_zero_line("y")
+```
+
+The four outer localities grew `r label_percent(accuracy = 0.1)(outer_g$pct)` between the 2020 census and the 2025 estimate, compared with `r label_percent(accuracy = 0.1)(core_g$pct)` in the four core localities. In absolute terms the core localities still added far more people, `r label_comma()(round(core_g$chg, -2))` residents against `r label_comma()(round(outer_g$chg, -2))` in the outer localities. The outer localities hold `r label_percent(accuracy = 1)(outer_g$share_pop)` of the region's 2020 population and accounted for `r label_percent(accuracy = 1)(outer_g$share_chg)` of its growth since.
+
+Growth varies within each group. Among the core localities, `r loc_fast("Core localities")[1]` grew fastest and `r loc_fast("Core localities")[4]` slowest. Among the outer localities, `r loc_fast("Outer localities")[1]` and `r loc_fast("Outer localities")[2]` grew fastest, and `r loc_fast("Outer localities")[4]` County is the only locality that lost residents, at `r label_percent(accuracy = 0.1)(loc_end |> filter(group == "Outer localities") |> slice_min(pct) |> pull(pct))`.
 
 ## Most growth still comes from people moving into region
 
@@ -179,62 +254,72 @@ Weldon Cooper Center projections show all four core localities gaining populatio
 
 ```{r}
 #| label: fig-age
-#| fig-cap: "Nearly one in three residents is now 55 or older"
-#| fig-alt: "Population pyramid of the four core localities by age group and sex from the 2020-2024 ACS. The 25-34 age group is the largest. Residents 55 and older account for nearly a third of the population. Male and female bars are roughly symmetric, with women outnumbering men at ages 75 and over."
+#| fig-cap: "The 65-to-74 age group grew nearly 60% in a decade"
+#| fig-alt: "Line chart of residents 55 to 64, 65 to 74, and 75 and older in the four core localities at three ACS vintages: 2014, 2019, and 2024. Residents 55 to 64 rise from about 119,000 to 133,000, with almost all of the gain before 2019. Residents 65 to 74 rise from about 66,000 to 105,000. Residents 75 and older rise from about 51,000 to 67,000."
 
-age_groups <- c(
-  "Under 5 years" = "Under 5", "5 to 9 years" = "5-14", "10 to 14 years" = "5-14",
-  "15 to 17 years" = "15-24", "18 and 19 years" = "15-24", "20 years" = "15-24",
-  "21 years" = "15-24", "22 to 24 years" = "15-24",
-  "25 to 29 years" = "25-34", "30 to 34 years" = "25-34",
-  "35 to 39 years" = "35-44", "40 to 44 years" = "35-44",
-  "45 to 49 years" = "45-54", "50 to 54 years" = "45-54",
-  "55 to 59 years" = "55-64", "60 and 61 years" = "55-64", "62 to 64 years" = "55-64",
-  "65 and 66 years" = "65-74", "67 to 69 years" = "65-74", "70 to 74 years" = "65-74",
-  "75 to 79 years" = "75+", "80 to 84 years" = "75+", "85 years and over" = "75+"
-)
+age_trend <- acs_age |>
+  filter(geoid %in% pha) |>
+  summarise(pop = sum(estimate), .by = c(year, age_group)) |>
+  mutate(share = pop / pop[age_group == "Total"], .by = year)
 
-age_sex <- demog |>
-  filter(table == "B01001", geoid %in% pha) |>
-  separate_wider_delim(label, "!!", names = c("total", "sex", "age"),
-                       too_few = "align_start") |>
-  filter(!is.na(age)) |>
-  mutate(
-    sex = str_remove(sex, ":$"),
-    age_group = factor(age_groups[age], levels = unique(age_groups))
-  ) |>
-  summarise(pop = sum(estimate), .by = c(sex, age_group))
+age_older <- age_trend |> filter(age_group != "Total") |>
+  mutate(age_group = fct_drop(age_group))
+age_end <- age_older |> filter(year == max(year))
 
-# Inline scalars: seniors living alone (B11007) and the 75+ sex split (B01001)
+age_chg <- age_older |>
+  summarise(
+    chg_14_24 = pop[year == 2024] / pop[year == 2014] - 1,
+    n_chg_14_24 = pop[year == 2024] - pop[year == 2014],
+    chg_19_24 = pop[year == 2024] / pop[year == 2019] - 1,
+    .by = age_group
+  )
+age_get <- \(g, col) age_chg |> filter(age_group == g) |> pull({{ col }})
+
+share_55 <- age_older |>
+  summarise(share = sum(share), .by = year) |> arrange(year)
+share_65 <- age_older |> filter(age_group != "55-64") |>
+  summarise(share = sum(share), .by = year) |> arrange(year)
+
+# Inline scalars: seniors living alone (B11007, 2020-2024)
 sr_hh <- demog |> filter(table == "B11007", geoid %in% pha, year == max(year))
 sr_alone <- sr_hh |>
   filter(label == "Total:!!Households with one or more people 65 years and over:!!1-person household") |>
   summarise(sum(estimate)) |> pull()
 sr_alone_share <- sr_alone / (sr_hh |> filter(label == "Total:") |> summarise(sum(estimate)) |> pull())
-women_75 <- age_sex |> filter(age_group == "75+", sex == "Female") |> pull(pop)
-men_75   <- age_sex |> filter(age_group == "75+", sex == "Male") |> pull(pop)
 
-ggplot(age_sex, aes(x = if_else(sex == "Male", -pop, pop), y = age_group, fill = sex)) +
-  geom_col(width = 0.8) +
-  scale_fill_manual(values = c("Male" = dblue, "Female" = green)) +
-  scale_x_continuous(labels = \(x) label_comma()(abs(x))) +
+ggplot(age_older, aes(year, pop, color = age_group)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.8) +
+  geom_text(
+    data = age_end,
+    aes(label = paste0(age_group, "\n", label_comma()(round(pop, -2)))),
+    hjust = 0, nudge_x = 0.5, size = 3.2, fontface = "bold", lineheight = 0.9,
+    show.legend = FALSE
+  ) +
+  scale_color_manual(values = c("55-64" = lblue, "65-74" = green, "75+" = orange)) +
+  scale_y_continuous(labels = label_comma(), limits = c(0, NA)) +
+  scale_x_continuous(breaks = c(2014, 2019, 2024), limits = c(2014, 2027)) +
   labs(
-    title = "Nearly one in three residents is now 55 or older",
+    title = "The 65-to-74 age group grew nearly 60% in a decade",
     subtitle = paste0(
-      "Population by age group, 2020-2024 average<br>",
-      "<span style='color:", dblue, "'>**Male**</span> and ",
-      "<span style='color:", green, "'>**female**</span>"
+      "Residents by age group, four core localities, ACS 5-year<br>",
+      "<span style='color:", lblue, "'>**55-64**</span>, ",
+      "<span style='color:", green, "'>**65-74**</span>, and ",
+      "<span style='color:", orange, "'>**75 and older**</span>"
     ),
-    caption = acs_cap("B01001"),
+    caption = acs_cap("B01001", "2014, 2019, and 2024"),
     x = NULL, y = NULL
   ) +
   theme_pha() +
-  add_zero_line("x")
+  theme(legend.position = "none") +
+  add_zero_line()
 ```
 
-Residents 55 and older make up 30% of the region's population, and residents 65 and older make up 17%. The 25-to-34 age group is the largest single cohort. These are prime household-formation years, so the group feeds near-term demand for homes.
+Residents 55 and older made up `r label_percent(accuracy = 1)(share_55$share[share_55$year == 2014])` of the four core localities' population in 2014 and `r label_percent(accuracy = 1)(share_55$share[share_55$year == 2024])` in 2020-2024. Residents 65 and older rose from `r label_percent(accuracy = 1)(share_65$share[share_65$year == 2014])` to `r label_percent(accuracy = 1)(share_65$share[share_65$year == 2024])`.
 
-Older residents have different housing needs. About `r label_comma()(round(sr_alone, -2))` households (`r label_percent(accuracy = 1)(sr_alone_share)` of the total) are residents 65 and older living alone, a group that often needs smaller, more accessible, lower-maintenance homes. Women outnumber men by roughly three to two among residents 75 and older (`r label_comma()(round(women_75, -2))` to `r label_comma()(round(men_75, -2))`), so older single-person households are likely to be mostly women.
+The 65-to-74 group grew `r label_percent(accuracy = 1)(age_get("65-74", chg_14_24))` since 2014 (`r label_comma()(round(age_get("65-74", n_chg_14_24), -2))` residents), and residents 75 and older grew `r label_percent(accuracy = 1)(age_get("75+", chg_14_24))` (`r label_comma()(round(age_get("75+", n_chg_14_24), -2))`). The 55-to-64 group grew `r label_percent(accuracy = 1)(age_get("55-64", chg_14_24))` over the decade, but `r label_percent(accuracy = 0.1)(age_get("55-64", chg_19_24))` since 2019, so growth among residents 55 and older is now concentrated at ages 65 and over.
+
+Older residents have different housing needs. About `r label_comma()(round(sr_alone, -2))` households (`r label_percent(accuracy = 1)(sr_alone_share)` of the total) are residents 65 and older living alone, a group that often needs smaller, more accessible, lower-maintenance homes.
 
 ## Median household incomes continue to rise
 
