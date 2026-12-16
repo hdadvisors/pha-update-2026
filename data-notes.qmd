@@ -32,7 +32,7 @@ The table below lists each source, the vintage used this cycle, and its current 
 | FRED 30-year mortgage rate (PMMS) | Weekly, resampled to monthly, 2000–present | FRED API (`fredr`) | Loaded |
 | National Housing Preservation Database (NHPD) | Latest Virginia extract | NHPD account download | Loaded |
 | HUD Picture of Subsidized Households (PSH) | County extracts, 2020–2024 | Manual download | Program-mix and voucher/public-housing unit counts loaded; LIHTC production not covered by this source — net-new scope, see `METHODOLOGY.md` |
-| Point-in-Time homelessness counts | Greater Richmond CoC (VA-500), 2020–2025 | HUD CoC reports | Raw reports staged; processing pending |
+| Point-in-Time homelessness counts | Greater Richmond CoC (VA-500), January 2020–2026 and July 2024–2026 | HUD CoC PopSub reports (January 2020–2025); Homeward summary graphics (January 2026, July 2024–2026) | Transcribed in `r/pit_homeless.R`. January 2026 has no unsheltered count; July counts are supplemental and not comparable with January |
 
 Notes on status:
 

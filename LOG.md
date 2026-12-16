@@ -5,6 +5,16 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-15 (burden.qmd: January 2026 and July 2024-2026 PIT counts)
+
+**What changed.** `r/pit_homeless.R` now holds 10 rows with a `season` column: January 2020-2026 and July 2024-2026. January 2020-2025 stay HUD PopSub; January 2026 and the July counts are transcribed from Homeward's summary graphics (homewardva.org/data-trends). `fig-pit-trend` is faceted by season; the H2, caption, alt text, narrative, and Since-2022 callout are rewritten (new title: "Point-in-time counts have held between 585 and 681 since 2024"). `pit_cap()` names both sources. `data-notes.qmd` inventory row updated.
+
+**Results.** January: 681 (2024), 659 (2025), 618 (2026, partial). July: 585, 680, 613. 2019 baseline comparison (497): January 2025 +32.6%, January 2026 +24.3% (not used in text: partial count). July unsheltered 267 to 347 to 287 (-17% in 2026). Sheltered share is 70-88% of January counts and 49-54% of July counts.
+
+**Data surprises.** January 2026 had no official unsheltered count (weather): 618 is all sheltered (363 year-round + 255 seasonal/overflow), stored with `unsheltered = NA`, footnoted in the chapter. Homeward's July 2026 tile shows 286 unsheltered but its chart shows 287; 287 used because it reconciles to 613 - 326. Homeward's January 2025 graphic is one person above HUD (660 vs 659; 517 vs 516 sheltered); HUD kept. Count dates for January 2026, July 2025, and July 2026 are not published, so `pit_date` is NA for those rows.
+
+**Left open.** `burden.qmd` not rendered. Replace January 2026 with the HUD PopSub figure when it is published. Homeward graphics were read off images, not saved under `data/raw/`.
+
 ## 2026-12-15 (PHA Hypothesis review: straightforward fixes)
 
 **What changed.** Applied the label and wording fixes from the 43 PHA reviewer annotations of 2026-12-09/10 (public Hypothesis group, read through the search API). Labels added: `fig-pop-trend` (2020), `fig-components`, `fig-projections` (2020), `fig-income` (2019 and 2024); `fig-owner-share` (2024), `fig-mls-price` (December 12-month averages), `fig-home-value`, `fig-bps-permits` (2020 and 2025); `fig-starter-gap`, `fig-min-income`; `fig-burden-trend`, `fig-burden-locality`, `fig-chas-ami`, `fig-chas-race`, `fig-eviction-trend` (2019 and 2025), `fig-pit-trend`. Wording: core-locality names in the demand callout, `fig-need-split` title, a "Data caveat" callout on the gaps PUMS note, `fig-min-income` title and price-point axis, the entry-level price definition ($335k), the eviction headline, the 2022-vs-2020-2024 ACS caveat, the 2014 span in `fig-median-rent`'s subtitle, and the Freddie Mac sentence removed. Rendered demand, ownership, gaps, burden, and rental; label placement checked on the images.

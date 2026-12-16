@@ -193,11 +193,26 @@ evict_rich_2025 <- evict_annual |> filter(locality == "Richmond city", year == 2
 
 base_evict_chg <- baseline |> filter(metric == "eviction_filings_pct_chg") |> pull(value)
 
-# PIT homelessness counts, Greater Richmond CoC (2020-2025)
+# PIT homelessness counts, Greater Richmond CoC: January 2020-2026 and July 2024-2026.
+# January 2026 has no unsheltered count (weather), so its unsheltered value is NA.
 pit_raw <- read_rds("data/pit_homeless.rds")
-pit_2025 <- pit_raw |> filter(year == 2025) |> pull(total_persons)
-pit_2021 <- pit_raw |> filter(year == 2021) |> pull(total_persons)
-pit_unsh_2024 <- pit_raw |> filter(year == 2024) |> pull(unsheltered)
+pit_jan <- pit_raw |> filter(season == "January")
+pit_jul <- pit_raw |> filter(season == "July")
+pit_get <- \(d, yr, col) d |> filter(year == yr) |> pull({{ col }})
+
+pit_jan_2021 <- pit_get(pit_jan, 2021, total_persons)
+pit_jan_2025 <- pit_get(pit_jan, 2025, total_persons)
+pit_jan_2026 <- pit_get(pit_jan, 2026, total_persons)
+pit_jul_2024 <- pit_get(pit_jul, 2024, total_persons)
+pit_jul_2025 <- pit_get(pit_jul, 2025, total_persons)
+pit_jul_2026 <- pit_get(pit_jul, 2026, total_persons)
+pit_unsh_jul_2024 <- pit_get(pit_jul, 2024, unsheltered)
+pit_unsh_jul_2025 <- pit_get(pit_jul, 2025, unsheltered)
+pit_unsh_jul_2026 <- pit_get(pit_jul, 2026, unsheltered)
+
+# Sheltered share of the count, by season (January 2026 excluded: no unsheltered count)
+pit_sh_jan <- pit_jan |> filter(unsheltered_counted) |> mutate(sh = sheltered / total_persons) |> pull(sh)
+pit_sh_jul <- pit_jul |> mutate(sh = sheltered / total_persons) |> pull(sh)
 
 base_pit_2019 <- baseline |> filter(metric == "pit_count", note == "2019") |> pull(value)
 base_pit_2021 <- baseline |> filter(metric == "pit_count", str_detect(note, "^2021")) |> pull(value)
@@ -540,29 +555,37 @@ The recovery is uneven by locality. Chesterfield filings now exceed 2019, up fro
 The 2022 Framework reported Richmond's average annual filings down `r abs(base_evict_chg)` percent by 2017–2019, a pre-pandemic decline. This update finds filings fell much further through the pandemic before rebounding; Richmond's 2025 total remains `r label_percent(accuracy = 1)(abs(evict_rich_2025 - evict_rich_2019) / evict_rich_2019)` below 2019.
 :::
 
-## Homelessness eased from its pandemic-era peak but remains above 2019 levels
+## Point-in-time counts have held between 585 and 681 since 2024
 
 ```{r}
 #| label: fig-pit-trend
-#| fig-cap: "Homelessness eased from its pandemic-era peak but remains above 2019 levels"
-#| fig-alt: "Stacked bar chart of sheltered and unsheltered persons counted in the Greater Richmond Continuum of Care's annual point-in-time count, 2020 through 2025. The total rises sharply from 546 in 2020 to a peak of 834 in 2021, then declines to 659 by 2025. Unsheltered persons trend upward across the period even as the sheltered total falls back."
+#| fig-cap: "Point-in-time counts have held between 585 and 681 since 2024"
+#| fig-alt: "Stacked bar chart of sheltered and unsheltered persons counted in the Greater Richmond Continuum of Care's point-in-time counts, in two panels. The January panel covers 2020 through 2026: the total rises from 546 in 2020 to a peak of 834 in 2021, then declines to 659 in 2025. The January 2026 bar is 618, all sheltered, because no unsheltered count was conducted. The July panel covers 2024 through 2026: totals of 585, 680, and 613, with unsheltered persons rising from 267 to 347 and then falling to 287."
 
 pit_pal <- c("Sheltered" = unname(pha_color("Blue")), "Unsheltered" = unname(pha_color("Orange Deep")))
 
 pit_plot <- pit_raw |>
   pivot_longer(c(sheltered, unsheltered), names_to = "status", values_to = "persons") |>
-  mutate(status = str_to_title(status), status = fct_relevel(status, "Sheltered", "Unsheltered"))
+  filter(!is.na(persons)) |>
+  mutate(
+    status = str_to_title(status), status = fct_relevel(status, "Sheltered", "Unsheltered"),
+    season = factor(season, levels = c("January", "July")),
+    # January 2026 has no unsheltered count: asterisk flags the sheltered-only bar
+    bar_label = if_else(season == "January" & year == 2026,
+                        paste0(label_comma()(persons), "*"), label_comma()(persons))
+  )
 
 ggplot(pit_plot, aes(x = factor(year), y = persons, fill = status)) +
   geom_col() +
-  geom_text(aes(label = label_comma()(persons)), position = position_stack(vjust = 0.5),
+  geom_text(aes(label = bar_label), position = position_stack(vjust = 0.5),
             color = "white", fontface = "bold", size = 3.2) +
+  facet_grid(~season, scales = "free_x", space = "free_x") +
   scale_fill_manual(values = pit_pal) +
   scale_y_continuous(labels = label_comma()) +
   labs(
-    title = "Homelessness eased from its pandemic-era peak<br>but remains above 2019 levels",
+    title = "Point-in-time counts have held<br>between 585 and 681 since 2024",
     subtitle = paste0(
-      "Point-in-time count of persons experiencing homelessness, Greater Richmond CoC<br>",
+      "Persons counted, Greater Richmond CoC<br>",
       "<span style='color:", pit_pal[["Sheltered"]], "'>**Sheltered**</span> and ",
       "<span style='color:", pit_pal[["Unsheltered"]], "'>**unsheltered**</span>"
     ),
@@ -574,13 +597,17 @@ ggplot(pit_plot, aes(x = factor(year), y = persons, fill = status)) +
   add_zero_line("y")
 ```
 
-The Greater Richmond point-in-time count fell to `r label_comma()(pit_2025)` persons in 2025, down `r label_percent(accuracy = 1)(abs(pit_2025 - pit_2021) / pit_2021)` from the 2021 peak of `r label_comma()(pit_2021)`. It remains `r label_percent(accuracy = 1)((pit_2025 - base_pit_2019) / base_pit_2019)` above the 2019 count of `r label_comma()(base_pit_2019)`.
+The Greater Richmond January point-in-time count fell to `r label_comma()(pit_jan_2025)` persons in 2025, down `r label_percent(accuracy = 1)(abs(pit_jan_2025 - pit_jan_2021) / pit_jan_2021)` from the 2021 peak of `r label_comma()(pit_jan_2021)`. The 2025 count is `r label_percent(accuracy = 1)((pit_jan_2025 - base_pit_2019) / base_pit_2019)` above the 2019 count of `r label_comma()(base_pit_2019)`. The January 2026 count of `r label_comma()(pit_jan_2026)`\* is not directly comparable with earlier years: no unsheltered count was conducted that month, so the figure covers only persons in shelters, including seasonal and overflow shelters.
 
-Unsheltered homelessness trended upward even as the total eased, peaking at `r label_comma()(pit_unsh_2024)` persons in 2024. Sheltered persons were still the large majority of the count in every year, between about 70% and 88% of the total.
+The July counts were `r label_comma()(pit_jul_2024)` in 2024, `r label_comma()(pit_jul_2025)` in 2025, and `r label_comma()(pit_jul_2026)` in 2026. Unsheltered persons rose from `r label_comma()(pit_unsh_jul_2024)` in 2024 to `r label_comma()(pit_unsh_jul_2025)` in 2025, then fell `r label_percent(accuracy = 1)(abs(pit_unsh_jul_2026 - pit_unsh_jul_2025) / pit_unsh_jul_2025)` to `r label_comma()(pit_unsh_jul_2026)` in 2026.
+
+Sheltered persons were `r label_percent(accuracy = 1)(min(pit_sh_jan))` to `r label_percent(accuracy = 1)(max(pit_sh_jan))` of each January count that included an unsheltered count, but only `r label_percent(accuracy = 1)(min(pit_sh_jul))` to `r label_percent(accuracy = 1)(max(pit_sh_jul))` of the July counts. The July count is a supplemental regional count and is not directly comparable with the January count.
+
+\* No official unsheltered count was conducted in January 2026; the bar shows sheltered persons only.
 
 ::: {.callout-important}
 ## Since 2022
-The 2022 Framework flagged the COVID-era jump in the point-in-time count from `r label_comma()(base_pit_2019)` in 2019 to `r label_comma()(base_pit_2021)` in 2021 (+`r label_percent(accuracy = 1)((base_pit_2021 - base_pit_2019) / base_pit_2019)`). This update finds the count has since eased but not returned to baseline: `r label_comma()(pit_2025)` in 2025 remains `r label_percent(accuracy = 1)((pit_2025 - base_pit_2019) / base_pit_2019)` above 2019.
+The 2022 Framework flagged the COVID-era jump in the point-in-time count from `r label_comma()(base_pit_2019)` in 2019 to `r label_comma()(base_pit_2021)` in 2021 (+`r label_percent(accuracy = 1)((base_pit_2021 - base_pit_2019) / base_pit_2019)`). This update finds the January count has since eased but not returned to baseline: `r label_comma()(pit_jan_2025)` in 2025 remains `r label_percent(accuracy = 1)((pit_jan_2025 - base_pit_2019) / base_pit_2019)` above 2019. The January 2026 count of `r label_comma()(pit_jan_2026)` had no unsheltered count and is not comparable.
 :::
 
 ## Homeless student counts have nearly doubled regionally since the pandemic

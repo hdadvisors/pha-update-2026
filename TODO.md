@@ -45,7 +45,7 @@ Label, wording, and caveat fixes landed 2026-12-15 (see LOG.md). What remains ne
 - [ ] Ownership: income needed to buy a regional figure (link to fact sheets); sentence on property-tax and wealth effects of home values; confirm which localities the MLS "regional median sale price" covers (PHA summary file) and say so in the text.
 - [ ] Rental: assisted units by locality graphic; decide whether to keep or cut the LIHTC affordability-lapse sentence.
 - [ ] Gaps: Table 4.1 as a fact-sheet-style graphic; reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); decide whether the italic note under `fig-starter-gap` stays.
-- [ ] Burden: explain why FMR rather than CoStar rent in the wage chart; update the PIT count to 2026 if available; add a Summary callout to every regional chapter.
+- [ ] Burden: explain why FMR rather than CoStar rent in the wage chart; add a Summary callout to every regional chapter.
 - [ ] Local Richmond: say whether the assisted-unit count includes LIHTC; add 2-year asking-rent change to Table 14.3.
 
 ## Not started
