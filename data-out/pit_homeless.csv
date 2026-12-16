@@ -1,7 +1,11 @@
-year,pit_date,sheltered,unsheltered,total_persons,note
-2020,2020-01-22,416,130,546,NA
-2021,2021-01-27,736,98,834,unsheltered count COVID-flagged by HUD; may undercount
-2022,2022-01-26,612,85,697,NA
-2023,2023-01-25,502,188,690,NA
-2024,2024-01-24,475,206,681,NA
-2025,2025-01-22,516,143,659,NA
+year,season,pit_date,sheltered,unsheltered,total_persons,note,unsheltered_counted
+2020,January,2020-01-22,416,130,546,NA,TRUE
+2021,January,2021-01-27,736,98,834,unsheltered count COVID-flagged by HUD; may undercount,TRUE
+2022,January,2022-01-26,612,85,697,NA,TRUE
+2023,January,2023-01-25,502,188,690,NA,TRUE
+2024,January,2024-01-24,475,206,681,NA,TRUE
+2025,January,2025-01-22,516,143,659,NA,TRUE
+2026,January,NA,618,NA,618,no official unsheltered count (weather); sheltered = 363 year-round + 255 seasonal/overflow; Homeward source,FALSE
+2024,July,2024-07-24,318,267,585,Homeward source,TRUE
+2025,July,NA,333,347,680,Homeward source,TRUE
+2026,July,NA,326,287,613,"Homeward source; summary tile shows 286 unsheltered, chart shows 287; 287 reconciles to total",TRUE
