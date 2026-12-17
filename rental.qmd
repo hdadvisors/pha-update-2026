@@ -15,7 +15,9 @@ rents    <- read_rds("data/acs_value_rent.rds") |>
   filter(measure == "Median gross rent")
 costar   <- read_rds("data/costar_rental.rds")
 costar_sub <- read_rds("data/costar_submarkets.rds")
-nhpd    <- read_rds("data/nhpd.rds")
+universe <- read_rds("data/assisted_universe.rds")
+lihtc_pipeline <- read_rds("data/lihtc_pipeline.rds")
+unverified <- universe |> filter(nhpd_lihtc_unverified)
 psh      <- read_rds("data/psh.rds")
 baseline <- read_rds("data/baseline_2022.rds")
 
@@ -66,6 +68,9 @@ base_peak_rent <- baseline |>
   filter(metric == "avg_asking_rent_regional_peak") |> pull(value)
 base_vacancy   <- baseline |>
   filter(metric == "rental_vacancy_rate", geography == "region") |> pull(value)
+base_aff_units <- baseline |> filter(metric == "affordable_rental_units_total") |> pull(value)
+base_aff_props <- baseline |> filter(metric == "affordable_rental_properties_total") |> pull(value)
+base_lihtc_sh  <- baseline |> filter(metric == "lihtc_only_share") |> pull(value)
 ```
 
 ## Median rent has climbed fastest since 2019, in every locality
@@ -327,57 +332,116 @@ Within Richmond city, the West End (`r pct1(sg("West End"))`) and South Richmond
 CoStar submarkets do not follow locality lines. Richmond city is split into five submarkets, Henrico into two, and Hanover County is a single submarket. The Chesterfield County submarket excludes the Matoaca and Ettrick areas, which CoStar places in the Petersburg submarket, so the Chesterfield County and Midlothian submarkets together do not cover all of Chesterfield County. Submarkets outside the four core localities are not shown.
 :::
 
-## Nearly 30 percent of the region's assisted units expire within a decade
+## LIHTC supports about 70 percent of assisted rental units in the core localities
 
 ```{r}
-#| label: fig-nhpd-risk
-#| fig-cap: "Nearly 30 percent of the region's assisted units expire within a decade"
-#| fig-alt: "Column chart of active federally assisted rental units in the Richmond region by subsidy-expiration window. About 2,142 units expire 2026-2030, 4,349 expire 2031-2035, 3,982 expire 2036-2040, 8,936 expire 2041 or later, and 3,336 carry no listed expiration date, mostly public housing and HOME-assisted properties."
+#| label: fig-program-mix
+#| fig-cap: "LIHTC supports about 70 percent of assisted rental units in the core localities"
+#| fig-alt: "Horizontal bar chart of assisted rental units in the four core Richmond-area localities by program group. LIHTC-only properties hold 13,386 units, the most of any group. LIHTC properties with an additional subsidy hold 4,316 units. Public housing holds 3,336 units, project-based Section 8 properties 2,101 units, and other programs 1,661 units."
 
-risk_order <- levels(nhpd$expire_window)
-risk_pal <- c(
-  "2026-2030"             = unname(pha_color("Orange Deep")),  # nearest-term risk
-  "2031-2035"              = unname(pha_color("Orange")),
-  "2036-2040"              = unname(pha_color("Blue")),
-  "2041 and later"         = unname(pha_color("Navy")),
-  "No listed expiration"   = "grey70"
-)
+grp_pal <- c("LIHTC only" = dblue, "LIHTC with additional subsidy" = lblue,
+             "Project-based Section 8" = orange, "Public housing" = red,
+             "Other programs" = "grey65")
 
-risk <- nhpd |>
-  filter(geoid %in% pha) |>
-  summarise(units = sum(total_units, na.rm = TRUE), .by = expire_window) |>
-  mutate(expire_window = factor(expire_window, levels = risk_order))
+mix <- universe |>
+  summarise(properties = n(), units = sum(units, na.rm = TRUE), .by = program_group) |>
+  arrange(program_group)
+mix_u <- setNames(mix$units, mix$program_group)
+mix_n <- setNames(mix$properties, mix$program_group)
 
-risk_decade  <- risk |> filter(expire_window %in% c("2026-2030", "2031-2035")) |> pull(units) |> sum()
-risk_total   <- sum(risk$units)
-risk_share   <- risk_decade / risk_total
+u_total    <- sum(mix$units)
+lihtc_u    <- sum(universe$units[universe$is_lihtc])
+lihtc_n    <- sum(universe$is_lihtc)
+other_u    <- u_total - lihtc_u
 
-nhpd_pha    <- nhpd |> filter(geoid %in% pha)
-props_n     <- nrow(nhpd_pha)
-lihtc_n     <- sum(nhpd_pha$lihtc)
-lihtc_units <- sum(nhpd_pha$total_units[nhpd_pha$lihtc], na.rm = TRUE)
-no_exp_units <- risk |> filter(expire_window == "No listed expiration") |> pull(units)
-
-ggplot(risk, aes(x = expire_window, y = units, fill = expire_window)) +
+mix |>
+  mutate(program_group = fct_rev(program_group)) |>
+  ggplot(aes(x = units, y = program_group, fill = program_group)) +
   geom_col(width = 0.7) +
-  scale_fill_manual(values = risk_pal, guide = "none") +
-  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.05))) +
+  geom_text(aes(label = label_comma()(units)), hjust = -0.15, color = "grey25", size = 3.4) +
+  scale_x_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.12))) +
+  scale_fill_manual(values = grp_pal, guide = "none") +
   labs(
-    title = "Nearly 30 percent of the region's assisted units expire within a decade",
-    subtitle = paste0(
-      "Active federally assisted rental units by subsidy-expiration window, Richmond region<br>",
-      "Richmond city, Henrico, Chesterfield, and Hanover properties only"
-    ),
-    caption = nhpd_cap(),
+    title = "LIHTC supports about 70 percent of assisted rental units in the core localities",
+    subtitle = "Assisted rental units by program group, four core localities",
+    caption = assisted_cap(),
     x = NULL, y = NULL
   ) +
   theme_pha() +
+  add_zero_line("x")
+```
+
+LIHTC properties hold `r label_comma()(lihtc_u)` of the `r label_comma()(u_total)` assisted rental units in the four core localities (`r label_percent(accuracy = 1)(lihtc_u / u_total)`). Properties that rely on LIHTC alone hold `r label_comma()(mix_u[["LIHTC only"]])` units. Another `r mix_n[["LIHTC with additional subsidy"]]` LIHTC properties, with `r label_comma()(mix_u[["LIHTC with additional subsidy"]])` units, also carry an additional subsidy: active project-based Section 8, public housing, project-based vouchers, Section 202 or 236, or a Rural Housing Service loan.
+
+Public housing (`r label_comma()(mix_u[["Public housing"]])` units), project-based Section 8 (`r label_comma()(mix_u[["Project-based Section 8"]])`), and other programs (`r label_comma()(mix_u[["Other programs"]])`) together hold `r label_comma()(other_u)` units. LIHTC counts are Virginia Housing's tax-credit units. Counts for all other properties are NHPD's total assisted units. A property that carries both LIHTC and another subsidy is counted once, as LIHTC with additional subsidy.
+
+::: {.callout-note}
+## Since 2022
+The 2022 Framework counted `r label_comma()(base_aff_units)` dedicated affordable rental homes across `r base_aff_props` properties and reported that `r base_lihtc_sh` percent were supported by LIHTC alone. This update counts `r label_comma()(u_total)` assisted units across `r nrow(universe)` properties, with `r label_percent(accuracy = 1)(mix_u[["LIHTC only"]] / u_total)` in LIHTC-only properties. The two counts rest on different sources and property definitions, so the difference should not be read as a change in the assisted stock.
+:::
+
+## Nearly 80 percent of assisted units with subsidies ending by 2035 are LIHTC
+
+```{r}
+#| label: fig-nhpd-risk
+#| fig-cap: "Nearly 80 percent of assisted units with subsidies ending by 2035 are LIHTC"
+#| fig-alt: "Stacked column chart of assisted rental units in the four core Richmond-area localities by subsidy-end window and program group. About 2,606 units end 2026-2030, of which 1,961 are in LIHTC properties. About 4,863 units end 2031-2035, of which 3,971 are LIHTC. About 3,446 units end 2036-2040 and 9,110 end 2041 or later, mostly LIHTC. About 4,775 units have no listed end date, including all 3,336 public housing units and 1,439 LIHTC units with an extended-use period."
+
+win_levels <- c("2026-2030", "2031-2035", "2036-2040", "2041 and later", "No listed end date")
+
+risk <- universe |>
+  mutate(
+    window = if_else(expire_window %in% c("Extended use (2099)", "No listed expiration"),
+                     "No listed end date", as.character(expire_window)),
+    window = factor(window, levels = win_levels)
+  )
+
+risk_grp <- risk |> summarise(units = sum(units, na.rm = TRUE), .by = c(window, program_group))
+risk_tot <- risk |> summarise(units = sum(units, na.rm = TRUE), .by = window)
+
+by35        <- risk |> filter(window %in% c("2026-2030", "2031-2035"))
+by35_units  <- sum(by35$units)
+by35_lihtc  <- sum(by35$units[by35$is_lihtc])
+by35_other  <- by35_units - by35_lihtc
+lihtc_3035  <- risk |> filter(is_lihtc, window == "2031-2035") |> pull(units) |> sum()
+lihtc_2630  <- risk |> filter(is_lihtc, window == "2026-2030") |> pull(units) |> sum()
+ph_noend    <- mix_u[["Public housing"]]
+
+lihtc_pha   <- read_rds("data/lihtc.rds")
+ext         <- lihtc_pha |> filter(extended_use)
+ended_2025  <- lihtc_pha |> filter(already_ended)
+addl_late   <- risk |> filter(program_group == "LIHTC with additional subsidy",
+                              window %in% c("2041 and later", "No listed end date")) |>
+  pull(units) |> sum()
+
+ggplot(risk_grp, aes(x = window, y = units, fill = program_group)) +
+  geom_col(width = 0.7, position = position_stack(reverse = TRUE)) +
+  geom_text(data = risk_tot, aes(x = window, y = units, label = label_comma()(units)),
+            inherit.aes = FALSE, vjust = -0.5, color = "grey25", size = 3.4) +
+  scale_fill_manual(values = grp_pal, name = NULL) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.1))) +
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(
+    title = "Nearly 80 percent of assisted units with subsidies ending by 2035 are LIHTC",
+    subtitle = "Assisted rental units by subsidy-end window, four core localities",
+    caption = assisted_cap(),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  theme(legend.position = "bottom") +
   add_zero_line("y")
 ```
 
-About `r label_comma()(risk_decade)` of the region's `r label_comma()(risk_total)` active assisted units (`r label_percent(accuracy = 1)(risk_share)`) carry subsidies that expire by 2035. Richmond city and Henrico hold most of the tracked properties in the four core localities, and Chesterfield and Hanover have smaller inventories.
+About `r label_comma()(by35_units)` of the `r label_comma()(u_total)` assisted units (`r label_percent(accuracy = 1)(by35_units / u_total)`) carry subsidies that end by 2035. LIHTC properties hold `r label_comma()(by35_lihtc)` of them (`r label_percent(accuracy = 1)(by35_lihtc / by35_units)`): `r label_comma()(lihtc_2630)` units with ends in 2026 to 2030 and `r label_comma()(lihtc_3035)` in 2031 to 2035. All other programs together hold `r label_comma()(by35_other)` units with ends by 2035.
 
-Three-quarters of tracked properties (`r lihtc_n` of `r props_n`) are LIHTC-financed, holding `r label_comma()(lihtc_units)` units. The LIHTC affordability period can lapse independently of the subsidy end date tracked here, a second layer of risk that the figure does not capture. Another `r label_comma()(no_exp_units)` units carry no listed subsidy end date. These are mostly public housing and HOME-assisted properties, whose affordability commitments do not lapse the same way project-based subsidies do.
+The remaining windows look different by program. Public housing carries no listed end date for any of its `r label_comma()(ph_noend)` units. `r nrow(ext)` LIHTC properties, with `r label_comma()(sum(ext$lihtc_units))` units, record an extended-use period running to 2099. LIHTC properties that also carry an additional subsidy hold `r label_comma()(addl_late)` units that either end after 2040 or have no listed end date.
+
+::: {.callout-note}
+## About the LIHTC data
+LIHTC properties come from Virginia Housing's September 2025 award data, processed for the Virginia affordable housing preservation dashboard. A LIHTC property's end date is the earliest compliance-period end among its awards, so a property with staggered awards falls in its earliest window. `r nrow(ended_2025)` properties (`r label_comma()(sum(ended_2025$lihtc_units))` units) show 2025 end dates and fall in the first window. End dates for all other programs are NHPD's furthest-out subsidy end date for each property.
+
+Virginia Housing's property listing also shows `r sum(lihtc_pipeline$awards)` awards in the four core localities (`r label_comma()(sum(lihtc_pipeline$tax_credit_units))` tax-credit units), nearly all from 2020 to 2025, that have no compliance period in the award data. They are not counted here. NHPD flags `r sum(unverified$nhpd_lihtc_unverified)` further properties (`r label_comma()(sum(unverified$units))` units) as LIHTC that do not match any Virginia Housing record. They are counted under their other programs. `r sum(lihtc_pha$has_resyndication)` LIHTC properties were re-syndicated, so up to `r label_comma()(sum(lihtc_pha$units_possibly_double_counted, na.rm = TRUE))` of their units may be counted twice.
+:::
 
 ## Housing Choice Vouchers grew as public housing kept shrinking
 

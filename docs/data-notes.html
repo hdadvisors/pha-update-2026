@@ -410,18 +410,24 @@ document.addEventListener("DOMContentLoaded", function () {
 <td>Loaded</td>
 </tr>
 <tr class="even">
+<td>Virginia Housing LIHTC award data</td>
+<td>DataSharing export of 2025-09-15, as processed by the HFV preservation dashboard; property listing of 2025-02-13</td>
+<td>Virginia Housing data request; processed copy from the dashboard repo</td>
+<td>Loaded (<code>r/lihtc.R</code>); source of record for LIHTC properties, units, and compliance end dates. Property-level files are not published. Awards without compliance periods are counted in a chapter caveat only</td>
+</tr>
+<tr class="odd">
 <td>National Housing Preservation Database (NHPD)</td>
 <td>Latest Virginia extract</td>
 <td>NHPD account download</td>
-<td>Loaded</td>
+<td>Loaded; supplies non-LIHTC programs and the additional-subsidy flag (<code>r/assisted_universe.R</code>). Its own LIHTC flag is not used</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>HUD Picture of Subsidized Households (PSH)</td>
 <td>County extracts, 2020–2024</td>
 <td>Manual download</td>
 <td>Program-mix and voucher/public-housing unit counts loaded; LIHTC production not covered by this source — net-new scope, see <code>METHODOLOGY.md</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Point-in-Time homelessness counts</td>
 <td>Greater Richmond CoC (VA-500), January 2020–2026 and July 2024–2026</td>
 <td>HUD CoC PopSub reports (January 2020–2025); Homeward summary graphics (January 2026, July 2024–2026)</td>

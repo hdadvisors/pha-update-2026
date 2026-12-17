@@ -62,7 +62,7 @@ Script anatomy: a header comment stating what, source, and output → numbered `
 - **Palettes:** `pha_pal`, the 6 brand hexes, and `cb_pal` for cost-burden fills.
 - **Geography:** `rr` (8), `pha` (4 primary), `secondary` (4), `ashland` (place 5103368, sumlev 160), `virginia`; and the PUMS sets `puma_core3`, `puma_region`, `puma_locality`.
 - **Regional chapter geography rule:** Regional findings chapters (`demand.qmd`, `ownership.qmd`, `rental.qmd`, `gaps.qmd`, `burden.qmd`) filter all chart data and inline scalars with `pha` (or `c(pha, "51")` when Virginia appears as a reference). Use `rr` only in `r/` data-collection scripts and in `index.qmd` / `data-notes.qmd` scope statements. Secondary localities are never plotted or named as findings in regional chapters. **Exception:** `demand.qmd`'s population-trend section (`fig-pop-trend`, `fig-pop-growth`) shows the full `rr` region and breaks growth out by core and outer localities; the Since 2022 callout, components, projections, and age figures stay on `pha`.
-- **Caption helpers:** `acs_cap`, `pums_cap`, `chas_cap`, `dec_cap`, `pep_cap`, `wc_cap`, `bps_cap`, `mls_cap`, `costar_cap`, `fmr_cap`, `ami_cap`, `nhpd_cap`, `posh_cap`, `lihtc_cap`, `oews_cap`, `pit_cap`, `eviction_cap`, `vdoe_cap`, `cpi_cap`, `pmms_cap`.
+- **Caption helpers:** `acs_cap`, `pums_cap`, `chas_cap`, `dec_cap`, `pep_cap`, `wc_cap`, `bps_cap`, `mls_cap`, `costar_cap`, `fmr_cap`, `ami_cap`, `nhpd_cap`, `posh_cap`, `lihtc_cap`, `assisted_cap`, `oews_cap`, `pit_cap`, `eviction_cap`, `vdoe_cap`, `cpi_cap`, `pmms_cap`.
 - **`flag_reliability(df, cv_col = cv)`** — High at or below 15, Medium at or below 30, Low above 30, from a **0 to 100** CV. Use it for secondary-locality and Ashland ACS estimates. Do not use `hdatools::add_reliability()`, which assumes a 0 to 1 scale and mislabels small cells as Low.
 - **`export_csv(df, name)`** — writes `data-out/<name>.csv`. **Naming is commit policy:** name public-source exports plainly, and prefix MLS and CoStar derivatives `mls_` or `costar_` so `.gitignore` keeps them private.
 - **`fct_wrap(f, width)`** — applies `str_wrap()` to a factor's levels.
@@ -103,6 +103,10 @@ tidycensus, tigris, and fredr package downloads are approved. Direct fetches fro
 ## Publishing status
 
 Public repo, with GitHub Pages live from the start on `main`/`docs` at `https://hdadvisors.github.io/pha-update-2026/`, carrying a **noindex** robots meta tag set in `_quarto.yml` until the report is final. Phase 7 removes it. PHA reviewers comment through a **private** Hypothesis group, because Hypothesis annotations are public by default.
+
+## LIHTC data (licensed)
+
+Virginia Housing LIHTC data, via the HFV preservation dashboard repo, is the source of truth for LIHTC; NHPD supplies only the non-LIHTC programs and the additional-subsidy flag. Chain: `data/raw/lihtc/vh_*.rds` → `r/lihtc.R` → `data/lihtc.rds` → `r/assisted_universe.R` → `data/assisted_universe.rds`. **The data is licensed for use, not redistribution.** `.gitignore` keeps `vh_*.rds`, `lihtc.rds`, and `assisted_universe.rds` out of this public repo, and only aggregate CSVs are committed. Note the repo otherwise commits `data/` and `data-out/` in full, so a new property-level VH file needs its own ignore rule before `git add`. Vintage is VH's 2025-09-15 export. Program groups: LIHTC only, LIHTC with additional subsidy, project-based Section 8, public housing, other programs.
 
 ## Local summary pages
 

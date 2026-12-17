@@ -18,7 +18,9 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
   - [ ] `rva_puma.R` — PUMA map and coverage validation against `_common.R`.
   - [x] Utility allowance — settled 2026-09-09. The differential is added to the 231 vacant asking rents rather than subtracted from the ceilings, so the ceilings and every occupied record's real `GRNTP` stay as they are. `pums_prep.R` section 7a builds `asking_rent_gross` from a survey-weighted median gross-minus-contract differential by bedroom count ($82/$96/$156/$237/$324/$330 for 0 to 5-or-more bedrooms), and `pums_gap.R` prices both sides on gross rent. Regional shortage 23,788 at or below 30% AMI, 26,520 at or below 50%. Details in METHODOLOGY.md and the 2026-09-09 log entry.
 - [ ] `data-notes.qmd` — four PUMS caveats: the mutually exclusive PUMS race groups against the overlapping ACS ones, 2024-dollar incomes banded against FY2026 HUD limits (both from the 2026-08-31 session), and from `pums_gap.R` — the bedroom-based generic household size behind the rent ceilings, and the imputed gross rent on the vacant side, which adds a bedroom-level utility differential to the asking rent.
-- [ ] Consolidated rental assistance (LIHTC piece) — blocked on Jonathan sourcing a LIHTC database file. `r/psh.R` already covers the voucher/public-housing program-mix half.
+- [x] Consolidated rental assistance (LIHTC piece) — landed 2026-12-17. `r/lihtc.R` (Virginia Housing awards via the HFV preservation dashboard, Sept 2025 vintage) and `r/assisted_universe.R` (VH LIHTC plus NHPD for other programs, five program groups). `rental.qmd` now shows LIHTC vs other programs (`fig-program-mix`, `fig-nhpd-risk`). `r/psh.R` still covers the voucher/public-housing program-mix half.
+  - [ ] Eyeball the match review printout at the end of `Rscript r/assisted_universe.R`: the four zero-name-overlap pass-1 matches (Ivy Walk I, Maury Park, Dunston Manor, Imani Mews) and the 12 NHPD "LIHTC" properties with no VH match (2,738 units).
+  - [ ] Decide whether to add the 43 listing-only awards (4,257 units, mostly 2020-2025) once Virginia Housing issues compliance periods. Today they appear only in the callout.
 
 ## MLS pipeline — needs a live run
 
@@ -43,7 +45,7 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 Label, wording, and caveat fixes landed 2026-12-15 (see LOG.md). What remains needs a decision or new content:
 
 - [ ] Ownership: income needed to buy a regional figure (link to fact sheets); sentence on property-tax and wealth effects of home values; confirm which localities the MLS "regional median sale price" covers (PHA summary file) and say so in the text.
-- [ ] Rental: assisted units by locality graphic; decide whether to keep or cut the LIHTC affordability-lapse sentence.
+- [ ] Rental: assisted units by locality graphic (`data/assisted_universe.rds` now carries `geoid` and `program_group`, so this is a plot away). The LIHTC affordability-lapse sentence is resolved: the end-date caveat now sits in the "About the LIHTC data" callout.
 - [ ] Gaps: Table 4.1 as a fact-sheet-style graphic; reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); decide whether the italic note under `fig-starter-gap` stays.
 - [ ] Burden: explain why FMR rather than CoStar rent in the wage chart; add a Summary callout to every regional chapter.
 - [ ] Local Richmond: say whether the assisted-unit count includes LIHTC; add 2-year asking-rent change to Table 14.3.

@@ -5,6 +5,18 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (LIHTC from Virginia Housing; rental.qmd LIHTC vs other programs)
+
+**What changed.** Virginia Housing's LIHTC records, via the HFV preservation dashboard, are now the source of truth for LIHTC. Two files copied into `data/raw/lihtc/` (`vh_property_summary.rds`, `vh_awards.rds`; Sept 2025 vintage) and gitignored, as are the derived property-level files (licensed: use only, no redistribution). New `r/lihtc.R` (147 core properties, 17,702 LIHTC units; aggregate `data-out/lihtc_summary.csv` and `lihtc_pipeline.csv` committed) and `r/assisted_universe.R` (198 properties, 24,800 units in five groups: LIHTC only 13,386; LIHTC with additional subsidy 4,316; project-based Section 8 2,101; public housing 3,336; other programs 1,661). `r/nhpd.R` gained `number_active_section236`. `rental.qmd`: new `fig-program-mix`; `fig-nhpd-risk` rebuilt as stacked columns by program group; Since 2022 and "About the LIHTC data" callouts; the old NHPD LIHTC-flag paragraphs removed. `_common.R` gained `assisted_cap()` and `lihtc_cap()` now cites Virginia Housing.
+
+**Result.** LIHTC holds 71% of assisted units. Of 7,469 units with subsidies ending by 2035, 5,932 (79%) are LIHTC. The chapter was code-checked (chunks and every inline expression evaluated, both figures viewed); it has not been rendered, so `docs/` and `_freeze/` are not updated for these sections.
+
+**2022 comparison.** Framework: 25,969 affordable rental homes, 240 properties, 51% LIHTC-only. Now: 24,800 units, 198 properties, 54% LIHTC-only. Different sources and definitions, so logged and worded as not a change in the stock.
+
+**Data surprises.** (1) The 11 core properties with compliance end 2099 are built, in-service properties (allocations 2004-2023), not pipeline placeholders; kept as "Extended use". My first read called them pipeline and was wrong. (2) NHPD vs VH: 12 NHPD-flagged LIHTC properties (2,738 units) match no VH record and are counted under their other programs; VH's coordinates are missing or far off for a few properties (Broadwater I 25 km, Cary 2000 4 km), which a same-county name pass resolves. (3) 43 awards (4,257 tax-credit units, 4,007 from 2020-2025) in VH's listing have no compliance period and are excluded. (4) The repo commits `data/` in full despite CLAUDE.md's old wording; ignore rules were added before any VH file could be staged. (5) 22 re-syndicated properties, up to 319 units possibly double-counted, as in the source repo.
+
+**Left open.** Review the match printout (four zero-name pass-1 matches); assisted-units-by-locality graphic; whether listing-only awards enter once compliance periods exist; render the chapter. `data/nhpd.rds` and `data-out/nhpd.csv` changed (one new column).
+
 ## 2026-12-17 (rental.qmd: submarket growth figure to table)
 
 **What changed.** `fig-submarket-growth` is now `tbl-submarket-growth`: a `kbl()` table of 2022 Q2 rent, 2026 Q2 rent, dollar change, and percent change for the ten submarkets, sorted by descending percent change, with each parent locality in its own color beneath the submarket name. The baseline moved from 2022 Q1 to 2022 Q2 so the comparison is same-quarter (2026 Q2 vs 2022 Q2); the dollar change is computed from the rounded rents so every row adds up on its face.

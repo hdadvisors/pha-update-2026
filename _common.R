@@ -214,7 +214,15 @@ posh_cap <- function() {
 }
 
 lihtc_cap <- function() {
-  "**Source:** HUD Low-Income Housing Tax Credit (LIHTC) database."
+  "**Source:** Virginia Housing LIHTC award data (September 2025)."
+}
+
+# Assisted-rental universe: LIHTC from Virginia Housing, other programs from NHPD.
+assisted_cap <- function() {
+  paste0(
+    "**Source:** Virginia Housing LIHTC award data (September 2025) for LIHTC; ",
+    "National Housing Preservation Database (NHPD) for all other programs."
+  )
 }
 
 # Wage affordability (OEWS only this cycle; QCEW omitted — EXECUTION-PLAN §7).
