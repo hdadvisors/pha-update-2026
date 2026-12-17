@@ -139,7 +139,7 @@ Do the following:
 4. **gt styling.** Add a `gt_pha()` helper to `_common.R`: Noto Sans, `pha_pal` accents, row-group label styling, a thin rule set, tabular numbers, and a source-note footer. Every local-page table uses it.
    - Add `gt` (and `fontawesome` if it isn't already a dependency) to renv with `renv::install()` + `renv::snapshot()`, run from a temp script. Ask me before installing.
    - Avoid gtExtras unless an inline bar can't be done with `text_transform()` + HTML.
-5. **Render.** Run `quarto render local-richmond.qmd` (see the README for the PATH prepend). Check the output in the browser pane: figures, gt tables, the TOC with inline-R headings, and that dark-mode text in gt tables stays legible.
+5. **Render.** Run `quarto render local-richmond.qmd`. Check the output in the browser pane: figures, gt tables, the TOC with inline-R headings, and that dark-mode text in gt tables stays legible.
    - Cross-check every number on the rendered page against the Richmond rows above and the artifact.
    - Don't run a full book render; I'll do that.
 

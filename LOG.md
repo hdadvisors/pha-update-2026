@@ -5,6 +5,10 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (docs: drop machine-specific R/Quarto paths)
+
+**What changed.** Removed the "R and Quarto are usually not on PATH" claim and the hardcoded `Program Files` prepend from `README.md`, `CLAUDE.md`, `.claude/skills/new-data-script/SKILL.md`, and `PROMPT-local-richmond.md`. Docs now say `Rscript` and `quarto` are expected on PATH (R via rig) and leave install locations to user-level config. No code or data changed. `.claude/r-standards-audit.md` still quotes the old rule (PHA-A02) as a historical audit record; left as is.
+
 ## 2026-12-17 (LIHTC from Virginia Housing; rental.qmd LIHTC vs other programs)
 
 **What changed.** Virginia Housing's LIHTC records, via the HFV preservation dashboard, are now the source of truth for LIHTC. Two files copied into `data/raw/lihtc/` (`vh_property_summary.rds`, `vh_awards.rds`; Sept 2025 vintage) and gitignored, as are the derived property-level files (licensed: use only, no redistribution). New `r/lihtc.R` (147 core properties, 17,702 LIHTC units; aggregate `data-out/lihtc_summary.csv` and `lihtc_pipeline.csv` committed) and `r/assisted_universe.R` (198 properties, 24,800 units in five groups: LIHTC only 13,386; LIHTC with additional subsidy 4,316; project-based Section 8 2,101; public housing 3,336; other programs 1,661). `r/nhpd.R` gained `number_active_section236`. `rental.qmd`: new `fig-program-mix`; `fig-nhpd-risk` rebuilt as stacked columns by program group; Since 2022 and "About the LIHTC data" callouts; the old NHPD LIHTC-flag paragraphs removed. `_common.R` gained `assisted_cap()` and `lihtc_cap()` now cites Virginia Housing.

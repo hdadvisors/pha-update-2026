@@ -86,7 +86,7 @@ Chapters ship with takeaway H2s, short narrative paragraphs under each figure or
 
 **Never run R inline.** Write `r/<name>.R` and run `Rscript r/<name>.R` from the project root. Ad hoc checks go in a temp script in the scratchpad, run through `Rscript`, never in the repo.
 
-R and Quarto are usually not on PATH. See the quick start in [README.md](README.md) for the prepend and the render commands; the install paths are machine-specific and are documented there and nowhere else.
+`Rscript` and `quarto` are expected on PATH. Install locations are machine-specific and belong in user-level config, not in this repo. Render commands are in the [README.md](README.md) quick start.
 
 Use forward slashes in R paths, and keep every path relative to the project root.
 

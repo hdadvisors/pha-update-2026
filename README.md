@@ -45,11 +45,9 @@ You need R 4.6.x, Quarto, and the `renv` package. The project's packages are loc
     renv::restore()
     ```
 
-2.  **Render the report.** R and Quarto are usually not on the Windows PATH, so point to them first. The exact bin paths are machine-specific; use your own R 4.6.x and Quarto install locations.
+2.  **Render the report.** From the project root:
 
     ``` bash
-    # Example (a laptop with R 4.6.1 and Quarto in Program Files):
-    export PATH="/c/Program Files/R/R-4.6.1/bin:/c/Program Files/Quarto/bin:$PATH"
     quarto render
     ```
 
@@ -57,7 +55,7 @@ You need R 4.6.x, Quarto, and the `renv` package. The project's packages are loc
 
 To render one section rather than the whole book, name it: `quarto render demand.qmd`. To run a data script, use `Rscript r/<name>.R` from the project root, where `.Rprofile` activates renv.
 
-> Tip: to avoid step 2's PATH line every time, add your R 4.6.x `\bin` and Quarto `\bin` folders to your Windows PATH permanently, through System, then Environment Variables, then Path, then New.
+> Tip: `Rscript` and `quarto` must run from a terminal. Installing R through [rig](https://rig.r-lib.org/) puts `Rscript` on your PATH. If `quarto` is not found, add its `bin` folder to your Windows PATH, through System, then Environment Variables, then Path, then New.
 
 ## renv
 

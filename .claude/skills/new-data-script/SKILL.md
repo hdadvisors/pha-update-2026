@@ -47,7 +47,7 @@ Read these sources in the target project root and fill the block:
 ```
 ### PROJECT CONFIG (fill from CLAUDE.md / METHODOLOGY.md / _common.R before scaffolding)
 Project root        : <local clone path, e.g. C:\repos\hda\pha-update-2026>
-R version + bin path: <R 4.6.x — your local bin, e.g. C:\Program Files\R\R-4.6.1\bin ; NOT on PATH — prepend first>
+R version           : <R 4.6.x; Rscript expected on PATH>
 Run a script        : <e.g. Rscript r/<name>.R  (from project root; .Rprofile activates renv)>
 API keys            : <env vars CENSUS_API_KEY/FRED_API_KEY + user-derived .Renviron fallback:
                        readRenviron(file.path(Sys.getenv("USERPROFILE"), "Documents", ".Renviron")) ; HOME gotcha → include fallback>
