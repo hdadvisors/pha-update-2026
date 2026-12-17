@@ -44,7 +44,9 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 
 Label, wording, and caveat fixes landed 2026-12-15 (see LOG.md). What remains needs a decision or new content:
 
-- [ ] Ownership: income needed to buy a regional figure (link to fact sheets); sentence on property-tax and wealth effects of home values; confirm which localities the MLS "regional median sale price" covers (PHA summary file) and say so in the text.
+- [x] Ownership: income needed to buy by locality and for the core localities, annual 2020-2025 (`r/own_income_needed.R`, last section of `ownership.qmd`). Landed 2026-12-17.
+- [ ] Ownership: sentence on property-tax and wealth effects of home values; confirm which localities the MLS "regional median sale price" covers (PHA summary file) and say so in the text.
+- [ ] Early-2027 MLS refresh: rerun `r/mls_stats.R` then `r/own_income_needed.R` to add complete-year 2026 to the income-to-buy figure (it appears automatically; update the chart axis note, "Since 2022" callout, and `mls_cap`/alt text if figures change). Decide whether local summaries move from June 2026 to annual 2026.
 - [ ] Rental: assisted units by locality graphic (`data/assisted_universe.rds` now carries `geoid` and `program_group`, so this is a plot away). The LIHTC affordability-lapse sentence is resolved: the end-date caveat now sits in the "About the LIHTC data" callout.
 - [ ] Gaps: Table 4.1 as a fact-sheet-style graphic; reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); decide whether the italic note under `fig-starter-gap` stays.
 - [ ] Burden: explain why FMR rather than CoStar rent in the wage chart; add a Summary callout to every regional chapter.

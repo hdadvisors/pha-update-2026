@@ -17,6 +17,7 @@ value_rent  <- read_rds("data/acs_value_rent.rds")
 mls         <- read_rds("data/mls_monthly.rds")
 bps         <- read_rds("data/bps.rds")
 fred        <- read_rds("data/fred.rds")
+inc_buy     <- read_rds("data/own_income_needed.rds")
 
 # Palette anchors — match ggtext subtitle spans to point/line colors. Named
 # lookups, not pha_pal[n] position, so the mapping survives a palette reorder.
@@ -450,3 +451,128 @@ Home prices did not pause during the rate increase. The median sale price rose f
 <!-- ::: {.callout-note title="To be added"} -->
 <!-- **Sales inventory and months of supply.** Active listings, new listings, and months-of-supply trends from the regional MLS. -->
 <!-- ::: -->
+
+## Buying the median home takes a six-figure income in every core locality
+
+```{r}
+#| label: fig-income-to-buy
+#| fig-cap: "Income needed to buy the median home has risen sharply since 2022"
+#| fig-alt: "Line chart of the annual household income needed to buy the median-priced home, 2020 through 2025 plus January through June 2026 year to date, in nominal dollars, for Chesterfield, Hanover, Henrico, Richmond city, and the core localities combined, with a shaded band spanning the lowest to highest locality each year. The core localities, shown as a dashed grey line, rise from about 64,000 dollars in 2020 to about 123,000 dollars in 2025 and about 122,000 dollars in 2026 year to date. Hanover is highest throughout, at about 139,000 dollars in 2025 and 137,000 dollars in 2026 year to date. Chesterfield, Henrico, and Richmond city stay close together, between about 116,000 and 123,000 dollars in 2026 year to date. Income needed rises fastest between 2021 and 2023 in every locality and levels off after 2024."
+
+inc_last <- max(inc_buy$year)                  # latest year plotted (may be year to date)
+inc_cmp  <- max(inc_buy$year[!inc_buy$ytd])    # latest complete year, used in the narrative
+inc_first <- min(inc_buy$year)
+ytd_last <- any(inc_buy$ytd)
+ytd_months <- if (ytd_last) max(inc_buy$months[inc_buy$ytd]) else 12
+
+inc_loc_plot <- inc_buy |>
+  filter(locality != "Core localities") |>
+  mutate(locality = factor(locality, levels = c("Hanover", "Chesterfield", "Henrico", "Richmond city")))
+inc_core_plot <- inc_buy |> filter(locality == "Core localities")
+inc_range <- inc_loc_plot |>
+  summarise(lo = min(income_needed), hi = max(income_needed), .by = year)
+
+inc_cols <- c(Hanover = dblue, Chesterfield = lblue, Henrico = orange, "Richmond city" = green)
+core_col <- "grey50"
+
+# Y-axis runs from just under the lowest value to just over the highest, with gridlines
+# every $20,000, so the gaps between lines stay visible.
+ybrk <- seq(floor(min(inc_buy$income_needed) / 20000) * 20000,
+            ceiling(max(inc_buy$income_needed) / 20000) * 20000, by = 20000)
+ylim <- c(min(ybrk) - 2000, max(ybrk) + 2000)
+
+# End labels at the latest value, spread apart so none overlap
+spread_labels <- function(y, gap, iter = 200) {
+  o <- order(y); ys <- y[o]
+  for (k in seq_len(iter)) {
+    moved <- FALSE
+    for (i in seq_along(ys)[-1]) {
+      ov <- gap - (ys[i] - ys[i - 1])
+      if (ov > 1e-6) { ys[i] <- ys[i] + ov / 2; ys[i - 1] <- ys[i - 1] - ov / 2; moved <- TRUE }
+    }
+    if (!moved) break
+  }
+  y[o] <- ys; y
+}
+inc_ends <- bind_rows(
+  inc_loc_plot |> filter(year == inc_last) |>
+    transmute(name = as.character(locality), y = income_needed, col = unname(inc_cols[as.character(locality)])),
+  inc_core_plot |> filter(year == inc_last) |>
+    transmute(name = "Core localities", y = income_needed, col = core_col)
+) |>
+  mutate(
+    ly = spread_labels(y, 3300),
+    label = paste0("<span style='color:", col, "'>**",
+                   label_dollar(accuracy = 1, scale = 1 / 1000, suffix = "k")(y), "** ", name, "</span>")
+  )
+
+ggplot(inc_range, aes(x = year)) +
+  # Gridlines are drawn only across the plotted years, so they stop at the last data point
+  geom_segment(data = tibble(y = ybrk), aes(x = inc_first, xend = inc_last, y = y, yend = y),
+               inherit.aes = FALSE, color = "grey90", linewidth = 0.3) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), fill = "grey88", alpha = 0.5) +
+  geom_line(data = inc_core_plot, aes(y = income_needed), color = core_col,
+            linewidth = 0.7, linetype = "22") +
+  geom_line(data = inc_loc_plot, aes(y = income_needed, color = locality, group = locality),
+            linewidth = 1) +
+  geom_segment(data = inc_ends, aes(x = inc_last + 0.05, xend = inc_last + 0.2, y = y, yend = ly),
+               color = "grey60", linewidth = 0.3) +
+  ggtext::geom_richtext(data = inc_ends, aes(x = inc_last + 0.25, y = ly, label = label),
+                        hjust = 0, size = 3, fill = NA, label.color = NA,
+                        label.padding = grid::unit(rep(0, 4), "pt")) +
+  scale_color_manual(values = inc_cols, guide = "none") +
+  scale_x_continuous(
+    breaks = inc_first:inc_last,
+    labels = \(x) paste0(x, if_else(x == inc_last & ytd_last, " YTD", "")),
+    expand = expansion(add = c(0.2, 1.45))
+  ) +
+  scale_y_continuous(labels = label_dollar(), limits = ylim, breaks = ybrk,
+                     expand = expansion(mult = 0)) +
+  labs(
+    title = "Income needed to buy the median home has risen sharply since 2022",
+    subtitle = "Annual income needed to buy median home, nominal dollars",
+    caption = paste0(
+      mls_cap(paste0(inc_first, "-", inc_last)),
+      "<br>Mortgage rates: Freddie Mac Primary Mortgage Market Survey, annual average.",
+      if (ytd_last) paste0("<br>", inc_last, " covers January-", month.name[ytd_months], " only.") else ""
+    ),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  theme(panel.grid.major = element_blank(), panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+```
+
+```{r}
+#| label: income-buy-scalars
+#| include: false
+ib <- \(loc, yr, col = "income_needed") inc_buy |>
+  filter(locality == loc, year == yr) |> pull(all_of(col))
+usd <- \(x) label_dollar()(round(x, -2))
+inc_loc <- inc_buy |> filter(locality != "Core localities")
+inc_loc_last <- inc_loc |> filter(year == inc_cmp) |> mutate(income_r = round(income_needed, -2))
+hi_name <- inc_loc_last |> filter(income_r == max(income_r)) |> pull(locality) |> paste(collapse = " and ")
+lo_name <- inc_loc_last |> filter(income_r == min(income_r)) |> pull(locality) |> paste(collapse = " and ")
+hi_inc  <- max(inc_loc_last$income_r)
+lo_inc  <- min(inc_loc_last$income_r)
+
+# Change since 2020 and since 2022, by locality
+inc_chg <- inc_loc |>
+  summarise(
+    chg_2020 = income_needed[year == inc_cmp] / income_needed[year == 2020] - 1,
+    chg_2022 = income_needed[year == inc_cmp] / income_needed[year == 2022] - 1,
+    .by = locality
+  )
+top_2022 <- inc_chg |> slice_max(chg_2022, n = 1)
+```
+
+Buying the median-priced home in the four core localities took about `r usd(ib("Core localities", inc_cmp))` in household income in `r inc_cmp`, up from `r usd(ib("Core localities", 2022))` in 2022 and `r usd(ib("Core localities", 2020))` in 2020. Income needed was highest in `r hi_name` (`r usd(hi_inc)`) and lowest in `r lo_name` (`r usd(lo_inc)`).
+
+Since 2020, income needed rose between `r label_percent(accuracy = 1)(min(inc_chg$chg_2020))` and `r label_percent(accuracy = 1)(max(inc_chg$chg_2020))` across the four localities. @sec-gaps shows how many households in the region clear a bar of this size.
+
+Income needed assumes a 10 percent down payment on the annual median sale price of all MLS closed sales in each locality, a 30-year fixed-rate mortgage at that year's average Freddie Mac rate, property tax of 1 percent of the price, $1,500 in annual insurance, and a housing payment at or below 28 percent of gross income. Figures are in nominal dollars. The dashed line pools sales across the four core localities, and the shaded band spans the lowest to highest locality in each year. The same method produces the "Income needed to buy median home" figure on the local summary pages, which use June 2026 prices and rates rather than annual values.
+
+::: {.callout-note}
+## Since 2022
+From 2022 to `r inc_cmp`, income needed to buy the core localities' median home rose `r label_percent(accuracy = 1)(ib("Core localities", inc_cmp) / ib("Core localities", 2022) - 1)`, from `r usd(ib("Core localities", 2022))` to `r usd(ib("Core localities", inc_cmp))`. Over the same years the median sale price rose `r label_percent(accuracy = 1)(ib("Core localities", inc_cmp, "price") / ib("Core localities", 2022, "price") - 1)`, from `r usd(ib("Core localities", 2022, "price"))` to `r usd(ib("Core localities", inc_cmp, "price"))`, and the average 30-year fixed mortgage rate rose from `r label_number(accuracy = 0.1)(ib("Core localities", 2022, "rate"))` to `r label_number(accuracy = 0.1)(ib("Core localities", inc_cmp, "rate"))` percent. `r top_2022$locality` had the largest increase among the localities, at `r label_percent(accuracy = 1)(top_2022$chg_2022)`.
+:::

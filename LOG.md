@@ -5,6 +5,18 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (ownership.qmd: income needed to buy, annual 2020-2025)
+
+**What changed.** New last section of `ownership.qmd` ("Buying the median home takes a six-figure income in every core locality"): `fig-income-to-buy` (annual lines for the four core localities, a dashed core-localities line, and a shaded range band; end labels carry the latest values; y-axis cropped to the data and gridlines stop at the last year), narrative, assumptions paragraph, and a Since 2022 callout. New `r/own_income_needed.R` writes `data/own_income_needed.rds` and `data-out/mls_own_income_needed.csv`. It uses `income_needed_for_price()` from `r/affordcalc.R`, so the method matches the local summaries (10% down, 30-year fixed, 1% tax, $1,500 insurance, 28% front-end ratio). Price is the annual pooled median sale price of all MLS sales, rounded to $100; rate is the mean of the 12 monthly PMMS values. Only complete calendar years are kept, so the early-2027 refresh adds 2026 on rerun. `r/mls_stats.R` gained an annual cut (`data/mls_stats_annual.rds`, `data-out/mls_stats_annual.csv`, with `n_months`), and its hardcoded 78-month check became a no-gaps check. Local summaries untouched (still June 2026).
+
+**2026 year to date added.** The series also carries January-June 2026 (flagged `ytd = TRUE`, with `months`), using the pooled Jan-Jun median price and the mean of the Jan-Jun PMMS rates, to test the 7-column layout. It is the last point of each line, labeled "2026 YTD" on the axis with a caption note; core localities $121,600 (Chesterfield $122,700, Hanover $136,700, Henrico $116,100, Richmond city $117,500), slightly below 2025. The narrative and Since 2022 callout stay on the last complete year (2025). After the early-2027 refresh 2026 becomes complete and the YTD styling drops out on its own.
+
+**2022 percentage change (income needed, 2022 to 2025).** Core localities +27.3% ($96,800 to $123,200; price +15%, $364,800 to $418,000; rate 5.3% to 6.6%), Chesterfield +26.8%, Hanover +24.0%, Henrico +28.7%, Richmond city +30.3%. Since 2020 the localities rose 86% to 96%. Plausible; no gate.
+
+**Validation.** Structural checks and annual-price-within-monthly-range passed. `ownership.qmd` rendered clean alone; figure viewed.
+
+**Left open.** Rendered only `ownership.qmd`, so other chapters' `docs/` are unchanged. Annual-average rates smooth 2022, when rates moved from about 3% to over 7%. The chart title is typed; recheck it after the 2026 refresh.
+
 ## 2026-12-17 (docs: drop machine-specific R/Quarto paths)
 
 **What changed.** Removed the "R and Quarto are usually not on PATH" claim and the hardcoded `Program Files` prepend from `README.md`, `CLAUDE.md`, `.claude/skills/new-data-script/SKILL.md`, and `PROMPT-local-richmond.md`. Docs now say `Rscript` and `quarto` are expected on PATH (R via rig) and leave install locations to user-level config. No code or data changed. `.claude/r-standards-audit.md` still quotes the old rule (PHA-A02) as a historical audit record; left as is.
