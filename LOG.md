@@ -5,6 +5,14 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (rental.qmd: submarket growth figure to table)
+
+**What changed.** `fig-submarket-growth` is now `tbl-submarket-growth`: a `kbl()` table of 2022 Q2 rent, 2026 Q2 rent, dollar change, and percent change for the ten submarkets, sorted by descending percent change, with each parent locality in its own color beneath the submarket name. The baseline moved from 2022 Q1 to 2022 Q2 so the comparison is same-quarter (2026 Q2 vs 2022 Q2); the dollar change is computed from the rounded rents so every row adds up on its face.
+
+**2022 percentage change.** Hanover County +15.0% (was +21.7% on the Q1 index), Eastern Henrico +14.6%, West End +12.4%, South Richmond +11.8%, Chesterfield County +11.4%, Downtown +7.7%, Midlothian +7.5%, East End +7.3%, Northside +6.9%, Western Henrico +5.7%. Regional average +8.7% over the same quarters. The West End now outranks South Richmond and the Chesterfield County submarket by a wider margin than under the Q1 index.
+
+**Also changed.** The regional narrative (`chg_since2022`, the "Since 2022" callout) and the `fig-submarket-rent` dotted line now use 2022 Q2 too, so the chapter has one baseline. The regional rise is +8.7% (2022 Q2 to 2026 Q2). The vacancy low point still cites 2022 Q1, the tightest quarter. Rendered `rental.qmd` clean.
+
 ## 2026-12-17 (burden.qmd: key takeaways, footnote removal)
 
 **What changed.** Removed the redundant "No official unsheltered count" footnote under the PIT narrative, since the on-plot label and the January 2026 paragraph cover it. Replaced the closing "Summary" callout with a "Key takeaways" bullet list at the top of the chapter, following the local-page pattern (`## Key takeaways`, four bullets, live inline scalars). Single-chapter render of `burden.qmd` ran clean; rendered values: renter burden 52% in 2020-24 vs 50% in 2015-19, owner burden 20%, 86% of renters below 30% AMI burdened, 8 of 10 occupations below the two-bedroom FMR income, evictions within 4% of 2019, homeless students up 89%. No 2022 percentage changes this session.

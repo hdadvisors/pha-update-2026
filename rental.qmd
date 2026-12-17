@@ -60,7 +60,7 @@ costar_reg    <- costar |> filter(locality == "Richmond region")
 costar_latest <- costar_reg |> slice_max(quarter, n = 1)
 costar_first  <- costar_reg |> slice_min(quarter, n = 1)
 costar_chg    <- costar_latest$ask_rent / costar_first$ask_rent - 1
-rent_2022q1   <- costar_reg |> filter(period == "2022 Q1") |> pull(ask_rent)
+rent_2022q2   <- costar_reg |> filter(period == "2022 Q2") |> pull(ask_rent)
 
 base_peak_rent <- baseline |>
   filter(metric == "avg_asking_rent_regional_peak") |> pull(value)
@@ -156,7 +156,7 @@ costar_since2020 <- costar_reg |> filter(quarter >= as.Date("2020-01-01"))
 costar_2020q1    <- costar_since2020 |> slice_min(quarter, n = 1)
 costar_2022q1    <- costar_since2020 |> filter(period == "2022 Q1")
 chg_since2020    <- costar_latest$ask_rent / costar_2020q1$ask_rent - 1
-chg_since2022    <- costar_latest$ask_rent / costar_2022q1$ask_rent - 1
+chg_since2022    <- costar_latest$ask_rent / rent_2022q2 - 1
 
 costar_since2020 |>
   ggplot(aes(x = quarter, y = ask_rent)) +
@@ -181,13 +181,13 @@ costar_since2020 |>
   theme_pha()
 ```
 
-Across the nine-locality Richmond region, average multifamily asking rent reached `r label_dollar()(round(costar_latest$ask_rent))` in `r costar_latest$period`, up `r label_percent(accuracy = 1)(chg_since2020)` from `r label_dollar()(round(costar_2020q1$ask_rent))` in early 2020. The market was tightest in early 2022, with vacancy near `r label_percent(accuracy = 1)(costar_2022q1$vac_pct)`, the low point of the period. Asking rents have risen another `r label_percent(accuracy = 1)(chg_since2022)` since then.
+Across the nine-locality Richmond region, average multifamily asking rent reached `r label_dollar()(round(costar_latest$ask_rent))` in `r costar_latest$period`, up `r label_percent(accuracy = 1)(chg_since2020)` from `r label_dollar()(round(costar_2020q1$ask_rent))` in early 2020. The market was tightest in early 2022, with vacancy near `r label_percent(accuracy = 1)(costar_2022q1$vac_pct)`, the low point of the period. Asking rents have risen another `r label_percent(accuracy = 1)(chg_since2022)` from 2022 Q2 to `r costar_latest$period`.
 
 Vacancy has also climbed. It reached `r label_percent(accuracy = 0.1)(costar_latest$vac_pct)` in `r costar_latest$period`, up from `r label_percent(accuracy = 0.1)(costar_2020q1$vac_pct)` in early 2020. Asking rents kept rising even as the market loosened.
 
 ::: {.callout-note}
 ## Since 2022
-The 2022 Framework flagged a regional average asking rent of `r label_dollar()(base_peak_rent)` in early 2022 as a two-decade high with vacancy near `r label_percent(accuracy = 1)(base_vacancy / 100)`. Rents have since risen another `r label_percent(accuracy = 1)(costar_latest$ask_rent / rent_2022q1 - 1)` to `r label_dollar()(round(costar_latest$ask_rent))`, but the market has loosened: vacancy is now `r label_percent(accuracy = 0.1)(costar_latest$vac_pct)`, and rent growth has slowed sharply. The 2022 Framework also reported a net *loss* of renter households from 2016 to 2020 (with a COVID-era data caveat); the 2020–2024 ACS instead shows renter households growing across the region.
+The 2022 Framework flagged a regional average asking rent of `r label_dollar()(base_peak_rent)` in early 2022 as a two-decade high with vacancy near `r label_percent(accuracy = 1)(base_vacancy / 100)`. Rents have since risen another `r label_percent(accuracy = 1)(chg_since2022)` from 2022 Q2 to `r label_dollar()(round(costar_latest$ask_rent))`, but the market has loosened: vacancy is now `r label_percent(accuracy = 0.1)(costar_latest$vac_pct)`, and rent growth has slowed sharply. The 2022 Framework also reported a net *loss* of renter households from 2016 to 2020 (with a COVID-era data caveat); the 2020–2024 ACS instead shows renter households growing across the region.
 :::
 
 ## Asking rents rose in every submarket, with the largest dollar gains outside Richmond city
@@ -195,7 +195,7 @@ The 2022 Framework flagged a regional average asking rent of `r label_dollar()(b
 ```{r}
 #| label: fig-submarket-rent
 #| fig-cap: "Asking rents rose in every submarket, with the largest dollar gains outside Richmond city"
-#| fig-alt: "Line charts of the average multifamily asking rent per unit in ten submarkets, quarterly from 2016 through mid-2026, in nominal dollars, in four panels by locality, with a dotted line marking 2022 Q1. Every line rises. In Richmond city, the West End reaches $1,863, Downtown $1,688, South Richmond $1,393, the East End $1,368, and Northside $1,256. In Henrico, Western Henrico reaches $1,675 and Eastern Henrico $1,325. In Chesterfield, Midlothian reaches $1,849 and the Chesterfield County submarket $1,640. Hanover County reaches $1,608."
+#| fig-alt: "Line charts of the average multifamily asking rent per unit in ten submarkets, quarterly from 2016 through mid-2026, in nominal dollars, in four panels by locality, with a dotted line marking 2022 Q2. Every line rises. In Richmond city, the West End reaches $1,863, Downtown $1,688, South Richmond $1,393, the East End $1,368, and Northside $1,256. In Henrico, Western Henrico reaches $1,675 and Eastern Henrico $1,325. In Chesterfield, Midlothian reaches $1,849 and the Chesterfield County submarket $1,640. Hanover County reaches $1,608."
 #| fig-width: 8
 #| fig-height: 6.5
 
@@ -239,7 +239,7 @@ ggplot(subm, aes(x = quarter, y = ask_rent, color = rank)) +
   geom_segment(data = tibble(y = seq(1000, 1750, 250)),
                aes(x = sub_d0, xend = sub_d1, y = y, yend = y),
                inherit.aes = FALSE, color = "grey90", linewidth = 0.3) +
-  geom_vline(xintercept = as.Date("2022-01-01"), linetype = "dotted", color = "grey50") +
+  geom_vline(xintercept = as.Date("2022-04-01"), linetype = "dotted", color = "grey50") +
   geom_line(linewidth = 1) +
   geom_richtext(
     data = sub_ends,
@@ -258,7 +258,7 @@ ggplot(subm, aes(x = quarter, y = ask_rent, color = rank)) +
     subtitle = paste0(
       "Average asking rent per unit, nominal dollars<br>",
       "Submarkets grouped by locality, 2016 to 2026 Q2<br>",
-      "Dotted line marks 2022 Q1"
+      "Dotted line marks 2022 Q2"
     ),
     caption = costar_cap(),
     x = NULL, y = NULL
@@ -275,57 +275,50 @@ In `r costar_latest$period`, asking rents ranged from `r label_dollar(accuracy =
 ## Since 2022, asking rents grew fastest in Hanover and Eastern Henrico
 
 ```{r}
-#| label: fig-submarket-growth
-#| fig-cap: "Since 2022, asking rents grew fastest in Hanover and Eastern Henrico"
-#| fig-alt: "Line charts of the change in average multifamily asking rent per unit since 2022 Q1 in ten submarkets, in four panels by locality, through 2026 Q2. Hanover County rose 21.7 percent and Eastern Henrico 19.6 percent. The West End rose 14.0 percent, the Chesterfield County submarket 13.9, South Richmond 13.1, Midlothian 11.0, Northside 9.7, Downtown 9.6, the East End 8.7, and Western Henrico 8.5 percent."
-#| fig-width: 8
-#| fig-height: 6.5
+#| label: tbl-submarket-growth
+#| tbl-cap: "Since 2022, asking rents grew fastest in Hanover and Eastern Henrico"
 
-sub_e0 <- as.Date("2022-01-01")
-sub22 <- subm |> filter(quarter >= sub_e0) |>
-  mutate(idx = ask_rent / ask_rent[quarter == sub_e0] * 100, .by = submarket)
-sub22_ends <- sub22 |> filter(quarter == sub_d1) |>
-  mutate(ly = space_labels(idx, 2.4), .by = locality)
+# Same-quarter comparison (2022 Q2 to 2026 Q2) so seasonality does not tilt the change.
+sub_q0 <- "2022 Q2"
+sub_q1 <- costar_latest$period
 
-ggplot(sub22, aes(x = quarter, y = idx, color = rank)) +
-  geom_segment(data = tibble(y = seq(105, 120, 5)),
-               aes(x = sub_e0, xend = sub_d1, y = y, yend = y),
-               inherit.aes = FALSE, color = "grey90", linewidth = 0.3) +
-  geom_segment(data = tibble(y = 100), aes(x = sub_e0, xend = sub_d1, y = y, yend = y),
-               inherit.aes = FALSE, color = "grey60", linewidth = 0.6) +
-  geom_line(linewidth = 1) +
-  geom_richtext(
-    data = sub22_ends,
-    aes(y = ly, label = paste0("**", sprintf("%.1f", idx - 100), "%** ", submarket)),
-    hjust = 0, nudge_x = 40, size = 3, fill = NA, label.color = NA,
-    label.padding = grid::unit(rep(0, 4), "pt"), show.legend = FALSE
-  ) +
-  facet_wrap(~locality, nrow = 2) +
-  scale_x_date(breaks = as.Date(paste0(2022:2026, "-01-01")), date_labels = "%Y",
-               expand = expansion(mult = c(0, 0.85))) +
-  scale_y_continuous(breaks = seq(100, 120, 5),
-                     labels = \(v) ifelse(v > 100, paste0("+", v - 100, "%"),
-                                          paste0(v - 100, "%"))) +
-  scale_color_manual(values = sub_cols) +
-  labs(
-    title = "Since 2022, asking rents grew fastest in Hanover and Eastern Henrico",
-    subtitle = paste0(
-      "Change in asking rent per unit since 2022 Q1<br>",
-      "Submarkets grouped by locality, nominal dollars"
+# One color per parent locality, so each locality's submarkets can be traced down the ranking.
+loc_cols <- c("Richmond city" = dblue, "Henrico" = lblue,
+              "Chesterfield" = green, "Hanover" = orange)
+
+sub_g <- costar_sub |>
+  filter(period %in% c(sub_q0, sub_q1)) |>
+  summarise(r0 = ask_rent[period == sub_q0], r1 = ask_rent[period == sub_q1],
+            .by = c(locality, submarket)) |>
+  mutate(g = r1 / r0 - 1, chg = round(r1) - round(r0)) |>
+  arrange(desc(g))
+
+reg_g <- costar_latest$ask_rent / costar_reg$ask_rent[costar_reg$period == sub_q0] - 1
+
+sub_g |>
+  mutate(
+    Submarket = paste0(
+      "<b>", submarket, "</b><br><span style='font-size:0.8em;font-weight:600;color:",
+      loc_cols[as.character(locality)], ";'>", locality, "</span>"
     ),
-    caption = costar_cap(),
-    x = NULL, y = NULL
-  ) +
-  theme_pha() +
-  theme(legend.position = "none", panel.grid.major.y = element_blank(),
-        strip.text = ggtext::element_markdown(hjust = 0))
+    r0f  = label_dollar(accuracy = 1)(r0),
+    r1f  = label_dollar(accuracy = 1)(r1),
+    chgf = label_dollar(accuracy = 1, style_positive = "plus")(chg),
+    gf   = paste0("<b>", label_percent(accuracy = 0.1, style_positive = "plus")(g), "</b>")
+  ) |>
+  select(Submarket, r0f, r1f, chgf, gf) |>
+  kbl(escape = FALSE, align = "lrrrr",
+      col.names = c("Submarket", paste(sub_q0, "rent"), paste(sub_q1, "rent"),
+                    "Change ($)", "Change (%)")) |>
+  kable_styling(c("condensed", "striped"), full_width = FALSE)
 
-sub_g <- sub22_ends |> mutate(g = idx / 100 - 1) |> arrange(desc(g))
 sg <- function(name) sub_g |> filter(submarket == name) |> pull(g)
 pct1 <- label_percent(accuracy = 0.1)
 ```
 
-Hanover County (`r pct1(sg("Hanover County"))`) and Eastern Henrico (`r pct1(sg("Eastern Henrico"))`) grew fastest from 2022 Q1 to `r costar_latest$period`. Western Henrico (`r pct1(sg("Western Henrico"))`) grew slowest of the ten. For comparison, the nine-locality regional average rose `r pct1(chg_since2022)` over the same period.
+`r costar_cap()` Average asking rent per unit, nominal dollars. Submarkets are listed in descending order of percent change, with the parent locality beneath each name.
+
+Hanover County (`r pct1(sg("Hanover County"))`) and Eastern Henrico (`r pct1(sg("Eastern Henrico"))`) grew fastest from `r sub_q0` to `r sub_q1`. Western Henrico (`r pct1(sg("Western Henrico"))`) grew slowest of the ten. For comparison, the nine-locality regional average rose `r pct1(reg_g)` over the same period.
 
 Within Richmond city, the West End (`r pct1(sg("West End"))`) and South Richmond (`r pct1(sg("South Richmond"))`) grew fastest, while Northside, Downtown, and the East End grew `r pct1(min(sub_g$g[sub_g$submarket %in% c("Northside", "Downtown", "East End")]))` to `r pct1(max(sub_g$g[sub_g$submarket %in% c("Northside", "Downtown", "East End")]))`. In Chesterfield, the Chesterfield County submarket (`r pct1(sg("Chesterfield County"))`) outpaced Midlothian (`r pct1(sg("Midlothian"))`).
 
