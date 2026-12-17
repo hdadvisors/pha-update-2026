@@ -4,10 +4,10 @@
      starter-home gap (renters who could buy), and minimum income for homeownership by
      price/size/type vs household income profiles. Theme-based takeaway H2s; static ggplot
      only; fig-alt throughout.
-     Sections 1-2 read data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R): the at-or-below-50%-AMI
+     Section 1 reads data/pums_gap_sheet.rds (r/pums/pums_gap_sheet.R): the at-or-below-50%-AMI
      decomposition printed on the Richmond, Henrico, and Chesterfield fact sheets, plus their
      sum as the three-locality total. Keep vocabulary and counts identical to the sheets.
-     Sections 3-4 built from MLS + FRED + ACS + CHAS + HUD income limits (r/gaps.R,
+     Sections 2-3 built from MLS + FRED + ACS + CHAS + HUD income limits (r/gaps.R,
      r/affordcalc.R, r/hud_ami.R). -->
 
 ```{r}
@@ -52,61 +52,180 @@ This section quantifies the region's housing shortfall three ways: the rental ho
 ::: {.callout-note}
 ## Data caveat
 
-The first two parts below draw on PUMS microdata and cover Richmond city, Henrico, and Chesterfield, referred to here as the three-locality group. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of those estimates. The later parts use all four core localities.
+The first part below draws on PUMS microdata and covers Richmond city, Henrico, and Chesterfield, referred to here as the three-locality group. Hanover cannot be separated from neighboring areas in PUMS, so it is not part of that estimate. The later parts use all four core localities.
 :::
 
 ## Most renters with very low incomes don't have an affordable home
 
 ```{r}
-#| label: fig-need-split
-#| fig-cap: "Across the three localities, only about half of the homes very low-income renters need are occupied by very low-income renters"
-#| fig-alt: "Horizontal bars for Richmond city, Henrico, Chesterfield, and the three-locality total, each showing the affordable homes needed by renters at or below 50 percent AMI split into three parts. Richmond city needs 25,091: 14,928 are occupied by renters below 50 percent AMI, 6,634 by higher-income earners, and 3,529 are needed but not built. Henrico needs 17,715: 7,851, 4,565, and 5,299. Chesterfield needs 11,003: 4,510, 3,859, and 2,634. Across the three localities, 53,809 homes are needed: 27,289 occupied by renters below 50 percent AMI, 15,058 by higher-income earners, and 11,462 needed but not built."
+#| label: fig-gap-flow
+#| fig-cap: "Five in six very low-income renters in Richmond, Henrico, and Chesterfield need an affordable home, or help affording the one they are in"
+#| fig-alt: "Flow chart in four tiers showing demand, supply, and availability of rentals affordable at 50 percent AMI in Richmond, Henrico, and Chesterfield. Current demand: 53,809 renter households with incomes at 50 percent AMI or below. Current supply of affordable rentals: 27,289 homes are occupied by renters with incomes below 50 percent AMI, 15,058 are occupied by renters with incomes above 50 percent AMI, and 11,462 additional units are needed but not built. How it plays out: 8,620 households pay affordable rents, 18,669 are cost-burdened because their unit is priced for the higher end of earners below 50 percent AMI, and 26,520 are cost-burdened because there are not enough rentals affordable below 50 percent AMI. The gap: 45,189 very low-income renters need an affordable home, or help affording the one they are in."
+#| fig-width: 8
+#| fig-asp: 0.8
 
-comp_lv <- c("Occupied by renters below 50% AMI", "Occupied by higher-income earners", "Needed but not built")
+# Print fact-sheet colors, used only for the two gap figures
+pdf_red <- "#e76f52"; pdf_blue <- "#3990b1"; pdf_green <- "#42a18d"; pdf_orange <- "#f78f49"
+pdf_ink <- "#111f27"; pdf_grey <- "#d9d9d9"; pdf_tier <- "#a4a6a7"
+gap_font <- theme_pha()$text$family
+num <- function(x) label_comma()(round(x))
 
-need_plot <- sheet |>
-  transmute(
-    locality = short_name, need,
-    !!comp_lv[1] := occupied_below,
-    !!comp_lv[2] := occupied_higher,
-    !!comp_lv[3] := not_built
-  ) |>
-  pivot_longer(-c(locality, need), names_to = "component", values_to = "n") |>
-  mutate(component = factor(component, levels = comp_lv)) |>
-  arrange(locality, component) |>
-  mutate(share = n / need, y = 5 - as.integer(locality)) |>
-  mutate(xmax = cumsum(share), .by = locality) |>
-  mutate(xmin = xmax - share, xmid = (xmin + xmax) / 2)
+need <- sp(core, "need")
+x_pay <- sp(core, "pay_affordable")
+x_below <- sp(core, "occupied_below")
+x_higher <- x_below + sp(core, "occupied_higher")
+pad <- 0.004 * need # gap between boxes
+half <- 0.46        # half the box height
+
+# Edit box text here: <br> breaks a line, **bold** works, text does not wrap on its own.
+# Box widths and numbers come from the data.
+boxes <- tribble(
+  ~x0,      ~x1,      ~y, ~fill,                   ~outline, ~ink,       ~label,
+  0,        need,     6,  alpha(pdf_blue, 0.25),   NA,       pdf_blue,   "renter households with incomes<br>50% AMI or below",
+  0,        x_below,  4,  alpha(pdf_green, 0.25),  NA,       pdf_green,  "homes occupied by renters<br>with incomes **below** 50% AMI",
+  x_below,  x_higher, 4,  alpha(pdf_orange, 0.80), NA,       "white",    "homes occupied by renters<br>with incomes **above** 50% AMI",
+  x_higher, need,     4,  "white",                 pdf_red,  pdf_red,    "additional units<br>needed but not built",
+  0,        x_pay,    2,  alpha(pdf_green, 0.75),  NA,       "white",    "households pay<br>affordable rents",
+  x_pay,    x_below,  2,  pdf_red,                 NA,       "white",    "**cost-burdened** because their unit is priced<br>for higher end of earners below 50% AMI",
+  x_below,  need,     2,  pdf_red,                 NA,       "white",    "**cost-burdened** because there are not enough<br>rentals affordable below 50% AMI"
+) |>
+  mutate(value = num(x1 - x0), mid = (x0 + x1) / 2)
+
+tiers <- tibble(
+  y = c(6.66, 5, 3, 0.83),
+  label = c("CURRENT DEMAND", "CURRENT SUPPLY OF\nAFFORDABLE RENTALS", "HOW IT PLAYS OUT", "THE GAP")
+)
+
+# ggplot2 has no rounded rectangle, so each box is a grid grob placed in data units
+round_box <- function(x0, x1, y, fill, outline, ...) {
+  annotation_custom(
+    grid::roundrectGrob(
+      r = unit(5, "pt"),
+      gp = grid::gpar(fill = fill, col = outline, lty = "dashed", lwd = 2)
+    ),
+    xmin = x0 + pad, xmax = x1 - pad, ymin = y - half, ymax = y + half
+  )
+}
+
+# Connector with rounded elbows between two boxes (row numbers in `boxes`)
+elbow <- function(from, to, id) {
+  xa <- boxes$mid[from]; xb <- boxes$mid[to]; y <- boxes$y[to]
+  turn <- y + 0.78
+  rx <- 0.009 * need * sign(xb - xa); ry <- 0.09
+  t <- seq(0, pi / 2, length.out = 8)
+  tibble(
+    id,
+    x = c(xa, xa + rx * (1 - cos(t)), xb - rx * (1 - sin(t)), xb),
+    y = c(y + 2 - half, turn + ry * (1 - sin(t)), turn - ry * (1 - cos(t)), y + half + 0.04)
+  )
+}
+links <- tibble(from = c(1, 1, 1, 2, 2, 3, 4), to = c(2, 3, 4, 5, 6, 7, 7)) |>
+  mutate(id = row_number()) |>
+  pmap(elbow) |>
+  list_rbind()
 
 ggplot() +
-  geom_rect(data = filter(need_plot, component != comp_lv[3]),
-            aes(xmin = xmin, xmax = xmax, ymin = y - 0.34, ymax = y + 0.34, fill = component)) +
-  geom_rect(data = filter(need_plot, component == comp_lv[3]),
-            aes(xmin = xmin, xmax = xmax, ymin = y - 0.34, ymax = y + 0.34),
-            fill = alpha(red, 0.12), color = red, linetype = "dashed", linewidth = 0.6) +
-  geom_text(data = need_plot, aes(x = xmid, y = y, label = label_comma()(n),
-                                  color = component == comp_lv[3]), size = 3.4) +
-  scale_color_manual(values = c(`TRUE` = red, `FALSE` = "white"), guide = "none") +
-  scale_fill_manual(values = setNames(c(green, orange), comp_lv[1:2]), guide = "none") +
-  scale_y_continuous(breaks = 4:1, labels = loc_order, expand = expansion(add = 0.4)) +
-  scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.01))) +
+  pmap(boxes, round_box) +
+  geom_path(data = links, aes(x, y, group = id), color = pdf_grey, linewidth = 0.9,
+            linejoin = "round", lineend = "round",
+            arrow = arrow(length = unit(5, "pt"), angle = 40)) +
+  geom_text(data = boxes, aes(x0 + 3.2 * pad, y + half - 0.12, label = value, color = I(ink)),
+            hjust = 0, vjust = 1, size = 5, fontface = "bold", family = gap_font) +
+  ggtext::geom_richtext(data = boxes, aes(x0 + 3.2 * pad, y + half - 0.42, label = label, color = I(ink)),
+                        hjust = 0, vjust = 1, size = 3.1, lineheight = 1.1, family = gap_font,
+                        fill = NA, label.color = NA, label.padding = unit(0, "pt")) +
+  geom_text(data = tiers, aes(pad, y, label = label), color = pdf_tier,
+            hjust = 0, size = 3, fontface = "bold", family = gap_font) +
+  annotate("path", x = c(x_pay + pad, x_pay + pad, need - pad, need - pad), y = c(1.43, 1.3, 1.3, 1.43),
+           color = pdf_red, linewidth = 0.8, linejoin = "round", lineend = "round") +
+  annotate("text", x = x_pay + 3.2 * pad, y = 0.83, label = num(sp(core, "gap")), color = pdf_red,
+           hjust = 0, size = 8, fontface = "bold", family = gap_font) +
+  annotate("text", x = x_pay + 0.165 * need, y = 0.83, color = pdf_ink, hjust = 0, size = 4, family = gap_font, lineheight = 1,
+           label = "very low-income renters who need an affordable home,\nor help affording the one they\u2019re in") +
+  coord_cartesian(xlim = c(0, need), ylim = c(0.45, 6.8), expand = FALSE, clip = "off") +
   labs(
-    title = "Only about half of the homes needed are occupied by very low-income renters",
-    subtitle = paste0(
-      "Homes needed by renters at or below 50% AMI<br>",
-      "<span style='color:", green, "'>**Renters below 50% AMI**</span>, <span style='color:", orange,
-      "'>**higher-income**</span>, <span style='color:", red, "'>**not built**</span>"
+    title = "Most renters with very low incomes don't have an affordable home",
+    subtitle = "Demand, supply, and availability of homes with rents affordable at 50% AMI<br>in Richmond, Henrico, and Chesterfield",
+    caption = paste0(
+      pums_cap(), "<br>**Note:** Households paying affordable rents include ",
+      num(sp(core, "zero_income")), " with zero or negative income."
     ),
+    x = NULL, y = NULL
+  ) +
+  theme_pha() +
+  theme(
+    axis.text = element_blank(),
+    panel.grid.major.x = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+Five in six very low-income renters in Richmond, Henrico, and Chesterfield are in the gap. Of the `r num(need)` renters at or below 50% AMI, `r num(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) are cost-burdened and need an affordable home, or help affording the one they are in.
+
+The gap has two parts. For `r num(sp(core, "burdened_mismatch"))` renters, the unit is priced for the higher end of earners below 50% AMI, which is more than they can afford. Another `r num(sp(core, "burdened_shortage"))` are cost-burdened because there are not enough apartments affordable below 50% AMI. Only `r num(x_pay)` households pay affordable rents, and that count includes `r num(sp(core, "zero_income"))` with zero or negative income, for whom cost burden cannot be calculated.
+
+```{r}
+#| label: fig-gap-locality
+#| fig-cap: "The gap is largest in Richmond by count and in Chesterfield by share"
+#| fig-alt: "Horizontal 100 percent stacked bars showing how renters at or below 50 percent AMI fare, with the gap total at right. Across the three localities, 16 percent pay affordable rents, 35 percent are cost-burdened because their unit is priced for higher earners below 50 percent AMI, and 49 percent are cost-burdened because there are not enough affordable apartments, for a gap of 45,189 or 84 percent. Richmond: 19, 40, and 41 percent, a gap of 20,210 or 81 percent. Henrico: 14, 30, and 56 percent, a gap of 15,246 or 86 percent. Chesterfield: 12, 29, and 59 percent, a gap of 9,733 or 88 percent."
+#| fig-width: 8
+#| fig-asp: 0.55
+
+loc_rows <- c("Three-locality total", "Richmond", "Henrico", "Chesterfield")
+
+# Edit column headers here. \n breaks a line.
+out_cols <- tribble(
+  ~outcome,            ~header,                                 ~fill,
+  "pay_affordable",    "Pay\naffordable rents",                 alpha(pdf_green, 0.75),
+  "burdened_mismatch", "Cost-burdened: unit priced\nfor higher end", pdf_red,
+  "burdened_shortage", "Cost-burdened: not enough\naffordable apartments", pdf_red
+)
+
+loc_plot <- sheet |>
+  select(short_name, need, gap, all_of(out_cols$outcome)) |>
+  pivot_longer(all_of(out_cols$outcome), names_to = "outcome", values_to = "n") |>
+  left_join(out_cols, join_by(outcome)) |>
+  mutate(share = n / need, y = 5 - match(short_name, loc_rows)) |>
+  mutate(xmax = cumsum(share), .by = short_name) |>
+  mutate(xmin = xmax - share, xmid = (xmin + xmax) / 2)
+
+loc_gap <- distinct(loc_plot, short_name, y, gap, need)
+
+ggplot(loc_plot) +
+  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = y - 0.34, ymax = y + 0.34, fill = I(fill)),
+            color = "white", linewidth = 1) +
+  geom_text(aes(xmid, y, label = paste0(label_percent(accuracy = 1)(share), "\n", num(n))),
+            color = "white", size = 3.3, lineheight = 0.95, family = gap_font) +
+  geom_text(data = filter(loc_plot, short_name == loc_rows[1]), aes(xmin + 0.005, 4.45, label = header),
+            color = pdf_ink, hjust = 0, vjust = 0, size = 3, lineheight = 0.95, family = gap_font) +
+  annotate("text", x = 1.02, y = 4.45, label = "The gap", color = pdf_red,
+           hjust = 0, vjust = 0, size = 3, fontface = "bold", family = gap_font) +
+  geom_text(data = loc_gap, aes(1.02, y + 0.1, label = num(gap)),
+            color = pdf_red, hjust = 0, size = 4.6, fontface = "bold", family = gap_font) +
+  geom_text(data = loc_gap, aes(1.02, y - 0.2, label = label_percent(accuracy = 1)(gap / need)),
+            color = pdf_red, hjust = 0, size = 3.3, family = gap_font) +
+  scale_x_continuous(limits = c(0, 1.14), expand = expansion(0)) +
+  scale_y_continuous(breaks = 4:1, labels = loc_rows, limits = c(0.6, 4.95), expand = expansion(0)) +
+  labs(
+    title = "Richmond has the largest gap, Chesterfield the highest share",
+    subtitle = "Renters at or below 50% AMI, by housing outcome",
     caption = pums_cap(),
     x = NULL, y = NULL
   ) +
   theme_pha() +
-  add_zero_line("x")
+  theme(
+    axis.text.x = element_blank(),
+    panel.grid.major.x = element_blank(), panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
 ```
 
-The three localities need `r label_comma()(sp(core, "need"))` affordable homes for renters earning 50% AMI or below. Of those renters, `r label_comma()(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) need an affordable home or help affording the one they are in, which also makes them housing cost-burdened. In each of the three localities, between `r label_percent(accuracy = 1)(min(gap_share$burden_share[gap_share$short_name %in% locs3]))` and `r label_percent(accuracy = 1)(max(gap_share$burden_share[gap_share$short_name %in% locs3]))` of very low-income renters are cost-burdened.
+Richmond has the largest gap, at `r num(sp("Richmond", "gap"))` renters. Chesterfield has the highest share, with `r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == "Chesterfield"])` of very low-income renters in the gap, compared with `r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == "Henrico"])` in Henrico and `r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == "Richmond"])` in Richmond. In Henrico and Chesterfield, the lack of affordable apartments accounts for most of the gap. In Richmond, the two parts are nearly equal.
 
-Supply falls short in two ways. Only `r label_comma()(sp(core, "occupied_below"))` of the homes needed are occupied by renters below 50% AMI. Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))` units that would be affordable to renters below 50% AMI, and `r label_comma()(sp(core, "not_built"))` more units are needed but not built.
+The shortage includes homes that exist but are not available to very low-income renters. Higher-income earners occupy `r num(sp(core, "occupied_higher"))` of the `r num(sp(core, "affordable"))` homes affordable at 50% AMI (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core])`), and `r num(sp(core, "not_built"))` additional units are needed but not built.
+
+::: {.callout-note collapse="true"}
+## Full gap figures by locality
 
 ```{r}
 #| label: tbl-gap-sheet
@@ -142,49 +261,7 @@ gap_tbl |>
 
 `r pums_cap()`
 
-## Higher-income households occupy many of the homes very low-income renters need
-
-```{r}
-#| label: fig-higher-income
-#| fig-cap: "Higher-income earners occupy over a third of the homes affordable at 50 percent AMI"
-#| fig-alt: "Horizontal 100 percent stacked bars showing who occupies the homes affordable to renters at or below 50 percent AMI. Higher-income earners occupy about 31 percent in Richmond city, 37 percent in Henrico, 46 percent in Chesterfield, and 36 percent across the three localities. The remainder is occupied by renters below 50 percent AMI."
-
-hi_plot <- sheet |>
-  transmute(locality = short_name,
-            `Renters below 50% AMI` = occupied_below,
-            `Higher-income earners` = occupied_higher) |>
-  pivot_longer(-locality, names_to = "occupant", values_to = "n") |>
-  mutate(share = n / sum(n), .by = locality) |>
-  mutate(
-    occupant = factor(occupant, levels = c("Renters below 50% AMI", "Higher-income earners")),
-    locality = fct_rev(locality)
-  )
-
-ggplot(hi_plot, aes(x = share, y = locality, fill = occupant)) +
-  geom_col(width = 0.7, position = position_stack(reverse = TRUE)) +
-  geom_text(aes(label = label_percent(accuracy = 1)(share)),
-            position = position_stack(vjust = 0.5, reverse = TRUE), size = 3.4, color = "white") +
-  scale_fill_manual(values = c("Renters below 50% AMI" = green, "Higher-income earners" = orange), guide = "none") +
-  scale_x_continuous(labels = label_percent(), expand = expansion(mult = c(0, 0.01))) +
-  labs(
-    title = paste0("Higher-income earners occupy ",
-                   label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core]),
-                   " of the homes affordable at 50% AMI"),
-    subtitle = paste0(
-      "Occupants of homes affordable at or below 50% AMI<br>",
-      "<span style='color:", green, "'>**Renters below 50% AMI**</span> and <span style='color:", orange,
-      "'>**higher-income earners**</span>"
-    ),
-    caption = pums_cap(),
-    x = NULL, y = NULL
-  ) +
-  theme_pha() +
-  add_zero_line("x")
-```
-
-Higher-income earners occupy `r label_comma()(sp(core, "occupied_higher"))` of the `r label_comma()(sp(core, "occupied_below") + sp(core, "occupied_higher"))` homes affordable to renters at or below 50% AMI across the three localities, or `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core])`. The share is highest in Chesterfield (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Chesterfield"])`) and lowest in Richmond city (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Richmond"])`), with Henrico at `r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == "Henrico"])`.
-
-Beyond those homes, `r label_comma()(sp(core, "not_built"))` additional units are needed but not built. That is `r label_percent(accuracy = 1)(sp(core, "not_built") / sp(core, "need"))` of the three-locality need.
+:::
 
 ## Starter homes out of reach for most renters
 
@@ -299,5 +376,5 @@ Condominiums are the most attainable entry point by structure type. Single-famil
 
 <!-- Today's entry-level home price is `r label_dollar()(round(entry_all$price,-2))` — more than double — while the income needed to buy it, `r label_dollar()(round(entry_all$income_needed,-2))`, sits well above what most of those same occupations pay. -->
 
-<!-- The 2022 Framework also put the region's affordable-and-available rental gap at `r label_comma()(base_gap80)` units at 80 percent AMI and `r label_comma()(base_gap30)` units at 30 percent AMI. A comparable current-cycle figure awaits the PUMS-based rebuild of sections 1-2 above; it is not estimated here. -->
+<!-- The 2022 Framework also put the region's affordable-and-available rental gap at `r label_comma()(base_gap80)` units at 80 percent AMI and `r label_comma()(base_gap30)` units at 30 percent AMI. A comparable current-cycle figure awaits the PUMS-based rebuild of section 1 above; it is not estimated here. -->
 <!-- ::: -->

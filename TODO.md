@@ -31,8 +31,8 @@ What's left to finish the report. Start every session here. See [LOG.md](LOG.md)
 
 ## Chapter gaps
 
-- [x] `gaps.qmd` sections 1-2 — built 2026-12-09 on the fact-sheet decomposition (`r/pums/pums_gap_sheet.R` → `data/pums_gap_sheet.rds`; matches all 24 printed components for Richmond, Henrico, Chesterfield). Rendered and checked with `quarto render gaps.qmd`. Sections 3-4 still carry the old kbl/preliminary draft.
-- [ ] Confirm the fact sheets' residual-identity assumption (every not-burdened renter at or below 50% AMI sits inside the available set) before reusing the wording for other localities — see LOG.md 2026-12-09.
+- [x] `gaps.qmd` sections 1-2 — built 2026-12-09 on the fact-sheet decomposition (`r/pums/pums_gap_sheet.R` → `data/pums_gap_sheet.rds`; matches all 24 printed components for Richmond, Henrico, Chesterfield). Rendered and checked with `quarto render gaps.qmd`. Rebuilt 2026-12-17 as one section around a flow chart. The two homeownership sections still carry the old kbl/preliminary draft.
+- [x] (Tested 2026-12-17: holds within about 2% for the three-locality total; see METHODOLOGY.md.) Confirm the fact sheets' residual-identity assumption (every not-burdened renter at or below 50% AMI sits inside the available set) before reusing the wording for other localities — see LOG.md 2026-12-09.
 - [ ] `ownership.qmd` — "Sales inventory and months of supply" callout, depends on an active-listings source.
 - [x] `rental.qmd` — submarket asking-rent figures built 2026-12-14 (`r/costar_submarkets.R` → `data/costar_submarkets.rds`): rent levels by locality panel (figure), and change since 2022 Q2 (table, `tbl-submarket-growth`, rows colored by parent locality). Not yet rendered in the book.
 - [ ] CLAUDE.md says `costar_*`/`mls_*` exports stay private per `.gitignore`, but `.gitignore` now commits all of `data/` and `data-out/` (commit a9b4bb5). The repo is public, so `data-out/costar_*.csv` would publish CoStar data on push. Decide before pushing: restore the ignore rule or accept the exposure.
@@ -48,7 +48,8 @@ Label, wording, and caveat fixes landed 2026-12-15 (see LOG.md). What remains ne
 - [ ] Ownership: sentence on property-tax and wealth effects of home values; confirm which localities the MLS "regional median sale price" covers (PHA summary file) and say so in the text.
 - [ ] Early-2027 MLS refresh: rerun `r/mls_stats.R` then `r/own_income_needed.R` to add complete-year 2026 to the income-to-buy figure (it appears automatically; update the chart axis note, "Since 2022" callout, and `mls_cap`/alt text if figures change). Decide whether local summaries move from June 2026 to annual 2026.
 - [ ] Rental: assisted units by locality graphic (`data/assisted_universe.rds` now carries `geoid` and `program_group`, so this is a plot away). The LIHTC affordability-lapse sentence is resolved: the end-date caveat now sits in the "About the LIHTC data" callout.
-- [ ] Gaps: Table 4.1 as a fact-sheet-style graphic; reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); decide whether the italic note under `fig-starter-gap` stays.
+- [x] Gaps: Table 4.1 as a fact-sheet-style graphic. Landed 2026-12-17 as `fig-gap-flow`, with `fig-gap-locality`; the table is now collapsed.
+- [ ] Gaps: reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); decide whether the italic note under `fig-starter-gap` stays.
 - [ ] Burden: explain why FMR rather than CoStar rent in the wage chart; add a Summary callout to every regional chapter.
 - [ ] Local Richmond: say whether the assisted-unit count includes LIHTC; add 2-year asking-rent change to Table 14.3.
 

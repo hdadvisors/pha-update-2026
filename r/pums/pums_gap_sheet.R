@@ -4,7 +4,8 @@
 #         city), plus a core-3 total. One row per locality, one column per fact-sheet
 #         component, so gaps.qmd and the local pages read the same numbers the sheets print.
 # Source: data/pums_gap.rds, data/pums_gap_occupancy.rds (r/pums/pums_gap.R),
-#         data/pums_ami_bands.rds (r/pums/pums_ami.R). Cached .rds only; no API call.
+#         data/pums_ami_bands.rds, data/pums_ami.rds (r/pums/pums_ami.R). Cached .rds only;
+#         no API call.
 # Method: The sheet's figures are recombinations of existing outputs, not a new estimate.
 #           need                 = renter households at or below 50% AMI   (pums_gap)
 #           affordable           = rental units affordable at 50% AMI      (pums_gap)
@@ -16,6 +17,9 @@
 #           gap                  = need - pay_affordable
 #           burdened_mismatch    = occupied_below - pay_affordable
 #           burdened_shortage    = gap - burdened_mismatch  (= need - occupied_below)
+#           zero_income          = cash renters in pay_affordable whose income is zero or
+#                                  negative, so no cost burden is computable (pums_ami);
+#                                  a subset for the chart note, not a separate component
 #         Supply components (occupied_below + occupied_higher + not_built) sum to need.
 #         pums_ami_bands folds no-cash-rent renters into "not burdened" and counts them in
 #         its renter total; pums_gap excludes them from both sides. The difference
@@ -28,7 +32,8 @@ library(tidyverse)
 source("_common.R") # export_csv()
 
 stopifnot(file.exists(
-  "data/pums_gap.rds", "data/pums_gap_occupancy.rds", "data/pums_ami_bands.rds"
+  "data/pums_gap.rds", "data/pums_gap_occupancy.rds", "data/pums_ami_bands.rds",
+  "data/pums_ami.rds"
 ))
 
 reg <- "Richmond region (core-3 PUMAs)"
@@ -61,11 +66,19 @@ cb_part <- pums_bands |>
     .by = locality
   )
 
+# Zero or negative income: cost_burden is NA, which pums_ami.R folds into "not burdened"
+zero_part <- read_rds("data/pums_ami.rds") |>
+  filter(core3, tenure == "Renter", tenure_detail != "Renter, no cash rent",
+         ami_band %in% low_bands, is.na(cost_burden)) |>
+  summarise(zero_income = sum(WGTP), .by = locality) |>
+  mutate(locality = as.character(locality))
+
 ## 4. Locality rows, then the core-3 total ----
 sheet_loc <- gap_part |>
   filter(locality %in% locs) |>
   left_join(occ_part, join_by(locality)) |>
   left_join(cb_part, join_by(locality)) |>
+  left_join(zero_part, join_by(locality)) |>
   mutate(
     no_cash_rent = bands_renters - need,
     pay_affordable = not_burdened - no_cash_rent,
@@ -76,7 +89,7 @@ sheet_loc <- gap_part |>
   ) |>
   select(locality, need, occupied_below, occupied_higher, not_built,
          pay_affordable, burdened_mismatch, burdened_shortage, gap,
-         affordable, shortage, no_cash_rent)
+         affordable, shortage, no_cash_rent, zero_income)
 
 sheet_region <- sheet_loc |>
   summarise(across(-locality, sum)) |>
@@ -115,6 +128,8 @@ stopifnot(
   all(abs(d$pay_affordable + d$burdened_mismatch - d$occupied_below) < 1e-6),
   # gap = the two burdened components
   all(abs(d$burdened_mismatch + d$burdened_shortage - d$gap) < 1e-6),
+  # zero-income renters are a subset of those paying affordable rents
+  all(d$zero_income > 0 & d$zero_income < d$pay_affordable),
   # the shortage component is the pums_gap shortage
   all(abs(d$burdened_shortage - d$shortage) < 1e-6)
 )
