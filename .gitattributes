@@ -1,0 +1,4 @@
+# Quarto writes LF. Without this, core.autocrlf=true on Windows flags unchanged
+# rendered files as modified after every render.
+docs/**    text=auto eol=lf
+_freeze/** text=auto eol=lf

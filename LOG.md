@@ -5,6 +5,10 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (chore: line endings in rendered folders, unused figure)
+
+**What changed.** New `.gitattributes` keeps LF line endings in `docs/` and `_freeze/`, so a render no longer leaves unchanged files flagged as modified on Windows. Removed `fig-submarket-growth-1.png` from `_freeze/rental/` and `docs/`; the rental chapter replaced that figure with `tbl-submarket-growth`, but Quarto kept copying the frozen image back into `docs/`. No code, data, or text changed, and no 2022 percentage changes.
+
 ## 2026-12-17 (gaps.qmd: rental gap rebuilt as a fact-sheet flow chart)
 
 **What changed.** The first two sections of `gaps.qmd` are now one. `fig-gap-flow` follows the print sheets' flow (demand, supply, how it plays out, the gap; labels reworded by Jonathan, so they differ from the sheets) with three-locality totals, in the sheets' colors with rounded boxes drawn by `grid::roundrectGrob()` (no new package). `fig-gap-locality` compares the outcomes across Richmond, Henrico, and Chesterfield. `fig-need-split`, `fig-higher-income`, and the higher-income H2 are gone; higher-income occupancy is one paragraph. `tbl-gap-sheet` moved into a collapsed callout. `r/pums/pums_gap_sheet.R` gained a `zero_income` column; all 24 printed components still match.
