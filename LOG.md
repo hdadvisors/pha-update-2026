@@ -5,6 +5,10 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (burden.qmd: key takeaways, footnote removal)
+
+**What changed.** Removed the redundant "No official unsheltered count" footnote under the PIT narrative, since the on-plot label and the January 2026 paragraph cover it. Replaced the closing "Summary" callout with a "Key takeaways" bullet list at the top of the chapter, following the local-page pattern (`## Key takeaways`, four bullets, live inline scalars). Single-chapter render of `burden.qmd` ran clean; rendered values: renter burden 52% in 2020-24 vs 50% in 2015-19, owner burden 20%, 86% of renters below 30% AMI burdened, 8 of 10 occupations below the two-bedroom FMR income, evictions within 4% of 2019, homeless students up 89%. No 2022 percentage changes this session.
+
 ## 2026-12-17 (burden.qmd: PIT figure and narrative revision)
 
 **What changed.** `fig-pit-trend` is now one chronological axis (Jan 2020 through July 2026, labels like "Jan 2020" and "July 2025") instead of January/July facets, with a one-line title and subtitle. The January 2026 bar is faded with a dashed outline on three sides, so it never overlaps the zero line, and carries the label "No unsheltered count due to weather" at y = 725. The asterisk is gone from the bar label. The three paragraphs under the figure were rewritten to follow the plot: the January 2020-2025 trend, the January 2026 caveat (Homeward: extreme winter weather prevented an official unsheltered count; 363 in year-round shelters and 255 in seasonal and overflow shelters, who "would likely have been unsheltered"), then the July counts. The alt text was rewritten for the single-axis layout. Single-chapter render of `burden.qmd` ran clean.

@@ -243,6 +243,13 @@ loc_pal <- c("Richmond city" = unname(pha_color("Orange Deep")), "Chesterfield" 
              "Henrico" = unname(pha_color("Blue")), "Hanover" = unname(pha_color("Teal")))
 ```
 
+## Key takeaways
+
+- **Renter burden is rising while owner burden falls.** Renter cost burden in the core localities is `r label_percent(accuracy = 1)(renter_burd_2024)` in 2020–24, up from `r label_percent(accuracy = 1)(renter_sh_2019)` in 2015–19. Owner burden fell to `r label_percent(accuracy = 1)(owner_burd_2024)`.
+- **Burden concentrates among the lowest-income and Black and Hispanic households.** `r label_percent(accuracy = 1)(chas_low_renter)` of renters below 30% AMI are cost-burdened. Black and Hispanic renters are burdened at `r label_percent(accuracy = 1)(rb("Renter", "Black"))` and `r label_percent(accuracy = 1)(rb("Renter", "Hispanic"))`, against `r label_percent(accuracy = 1)(rb("Renter", "White"))` for White renters.
+- **Typical wages fall short of rent.** The median wage is below the income a two-bedroom Fair Market Rent requires in `r occ_n_below` of the ten largest occupations in the Richmond region.
+- **Instability indicators remain elevated.** Eviction filings in the Richmond region are within `r label_percent(accuracy = 1)(abs(evict_reg_2025 - evict_reg_2019) / evict_reg_2019)` of 2019 levels, and homeless student counts are up `r label_percent(accuracy = 1)((vdoe_reg_2025 - vdoe_reg_2021) / vdoe_reg_2021)` since 2020–21. The January 2026 point-in-time count is sheltered only and not comparable with earlier years.
+
 ## Renter cost burden is climbing again since 2019
 
 ```{r}
@@ -604,8 +611,6 @@ The January 2026 count of `r label_comma()(pit_jan_2026)` is shown faded in the 
 
 The July counts were `r label_comma()(pit_jul_2024)` in 2024, `r label_comma()(pit_jul_2025)` in 2025, and `r label_comma()(pit_jul_2026)` in 2026. Unsheltered persons rose from `r label_comma()(pit_unsh_jul_2024)` in 2024 to `r label_comma()(pit_unsh_jul_2025)` in 2025, then fell `r label_percent(accuracy = 1)(abs(pit_unsh_jul_2026 - pit_unsh_jul_2025) / pit_unsh_jul_2025)` to `r label_comma()(pit_unsh_jul_2026)` in 2026. Sheltered persons were `r label_percent(accuracy = 1)(min(pit_sh_jul))` to `r label_percent(accuracy = 1)(max(pit_sh_jul))` of the July counts, well below the January share. The July count is a supplemental regional count and is not directly comparable with the January count.
 
-\* No official unsheltered count was conducted in January 2026; the bar shows sheltered persons only.
-
 ::: {.callout-important}
 ## Since 2022
 The 2022 Framework flagged the COVID-era jump in the point-in-time count from `r label_comma()(base_pit_2019)` in 2019 to `r label_comma()(base_pit_2021)` in 2021 (+`r label_percent(accuracy = 1)((base_pit_2021 - base_pit_2019) / base_pit_2019)`). This update finds the January count has since eased but not returned to baseline: `r label_comma()(pit_jan_2025)` in 2025 remains `r label_percent(accuracy = 1)((pit_jan_2025 - base_pit_2019) / base_pit_2019)` above 2019. The January 2026 count of `r label_comma()(pit_jan_2026)` had no unsheltered count and is not comparable.
@@ -647,10 +652,4 @@ Henrico's count more than doubled, from `r label_comma()(vdoe_henrico_2021)` to 
 ::: {.callout-important}
 ## Since 2022
 The 2022 Framework found Richmond Public Schools' homeless student count had fallen `r abs(base_student_chg)` percent from 2017-18 to 2019-20, a pre-pandemic decline. This update finds the opposite direction since the pandemic: Richmond's count climbed `r label_percent(accuracy = 1)((vdoe_rich_2025 - vdoe_rich_2021) / vdoe_rich_2021)` from 2020-21 to 2024-25, reaching `r label_comma()(vdoe_rich_2025)` students. **Caveat:** the two periods are not directly comparable — the 2022 figure covers a pre-pandemic two-year window, while this update covers five post-pandemic school years.
-:::
-
-## Summary
-
-::: {.callout-note title="Summary"}
-Renter cost burden stands at `r label_percent(accuracy = 1)(renter_burd_2024)` in 2020–24, up from `r label_percent(accuracy = 1)(renter_sh_2019)` in 2015–19, while owner burden has kept falling to `r label_percent(accuracy = 1)(owner_burd_2024)`. Burden concentrates among the lowest-income households, where `r label_percent(accuracy = 1)(chas_low_renter)` of renters below 30% AMI are burdened, and it falls harder on Black and Hispanic households (`r label_percent(accuracy = 1)(rb("Renter", "Black"))` and `r label_percent(accuracy = 1)(rb("Renter", "Hispanic"))` of renters) than on White households (`r label_percent(accuracy = 1)(rb("Renter", "White"))`). The median wage falls below the income a two-bedroom Fair Market Rent requires in `r occ_n_below` of the ten largest occupations. Eviction filings have returned to within `r label_percent(accuracy = 1)(abs(evict_reg_2025 - evict_reg_2019) / evict_reg_2019)` of their 2019 level, and homeless student counts are up `r label_percent(accuracy = 1)((vdoe_reg_2025 - vdoe_reg_2021) / vdoe_reg_2021)` since 2020–21.
 :::
