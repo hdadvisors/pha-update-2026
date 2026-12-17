@@ -146,7 +146,16 @@ data/raw/costar/costar_submarkets_quarterly.xlsx # submarket breakdown, if pulle
 
 **Rankings PDFs purpose:** The 2023–2025 rankings capture recently funded projects that are not yet in NHPD. `r/assistance.R` uses the property listing for the unit inventory; the rankings PDFs are reference documents for identifying pipeline projects and confirming regional credits. They are not machine-read by a script — relevant regional projects should be noted in the data-notes caveat on NHPD recency.
 
-**Needed by:** `r/lihtc.R` and `r/assistance.R` (see TODO.md, consolidated rental assistance).
+**Added 2026-12-17 — processed copies from `R:\hfv\preservation-dashboard` (source of truth for LIHTC):**
+
+| File | Copied from | Description |
+|---|---|---|
+| `vh_property_summary.rds` | `data/dashboard/master_property_summary_enriched.rds` | One row per HFV property (1,032 statewide), phases consolidated; LIHTC units, compliance start/end, credit types, re-syndication flags, reconciled locality and FIPS. |
+| `vh_awards.rds` | `data/processed/app/master_final.rds` | One row per award (1,153), keyed on `vhda_number`. Used to separate listing awards that have no compliance data. |
+
+Vintage: VH DataSharing export of 2025-09-15 (the dashboard stays on it; the 2026-02-04 export lacks credit-type and allocation-year fields). **Licensed: use only, no redistribution.** Both files are gitignored (`.gitignore`), as are `data/lihtc.rds` and `data/assisted_universe.rds`; only aggregate CSVs are committed. Re-copy when the dashboard pipeline is re-run.
+
+**Needed by:** `r/lihtc.R` and `r/assisted_universe.R`.
 
 ---
 

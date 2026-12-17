@@ -53,7 +53,8 @@ nhpd <- raw |>
     latest_end_date, expire_window, lihtc,
     number_active_section8, number_active_public_housing, number_active_home,
     number_active_hud_insured, number_active_section515, number_active_pbv,
-    number_active_nhtf, number_active_section202, number_active_section538
+    number_active_nhtf, number_active_section202, number_active_section236,
+    number_active_section538
   )
 
 ## 4. Write output ----

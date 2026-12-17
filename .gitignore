@@ -15,6 +15,12 @@
 # Data and data-out are committed in full (including MLS/CoStar) so the repo can be
 # cloned to another machine. Revisit before the repo goes final.
 
+# Virginia Housing / HFV preservation-dashboard LIHTC data is licensed for use, not
+# redistribution. Property-level files stay local; only aggregates are committed.
+data/raw/lihtc/vh_*.rds
+data/lihtc.rds
+data/assisted_universe.rds
+
 # OS
 .DS_Store
 Thumbs.db

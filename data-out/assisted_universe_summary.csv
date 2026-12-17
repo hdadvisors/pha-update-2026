@@ -1,0 +1,19 @@
+program_group,expire_window,properties,units
+LIHTC only,2026-2030,19,1870
+LIHTC only,2031-2035,24,3219
+LIHTC only,2036-2040,19,2372
+LIHTC only,2041 and later,45,5165
+LIHTC only,Extended use (2099),6,760
+LIHTC with additional subsidy,2026-2030,1,91
+LIHTC with additional subsidy,2031-2035,5,752
+LIHTC with additional subsidy,2036-2040,5,450
+LIHTC with additional subsidy,2041 and later,18,2344
+LIHTC with additional subsidy,Extended use (2099),5,679
+Project-based Section 8,2031-2035,12,553
+Project-based Section 8,2036-2040,6,210
+Project-based Section 8,2041 and later,7,1338
+Public housing,No listed expiration,12,3336
+Other programs,2026-2030,4,645
+Other programs,2031-2035,5,339
+Other programs,2036-2040,2,414
+Other programs,2041 and later,3,263
