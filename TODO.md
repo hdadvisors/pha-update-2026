@@ -48,8 +48,8 @@ Label, wording, and caveat fixes landed 2026-12-15 (see LOG.md). What remains ne
 - [ ] Ownership: sentence on property-tax and wealth effects of home values; confirm which localities the MLS "regional median sale price" covers (PHA summary file) and say so in the text.
 - [ ] Early-2027 MLS refresh: rerun `r/mls_stats.R` then `r/own_income_needed.R` to add complete-year 2026 to the income-to-buy figure (it appears automatically; update the chart axis note, "Since 2022" callout, and `mls_cap`/alt text if figures change). Decide whether local summaries move from June 2026 to annual 2026.
 - [ ] Rental: assisted units by locality graphic (`data/assisted_universe.rds` now carries `geoid` and `program_group`, so this is a plot away). The LIHTC affordability-lapse sentence is resolved: the end-date caveat now sits in the "About the LIHTC data" callout.
-- [x] Gaps: Table 4.1 as a fact-sheet-style graphic. Landed 2026-12-17 as `fig-gap-flow`, with `fig-gap-locality`; the table is now collapsed.
-- [ ] Gaps: reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); decide whether the italic note under `fig-starter-gap` stays.
+- [x] Gaps: Table 4.1 as a fact-sheet-style graphic. Landed 2026-12-17 as `fig-gap-flow`, with `fig-gap-locality`; the full-figures table was removed the same day.
+- [ ] Gaps: reconcile `r/affordcalc.R` assumptions with the PHA analyst's (FRED annual-average rate, 0.95% tax, \$1,445 insurance per \$300k, 10% down, 28% of income); the italic note under `fig-starter-gap` is gone (replaced by in-plot group captions, 2026-12-17).
 - [ ] Burden: explain why FMR rather than CoStar rent in the wage chart; add a Summary callout to every regional chapter.
 - [ ] Local Richmond: say whether the assisted-unit count includes LIHTC; add 2-year asking-rent change to Table 14.3.
 

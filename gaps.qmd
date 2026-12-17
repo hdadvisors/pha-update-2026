@@ -59,7 +59,7 @@ The first part below draws on PUMS microdata and covers Richmond city, Henrico, 
 
 ```{r}
 #| label: fig-gap-flow
-#| fig-cap: "Five in six very low-income renters in Richmond, Henrico, and Chesterfield need an affordable home, or help affording the one they are in"
+#| fig-cap: "Most renters with very low incomes in Richmond, Henrico, and Chesterfield cannot find an affordable home"
 #| fig-alt: "Flow chart in four tiers showing demand, supply, and availability of rentals affordable at 50 percent AMI in Richmond, Henrico, and Chesterfield. Current demand: 53,809 renter households with incomes at 50 percent AMI or below. Current supply of affordable rentals: 27,289 homes are occupied by renters with incomes below 50 percent AMI, 15,058 are occupied by renters with incomes above 50 percent AMI, and 11,462 additional units are needed but not built. How it plays out: 8,620 households pay affordable rents, 18,669 are cost-burdened because their unit is priced for the higher end of earners below 50 percent AMI, and 26,520 are cost-burdened because there are not enough rentals affordable below 50 percent AMI. The gap: 45,189 very low-income renters need an affordable home, or help affording the one they are in."
 #| fig-width: 8
 #| fig-asp: 0.8
@@ -160,9 +160,13 @@ ggplot() +
   )
 ```
 
-Five in six very low-income renters in Richmond, Henrico, and Chesterfield are in the gap. Of the `r num(need)` renters at or below 50% AMI, `r num(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) are cost-burdened and need an affordable home, or help affording the one they are in.
+Five in six very low-income renters who live in Richmond, Henrico, and Chesterfield are cost-burdened due to a gap in the supply of affordable and available housing. Of these `r num(need)` renters at or below 50% AMI, `r num(sp(core, "gap"))` (`r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == core])`) are cost-burdened and need an affordable home, or help affording the one they are in.
 
-The gap has two parts. For `r num(sp(core, "burdened_mismatch"))` renters, the unit is priced for the higher end of earners below 50% AMI, which is more than they can afford. Another `r num(sp(core, "burdened_shortage"))` are cost-burdened because there are not enough apartments affordable below 50% AMI. Only `r num(x_pay)` households pay affordable rents, and that count includes `r num(sp(core, "zero_income"))` with zero or negative income, for whom cost burden cannot be calculated.
+The gap has two sources. For `r num(sp(core, "burdened_mismatch"))` renters, their current unit may be affordable *at* 50% AMI for their family size, but their actual income is still well under 50% AMI. That home is relatively affordable compared to the region, but is not affordable enough for incomes at the lowest end of the spectrum.
+
+Another `r num(sp(core, "burdened_shortage"))` are cost-burdened because they live in units with rents *above* the maximum affordable amount for a household at 50% AMI. This is the result of both 1) a literal shortage of affordable units relative to demand (`r num(sp(core, "not_built"))`), and 2) renters with incomes above 50% AMI living in units otherwise affordable at or below 50% AMI (`r num(sp(core, "occupied_higher"))`).
+
+As a result, only `r num(x_pay)` very low-income renters pay affordable rents. That count includes `r num(sp(core, "zero_income"))` with zero or negative income, for whom cost burden cannot be calculated.
 
 ```{r}
 #| label: fig-gap-locality
@@ -222,53 +226,12 @@ ggplot(loc_plot) +
 
 Richmond has the largest gap, at `r num(sp("Richmond", "gap"))` renters. Chesterfield has the highest share, with `r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == "Chesterfield"])` of very low-income renters in the gap, compared with `r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == "Henrico"])` in Henrico and `r label_percent(accuracy = 1)(gap_share$burden_share[gap_share$short_name == "Richmond"])` in Richmond. In Henrico and Chesterfield, the lack of affordable apartments accounts for most of the gap. In Richmond, the two parts are nearly equal.
 
-The shortage includes homes that exist but are not available to very low-income renters. Higher-income earners occupy `r num(sp(core, "occupied_higher"))` of the `r num(sp(core, "affordable"))` homes affordable at 50% AMI (`r label_percent(accuracy = 1)(higher_share$higher_share[higher_share$short_name == core])`), and `r num(sp(core, "not_built"))` additional units are needed but not built.
-
-::: {.callout-note collapse="true"}
-## Full gap figures by locality
-
-```{r}
-#| label: tbl-gap-sheet
-#| tbl-cap: "Affordable homes needed by renters at or below 50 percent AMI, current supply, and how it plays out"
-
-row_defs <- tribble(
-  ~group,                   ~label,                                                                ~col,
-  "Total need",             "Affordable homes needed for renters at or below 50% AMI",            "need",
-  "Current supply",         "Homes occupied by renters below 50% AMI",                            "occupied_below",
-  "Current supply",         "Homes occupied by higher-income earners",                            "occupied_higher",
-  "Current supply",         "Additional units needed but not built",                              "not_built",
-  "How it plays out",       "Households paying affordable rents",                                 "pay_affordable",
-  "How it plays out",       "Cost-burdened: unit priced for the higher end of earners below 50% AMI", "burdened_mismatch",
-  "How it plays out",       "Cost-burdened: not enough apartments affordable below 50% AMI",      "burdened_shortage",
-  "The gap",                "Very low-income renters who need an affordable home, or help affording the one they're in", "gap"
-)
-
-gap_vals <- loc_order |>
-  map(\(nm) map_chr(row_defs$col, \(cl) label_comma()(sp(nm, cl)))) |>
-  set_names(loc_order) |>
-  as_tibble()
-gap_tbl <- bind_cols(row_defs, gap_vals)
-
-grp_n <- table(factor(gap_tbl$group, levels = unique(gap_tbl$group)))
-
-gap_tbl |>
-  select(label, all_of(loc_order)) |>
-  kbl(align = "lrrrr", col.names = c(" ", loc_order)) |>
-  kable_styling(c("condensed", "striped"), full_width = FALSE) |>
-  pack_rows(index = set_names(as.integer(grp_n), names(grp_n))) |>
-  row_spec(nrow(gap_tbl), bold = TRUE)
-```
-
-`r pums_cap()`
-
-:::
-
 ## Starter homes out of reach for most renters
 
 ```{r}
 #| label: fig-starter-gap
 #| fig-cap: "Most renter households fall short of the income a starter home now requires"
-#| fig-alt: "Column chart of renter households in the four core localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households."
+#| fig-alt: "Column chart of renter households in the four core localities by HUD AMI band, from HUD CHAS 2018-2022 data. Households in the 0-30, 30-50, and 50-80 percent AMI bands are shaded dark orange, marking incomes below what buying the region's entry-level home requires. The 80-100 percent AMI band is shaded orange, since the entry-level threshold falls inside that band. The 100 percent and above band is shaded teal. Band sizes are roughly 30,500, 24,300, 33,200, 16,700, and 35,000 households. Text above the columns labels the three groups: below the threshold (incomes too low to afford an entry-level home), straddles (incomes near the threshold, roughly 88 percent of AMI), and at or above (incomes can safely afford an entry-level home)."
 
 bands_plot <- bands |>
   mutate(status = case_when(
@@ -277,35 +240,55 @@ bands_plot <- bands |>
     income_band == "100%+ AMI" ~ "At or above the entry-level threshold"
   ))
 
-ggplot(bands_plot, aes(x = income_band, y = households, fill = status)) +
+# Group captions sit in headroom above the bars; positions are set from the tallest bar.
+darken <- function(col, f = 0.8) rgb(t(col2rgb(col) * f), maxColorValue = 255)
+hdr <- function(col, text) paste0("<b style='color:", col, "'>", text, "</b><br>")
+ymax <- max(bands_plot$households)
+
+# x = left edge in band positions (bars are centered on 1-5); w = box width in inches
+notes <- tribble(
+  ~x,   ~w, ~label,
+  0.65, 2.7,  paste0(hdr(darken(red, 1), "Below the threshold"), "Incomes too low to afford an entry-level home"),
+  3.65, 1.25, paste0(hdr(orange, "Straddles"), "Incomes near threshold<br>(roughly ", round(st$ami_pct), "% AMI)"),
+  4.65, 1.15, paste0(hdr(darken(green, 0.85), "At or above"), "Incomes can safely afford entry-level home")
+)
+
+p <- ggplot(bands_plot, aes(x = income_band, y = households, fill = status)) +
   geom_col(width = 0.7) +
-  geom_text(aes(label = label_comma()(households)), vjust = -0.5, size = 3.4, color = "grey20") +
-  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.1))) +
+  geom_text(aes(label = label_comma()(households)), vjust = 1.6, size = 3.4, color = "white", fontface = "bold") +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0)), limits = c(0, ymax * 1.28)) +
   scale_fill_manual(values = c(
     "Below the entry-level threshold" = red,
     "Straddles the entry-level threshold" = orange,
     "At or above the entry-level threshold" = green
-  ), guide = "none") +
+  ), guide = "none")
+
+# One textbox layer per note: ggtext's box width is a unit, which cannot be mapped in aes()
+for (i in seq_len(nrow(notes))) {
+  n <- notes[i, ]
+  p <- p + ggtext::geom_textbox(
+    data = n, aes(x = x, y = ymax * 1.25, label = label), width = unit(n$w, "inch"),
+    inherit.aes = FALSE, hjust = 0, vjust = 1, size = 3.1, color = "grey20",
+    fill = NA, box.colour = NA, box.padding = unit(rep(0, 4), "pt"), box.margin = unit(rep(0, 4), "pt")
+  )
+}
+
+p +
   labs(
     title = "Most renter households fall short of the income a starter home now requires",
-    subtitle = paste0(
-      "Renter households by HUD AMI band, four core localities<br>",
-      "<span style='color:", red, "'>**Below**</span>, ",
-      "<span style='color:", orange, "'>**straddling**</span>, and ",
-      "<span style='color:", green, "'>**at or above**</span> the income needed to buy an entry-level home"
+    subtitle = "Renter households by HUD AMI band, four core localities",
+    caption = paste0(
+      chas_cap("7"),
+      "<br>**Note:** The entry-level threshold uses the 25th-percentile sale price in CVR MLS data (trailing 12 months)<br>",
+      "at the current 30-year Freddie Mac PMMS rate."
     ),
-    caption = chas_cap("7"),
     x = NULL, y = NULL
   ) +
   theme_pha() +
   add_zero_line("y")
 ```
 
-*Below the entry-level threshold: household income under 80 percent of the region's AMI (the 0-30, 30-50, and 50-80 percent bands) — too low to reach the price a starter home requires. Straddles the threshold: the 80-100 percent AMI band, which contains the actual entry-level income threshold (about `r round(st$ami_pct)` percent of AMI) — some households in this band clear it, others don't. At or above the threshold: the 100 percent and higher AMI band, which fully clears it.*
-
 Only about `r label_percent(accuracy = 1)(st$renter_pct_qualifying)` of the region's `r label_comma()(round(st$renter_total_pha))` renter households, roughly `r label_comma()(round(st$renter_qualifying))`, had income at or above the `r label_dollar()(round(st$income_needed, -2))` needed to buy the region's entry-level home, defined as the 25th-percentile sale price of `r label_dollar()(round(entry_all$price, -3))` over the past 12 months. That leaves roughly `r label_comma()(round(st$renter_total_pha - st$renter_qualifying))` renter households priced out of even the least expensive quarter of homes sold regionally. They are concentrated among the `r label_comma()(bands$households[bands$income_band == "0-30% AMI"])` households below 30% AMI and `r label_comma()(bands$households[bands$income_band == "30-50% AMI"])` more in the 30-50% band.
-
-The entry-level threshold (`r round(st$ami_pct)`% of the region's four-person area median income) falls inside the 80-100% AMI band, so even moderate-income renter households only partially clear it.
 
 ## What renters need to buy their first home
 

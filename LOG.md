@@ -5,6 +5,12 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (gaps.qmd: rental-gap narrative, starter-home figure captions)
+
+**What changed.** `fig-gap-flow` has a new caption and four rewritten paragraphs (counts are inline scalars; the 11,462 and 15,058 come from `not_built` and `occupied_higher`). The "shortage includes..." paragraph and the collapsed `tbl-gap-sheet` callout are removed. In `fig-starter-gap`, the italic footnote and color-coded subtitle give way to three in-plot group captions (below the threshold, straddles, at or above), placed in headroom above the columns with one `ggtext::geom_textbox()` layer each. The y-axis returns with labels, counts sit inside the column tops in white, the range is tightened to 1.28 times the tallest column, and the redundant paragraph after the figure is gone. The caption now notes that the threshold uses the CVR MLS 25th-percentile price at the PMMS rate. No data or 2022 percentage changes.
+
+**Left open.** `higher_share` in the `gaps.qmd` setup chunk is now unused. The Straddles note embeds the threshold (88% AMI) in alt text as typed text.
+
 ## 2026-12-17 (chore: line endings in rendered folders, unused figure)
 
 **What changed.** New `.gitattributes` keeps LF line endings in `docs/` and `_freeze/`, so a render no longer leaves unchanged files flagged as modified on Windows. Removed `fig-submarket-growth-1.png` from `_freeze/rental/` and `docs/`; the rental chapter replaced that figure with `tbl-submarket-growth`, but Quarto kept copying the frozen image back into `docs/`. No code, data, or text changed, and no 2022 percentage changes.
