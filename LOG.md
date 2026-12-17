@@ -5,6 +5,14 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (burden.qmd: PIT figure and narrative revision)
+
+**What changed.** `fig-pit-trend` is now one chronological axis (Jan 2020 through July 2026, labels like "Jan 2020" and "July 2025") instead of January/July facets, with a one-line title and subtitle. The January 2026 bar is faded with a dashed outline on three sides, so it never overlaps the zero line, and carries the label "No unsheltered count due to weather" at y = 725. The asterisk is gone from the bar label. The three paragraphs under the figure were rewritten to follow the plot: the January 2020-2025 trend, the January 2026 caveat (Homeward: extreme winter weather prevented an official unsheltered count; 363 in year-round shelters and 255 in seasonal and overflow shelters, who "would likely have been unsheltered"), then the July counts. The alt text was rewritten for the single-axis layout. Single-chapter render of `burden.qmd` ran clean.
+
+**Data note.** The 363/255 split exists only in the free-text `note` for January 2026 in `data/pit_homeless.rds`, so the chapter parses it into `pit_jan_26_yr` and `pit_jan_26_seas`, with a `stopifnot()` that the two sum to the 618 total. If the note wording changes in `r/`, that parse breaks loudly. No 2022 percentage changes this session.
+
+**Left open.** Moving the split into structured columns in the PIT pull script would remove the note parse.
+
 ## 2026-12-17 (burden.qmd: render and fig-severe-trend facets)
 
 **What changed.** Full `quarto render` ran clean with the PIT update from the 2026-12-15 entry below, which closes its "not rendered" item. `fig-severe-trend` is now four facets in one row (Richmond city, Chesterfield, Henrico, Hanover) on a shared y-axis, with the three ACS periods at equal weight, percent labels on every point, and the muted/focus subtitle line removed. `pit_cap()` now breaks onto two lines so the caption no longer overflows `fig-pit-trend`.

@@ -214,6 +214,12 @@ pit_unsh_jul_2026 <- pit_get(pit_jul, 2026, unsheltered)
 pit_sh_jan <- pit_jan |> filter(unsheltered_counted) |> mutate(sh = sheltered / total_persons) |> pull(sh)
 pit_sh_jul <- pit_jul |> mutate(sh = sheltered / total_persons) |> pull(sh)
 
+# January 2026 sheltered split, parsed from the note: "sheltered = 363 year-round + 255 seasonal/overflow"
+pit_jan_26_note <- pit_get(pit_jan, 2026, note)
+pit_jan_26_yr <- pit_jan_26_note |> str_extract("(?<=sheltered = )\\d+") |> as.numeric()
+pit_jan_26_seas <- pit_jan_26_note |> str_extract("\\d+(?= seasonal)") |> as.numeric()
+stopifnot(pit_jan_26_yr + pit_jan_26_seas == pit_jan_2026)
+
 base_pit_2019 <- baseline |> filter(metric == "pit_count", note == "2019") |> pull(value)
 base_pit_2021 <- baseline |> filter(metric == "pit_count", str_detect(note, "^2021")) |> pull(value)
 
@@ -544,7 +550,7 @@ The 2022 Framework reported Richmond's average annual filings down `r abs(base_e
 ```{r}
 #| label: fig-pit-trend
 #| fig-cap: "Point-in-time counts have held between 585 and 681 since 2024"
-#| fig-alt: "Stacked bar chart of sheltered and unsheltered persons counted in the Greater Richmond Continuum of Care's point-in-time counts, in two panels. The January panel covers 2020 through 2026: the total rises from 546 in 2020 to a peak of 834 in 2021, then declines to 659 in 2025. The January 2026 bar is 618, all sheltered, because no unsheltered count was conducted. The July panel covers 2024 through 2026: totals of 585, 680, and 613, with unsheltered persons rising from 267 to 347 and then falling to 287."
+#| fig-alt: "Stacked bar chart of sheltered and unsheltered persons counted in the Greater Richmond Continuum of Care's point-in-time counts, in chronological order from January 2020 to July 2026. January totals rise from 546 in 2020 to a peak of 834 in 2021, then decline to 659 in 2025. The July 2024, 2025, and 2026 totals are 585, 680, and 613, with unsheltered persons rising from 267 to 347 and then falling to 287. The January 2026 bar is faded with a dashed outline and labeled as having no unsheltered count due to weather; its 618 persons are all sheltered."
 
 pit_pal <- c("Sheltered" = unname(pha_color("Blue")), "Unsheltered" = unname(pha_color("Orange Deep")))
 
@@ -553,25 +559,36 @@ pit_plot <- pit_raw |>
   filter(!is.na(persons)) |>
   mutate(
     status = str_to_title(status), status = fct_relevel(status, "Sheltered", "Unsheltered"),
-    season = factor(season, levels = c("January", "July")),
-    # January 2026 has no unsheltered count: asterisk flags the sheltered-only bar
-    bar_label = if_else(season == "January" & year == 2026,
-                        paste0(label_comma()(persons), "*"), label_comma()(persons))
+    period = paste(if_else(season == "January", "Jan", "July"), year),
+    period = fct_reorder(period, year + if_else(season == "July", 0.5, 0)),
+    # January 2026 has no unsheltered count: faded, dashed-outline bar flags it
+    jan26 = period == "Jan 2026",
+    bar_label = label_comma()(persons)
   )
 
-ggplot(pit_plot, aes(x = factor(year), y = persons, fill = status)) +
-  geom_col() +
-  geom_text(aes(label = bar_label), position = position_stack(vjust = 0.5),
-            color = "white", fontface = "bold", size = 3.2) +
-  facet_grid(~season, scales = "free_x", space = "free_x") +
+# dashed outline on three sides only, so it never overlaps the x-axis zero line
+jan26_x <- which(levels(pit_plot$period) == "Jan 2026")
+jan26_total <- pit_raw |> filter(season == "January", year == 2026) |> pull(total_persons)
+jan26_box <- tibble(x = jan26_x + c(-0.45, -0.45, 0.45, 0.45), y = c(0, jan26_total, jan26_total, 0))
+
+ggplot(pit_plot, aes(x = period, y = persons, fill = status)) +
+  geom_col(aes(alpha = jan26)) +
+  geom_path(data = jan26_box, aes(x = x, y = y), inherit.aes = FALSE,
+            color = pit_pal[["Sheltered"]], linetype = "dashed", linewidth = 0.7) +
+  geom_text(aes(label = bar_label, color = jan26), position = position_stack(vjust = 0.5),
+            fontface = "bold", size = 3.2) +
+  annotate("text", x = jan26_x, y = 725, label = "No unsheltered count\ndue to weather",
+           color = "gray30", size = 3, lineheight = 0.95, vjust = 0) +
+  scale_alpha_manual(values = c("FALSE" = 1, "TRUE" = 0.4)) +
+  scale_color_manual(values = c("FALSE" = "white", "TRUE" = "gray20")) +
   scale_fill_manual(values = pit_pal) +
   scale_y_continuous(labels = label_comma()) +
   labs(
-    title = "Point-in-time counts have held<br>between 585 and 681 since 2024",
+    title = "Point-in-time counts have held between 585 and 681 since 2024",
     subtitle = paste0(
-      "Persons counted, Greater Richmond CoC<br>",
       "<span style='color:", pit_pal[["Sheltered"]], "'>**Sheltered**</span> and ",
-      "<span style='color:", pit_pal[["Unsheltered"]], "'>**unsheltered**</span>"
+      "<span style='color:", pit_pal[["Unsheltered"]], "'>**unsheltered**</span> ",
+      "persons counted across Greater Richmond CoC"
     ),
     caption = pit_cap(),
     x = NULL, y = NULL
@@ -581,11 +598,11 @@ ggplot(pit_plot, aes(x = factor(year), y = persons, fill = status)) +
   add_zero_line("y")
 ```
 
-The Greater Richmond January point-in-time count fell to `r label_comma()(pit_jan_2025)` persons in 2025, down `r label_percent(accuracy = 1)(abs(pit_jan_2025 - pit_jan_2021) / pit_jan_2021)` from the 2021 peak of `r label_comma()(pit_jan_2021)`. The 2025 count is `r label_percent(accuracy = 1)((pit_jan_2025 - base_pit_2019) / base_pit_2019)` above the 2019 count of `r label_comma()(base_pit_2019)`. The January 2026 count of `r label_comma()(pit_jan_2026)`\* is not directly comparable with earlier years: no unsheltered count was conducted that month, so the figure covers only persons in shelters, including seasonal and overflow shelters.
+The Greater Richmond January point-in-time count fell to `r label_comma()(pit_jan_2025)` persons in 2025, down `r label_percent(accuracy = 1)(abs(pit_jan_2025 - pit_jan_2021) / pit_jan_2021)` from the 2021 peak of `r label_comma()(pit_jan_2021)`. The 2025 count is `r label_percent(accuracy = 1)((pit_jan_2025 - base_pit_2019) / base_pit_2019)` above the 2019 count of `r label_comma()(base_pit_2019)`. Sheltered persons were `r label_percent(accuracy = 1)(min(pit_sh_jan))` to `r label_percent(accuracy = 1)(max(pit_sh_jan))` of each January count from 2020 through 2025.
 
-The July counts were `r label_comma()(pit_jul_2024)` in 2024, `r label_comma()(pit_jul_2025)` in 2025, and `r label_comma()(pit_jul_2026)` in 2026. Unsheltered persons rose from `r label_comma()(pit_unsh_jul_2024)` in 2024 to `r label_comma()(pit_unsh_jul_2025)` in 2025, then fell `r label_percent(accuracy = 1)(abs(pit_unsh_jul_2026 - pit_unsh_jul_2025) / pit_unsh_jul_2025)` to `r label_comma()(pit_unsh_jul_2026)` in 2026.
+The January 2026 count of `r label_comma()(pit_jan_2026)` is shown faded in the figure because it is not comparable with earlier January counts. According to Homeward, extreme winter weather prevented an official unsheltered count. The `r label_comma()(pit_jan_2026)` persons are therefore sheltered only: `r label_comma()(pit_jan_26_yr)` in year-round shelters and `r label_comma()(pit_jan_26_seas)` in seasonal and overflow shelters. Homeward notes that those in seasonal and overflow shelters "would likely have been unsheltered" without that capacity. The count is a floor for total homelessness that night, not a measure of change since 2025.
 
-Sheltered persons were `r label_percent(accuracy = 1)(min(pit_sh_jan))` to `r label_percent(accuracy = 1)(max(pit_sh_jan))` of each January count that included an unsheltered count, but only `r label_percent(accuracy = 1)(min(pit_sh_jul))` to `r label_percent(accuracy = 1)(max(pit_sh_jul))` of the July counts. The July count is a supplemental regional count and is not directly comparable with the January count.
+The July counts were `r label_comma()(pit_jul_2024)` in 2024, `r label_comma()(pit_jul_2025)` in 2025, and `r label_comma()(pit_jul_2026)` in 2026. Unsheltered persons rose from `r label_comma()(pit_unsh_jul_2024)` in 2024 to `r label_comma()(pit_unsh_jul_2025)` in 2025, then fell `r label_percent(accuracy = 1)(abs(pit_unsh_jul_2026 - pit_unsh_jul_2025) / pit_unsh_jul_2025)` to `r label_comma()(pit_unsh_jul_2026)` in 2026. Sheltered persons were `r label_percent(accuracy = 1)(min(pit_sh_jul))` to `r label_percent(accuracy = 1)(max(pit_sh_jul))` of the July counts, well below the January share. The July count is a supplemental regional count and is not directly comparable with the January count.
 
 \* No official unsheltered count was conducted in January 2026; the bar shows sheltered persons only.
 
