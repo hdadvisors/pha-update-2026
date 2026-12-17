@@ -129,14 +129,70 @@ mls_stats <- bind_rows(stats_individual, stats_pha, stats_region) |>
   ) |>
   arrange(month, county, new_resale)
 
+## 8b. Annual stats (pooled across the calendar year) ----
+# Annual medians are taken over all sales in the year, not as a median of monthly
+# medians. Same county levels and new_resale cuts as the monthly file. `n_months`
+# is the number of months with at least one sale in the pool, so downstream code
+# can keep complete calendar years only (n_months == 12).
+annual_by <- function(by_cols, locality_set) {
+  imap(cuts, \(df, nr_label) {
+    df <- filter(df, county %in% locality_set)
+    df |>
+      mutate(year = year(month)) |>
+      summarize_stats(by_cols = by_cols) |>
+      left_join(
+        df |> mutate(year = year(month)) |>
+          summarize(n_months = n_distinct(month), .by = year),
+        by = "year"
+      ) |>
+      mutate(new_resale = nr_label)
+  }) |>
+    list_rbind()
+}
+
+# n_months for the individual-county rows is per county-year, so compute it there
+stats_annual_individual <- imap(cuts, \(df, nr_label) {
+  df |>
+    mutate(year = year(month)) |>
+    summarize_stats(by_cols = c("county", "year")) |>
+    left_join(
+      df |> mutate(year = year(month)) |>
+        summarize(n_months = n_distinct(month), .by = c(county, year)),
+      by = c("county", "year")
+    ) |>
+    mutate(new_resale = nr_label)
+}) |>
+  list_rbind()
+
+stats_annual_agg <- bind_rows(
+  annual_by("year", pha_primary) |> mutate(county = "PHA Primary"),
+  annual_by("year", rr_all) |> mutate(county = "Richmond Region")
+)
+
+mls_stats_annual <- bind_rows(stats_annual_individual, stats_annual_agg) |>
+  mutate(
+    pct_new = if_else(new_resale != "All", NA_real_, pct_new),
+    county = factor(county, levels = county_levels),
+    n_sales = as.integer(n_sales),
+    n_months = as.integer(n_months)
+  ) |>
+  arrange(year, county, new_resale)
+
 ## 9. Write output ----
 write_rds(mls_stats, here("data/mls_stats.rds"))
 export_csv(mls_stats, "mls_stats") # → data-out/mls_stats.csv (mls_ prefix: gitignored)
+write_rds(mls_stats_annual, here("data/mls_stats_annual.rds"))
+export_csv(mls_stats_annual, "mls_stats_annual")
 message("Wrote data/mls_stats.rds + data-out/mls_stats.csv")
+message("Wrote data/mls_stats_annual.rds + data-out/mls_stats_annual.csv")
 
 ## 10. Validate ----
 stopifnot(
-  "wrong month count" = n_distinct(mls_stats$month) == 78L,
+  # complete monthly grid: every month between first and last, no gaps
+  "month grid has gaps" = n_distinct(mls_stats$month) ==
+    length(seq(min(mls_stats$month), max(mls_stats$month), by = "month")),
+  "annual: wrong locality count" = n_distinct(mls_stats_annual$county) == 10L,
+  "annual: n_months out of range" = all(mls_stats_annual$n_months %in% 1:12),
   "wrong locality count" = n_distinct(mls_stats$county) == 10L,
   "wrong new_resale vals" = setequal(
     unique(mls_stats$new_resale),
