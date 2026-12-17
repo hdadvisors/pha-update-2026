@@ -229,7 +229,7 @@ oews_cap <- function(year = 2025) {
 
 pit_cap <- function() {
   paste0(
-    "**Source:** HUD CoC PopSub reports (January 2020-2025) and Homeward summary graphics ",
+    "**Source:** HUD CoC PopSub reports (January 2020-2025) and Homeward summary graphics<br>",
     "(January 2026, July 2024-2026), Greater Richmond Continuum of Care ",
     "(single-night counts)."
   )

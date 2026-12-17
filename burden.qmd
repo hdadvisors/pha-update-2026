@@ -421,44 +421,28 @@ CHAS assigns each household to one mutually exclusive group by the race of the h
 ```{r}
 #| label: fig-severe-trend
 #| fig-cap: "Severe burden is rising in the counties, easing in Richmond"
-#| fig-alt: "Line chart of the severely cost-burdened renter share for the four core localities across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, with the earliest period muted. Chesterfield, Hanover, and Henrico dip in 2015-2019, then rise again, while Richmond edges up slightly and then declines. Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall."
+#| fig-alt: "Line chart in four side-by-side panels, one per core locality, of the severely cost-burdened renter share across the 2010-2014, 2015-2019, and 2020-2024 ACS periods, all on the same vertical scale. Chesterfield, Hanover, and Henrico dip in 2015-2019, then rise again, while Richmond edges up slightly and then declines. Chesterfield rises from 21 to 25 percent between 2015-2019 and 2020-2024, Hanover from 19 to 22 percent, and Henrico from 22 to 24 percent. Richmond instead declines from 30 to 28 percent over the same recent span, though it remains highest overall."
 
 sev_df <- burden_raw |>
   filter(geoid %in% pha, tenure == "Renter", burden == "Severely cost-burdened") |>
   mutate(
     locality = str_remove(name, " County, Virginia|, Virginia"),
-    period = recode_values(year, 2014 ~ "2010–14", 2019 ~ "2015–19", 2024 ~ "2020–24"),
-    is_recent = year >= 2019
+    locality = factor(locality, levels = c("Richmond city", "Chesterfield", "Henrico", "Hanover")),
+    period = recode_values(year, 2014 ~ "2010–14", 2019 ~ "2015–19", 2024 ~ "2020–24")
   )
-
-label_df <- sev_df |>
-  filter(year == 2024) |>
-  mutate(label_y = case_when(
-    locality == "Chesterfield" ~ 0.262,
-    locality == "Henrico"      ~ 0.237,
-    locality == "Hanover"      ~ 0.212,
-    .default = share
-  ))
 
 ggplot(sev_df, aes(x = period, y = share, color = locality, group = locality)) +
   geom_line(linewidth = 1) +
-  geom_point(aes(size = is_recent, alpha = is_recent)) +
-  scale_size_manual(values = c(`TRUE` = 3, `FALSE` = 1.6), guide = "none") +
-  scale_alpha_manual(values = c(`TRUE` = 1, `FALSE` = 0.5), guide = "none") +
-  ggtext::geom_richtext(
-    data = label_df,
-    aes(y = label_y, label = paste0("**", locality, "**")),
-    hjust = 0, nudge_x = 0.08, size = 3.2, label.color = NA, fill = NA
-  ) +
+  geom_point(size = 2.5) +
+  geom_text(aes(label = label_percent(accuracy = 1)(share)), vjust = -1,
+            size = 3, fontface = "bold", show.legend = FALSE) +
+  facet_wrap(~locality, nrow = 1) +
   scale_color_manual(values = loc_pal) +
-  scale_y_continuous(labels = label_percent(accuracy = 1), limits = c(0, NA)) +
-  scale_x_discrete(expand = expansion(mult = c(0.05, 0.35))) +
+  scale_y_continuous(labels = label_percent(accuracy = 1), limits = c(0, NA),
+                     expand = expansion(mult = c(0, 0.12))) +
   labs(
     title = "Severe burden is rising in the counties, easing in Richmond",
-    subtitle = paste0(
-      "Share of renter households paying 50% or more of income on housing, core localities<br>",
-      "2010–14 shown muted for context · 2015–19 to 2020–24 change is the focus"
-    ),
+    subtitle = "Renter households paying 50% or more of income",
     caption = str_replace(acs_cap("B25070", year = "2010-2014, 2015-2019 & 2020-2024"),
                           " American", "<br>American"),
     x = NULL, y = NULL

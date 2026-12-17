@@ -5,6 +5,12 @@ Append-only dev log, newest first. A correction is a new entry at the top saying
 Entries dated before 2026-08-26 reference a phase-gate/`.planning/` workflow (phase numbers, `PLAN.md` sections, Issue numbers, a "kickoff prompt" block) that this repo retired on 2026-08-26 in favor of [TODO.md](TODO.md) as the punch list. Read them as historical records of what happened, not as current process.
 
 
+## 2026-12-17 (burden.qmd: render and fig-severe-trend facets)
+
+**What changed.** Full `quarto render` ran clean with the PIT update from the 2026-12-15 entry below, which closes its "not rendered" item. `fig-severe-trend` is now four facets in one row (Richmond city, Chesterfield, Henrico, Hanover) on a shared y-axis, with the three ACS periods at equal weight, percent labels on every point, and the muted/focus subtitle line removed. `pit_cap()` now breaks onto two lines so the caption no longer overflows `fig-pit-trend`.
+
+**Left open.** The first two render attempts failed because a browser and File Explorer held `docs/` open (Quarto could not delete the folder); `docs/` was restored from git each time.
+
 ## 2026-12-15 (burden.qmd: January 2026 and July 2024-2026 PIT counts)
 
 **What changed.** `r/pit_homeless.R` now holds 10 rows with a `season` column: January 2020-2026 and July 2024-2026. January 2020-2025 stay HUD PopSub; January 2026 and the July counts are transcribed from Homeward's summary graphics (homewardva.org/data-trends). `fig-pit-trend` is faceted by season; the H2, caption, alt text, narrative, and Since-2022 callout are rewritten (new title: "Point-in-time counts have held between 585 and 681 since 2024"). `pit_cap()` names both sources. `data-notes.qmd` inventory row updated.
